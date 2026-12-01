@@ -1,6 +1,14 @@
 # Current project checkpoint
 
-Updated 22 November 2026 (Edmonton).
+Updated 30 November 2026 (Edmonton).
+
+## Punjabi web introductions
+
+The Gurmukhi and Shahmukhi versions cover the homepage animation, all seven stage introductions, Explore, the book and the author. See [the language guide](../assets/i18n/README.md) for scope and deep links. Course lessons, apps, games, legal pages, videos and the book manuscript have separate language coverage.
+
+The change started from main `4b8490b`. Local repository checks passed (171 JavaScript tests, six Android bundle tests and four narration tests). The browser preview showed both scripts and confirmed navigation from the Shahmukhi homepage into the savings stage. The repeatable Punjabi browser suite covers both scripts at 320, 390 and 1280 pixels, every stage, navigation, persistence, fallback and switching back to Urdu/English. The local stand-alone Chromium executable was unavailable. Check the **Course video browser checks** and **pages build and deployment** runs on the published SHA for browser and deployment results.
+
+To expand Punjabi coverage, begin with the course overview and lesson text in the course renderer. Add authored copy and expand the coverage tests before enabling the Punjabi selector on a new page.
 
 ## YouTube videos in the lessons
 

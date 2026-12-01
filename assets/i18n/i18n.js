@@ -1,36 +1,56 @@
-/* English is the source language. Urdu copy is edited against the author's Urdu manuscript. */
+/* English source text stays intact when readers switch language or script. */
 (function (root) {
   'use strict';
   const doc = root.document;
   const normalize = value => String(value ?? '').replace(/\s+/g, ' ').trim();
   const escapeRE = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const copy = root.LFM_UR || {};
-  const catalog = new Map(Object.entries(copy).map(([en, ur]) => [normalize(en), ur]));
-  const patterns = [];
-  for (const [source, target] of catalog) {
-    if (!/\{\{\d+\}\}/.test(source)) continue;
-    const ids = [], parts = source.split(/(\{\{\d+\}\})/g);
-    const literalLength = source.replace(/\{\{\d+\}\}/g, '').length;
-    if (literalLength < 3) continue;
-    const expression = parts.map(part => {
-      const match = part.match(/^\{\{(\d+)\}\}$/);
-      if (!match) return escapeRE(part);
-      ids.push(match[1]); return '([\\s\\S]*?)';
-    }).join('');
-    patterns.push({ regex: new RegExp('^' + expression + '$'), ids, target, literalLength });
+  const languages = {
+    en: { name: 'English', dir: 'ltr', label: 'Language', status: 'Website language is English.' },
+    ur: { name: 'اردو', dir: 'rtl', label: 'زبان', status: 'ویب سائٹ کی زبان اردو ہے۔' },
+    'pa-Guru': { name: 'ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ)', dir: 'ltr', label: 'ਬੋਲੀ ਤੇ ਲਿਪੀ', status: 'ਤੁਸੀਂ ਪੰਜਾਬੀ ਗੁਰਮੁਖੀ ਲਿਪੀ ਵਿੱਚ ਪੜ੍ਹ ਰਹੇ ਹੋ।',
+      fallback: 'ਇਹ ਪੰਨਾ ਅੰਗਰੇਜ਼ੀ ਤੇ ਉਰਦੂ ਵਿੱਚ ਮਿਲਦਾ ਹੈ।', scope: 'ਕੋਰਸ ਦੇ ਸਬਕ ਅਤੇ ਸੰਦ ਅੰਗਰੇਜ਼ੀ ਤੇ ਉਰਦੂ ਵਿੱਚ ਮਿਲਦੇ ਹਨ।' },
+    'pa-Arab': { name: 'پنجابی (شاہ مکھی)', dir: 'rtl', label: 'بولی تے لپی', status: 'تسی پنجابی شاہ مکھی لپی وچ پڑھ رہے او۔',
+      fallback: 'ایہہ صفحہ انگریزی تے اردو وچ ملدا اے۔', scope: 'کورس دے سبق تے اوزار انگریزی تے اردو وچ ملدے نیں۔' }
+  };
+  const available = root.LFM_PA ? Object.keys(languages) : ['en', 'ur'];
+  const catalogs = new Map();
+  function getCatalog(locale) {
+    if (catalogs.has(locale)) return catalogs.get(locale);
+    const column = locale === 'pa-Guru' ? 0 : 1;
+    const entries = locale === 'ur' ? Object.entries(root.LFM_UR || {}) :
+      Object.entries(root.LFM_PA).map(([key, pair]) => [key, pair[column]]);
+    const catalog = new Map(entries.map(([key, value]) => [normalize(key), value]));
+    const patterns = [];
+    for (const [source, target] of catalog) {
+      if (!/\{\{\d+\}\}/.test(source)) continue;
+      const ids = [], parts = source.split(/(\{\{\d+\}\})/g);
+      const literalLength = source.replace(/\{\{\d+\}\}/g, '').length;
+      if (literalLength < 3) continue;
+      const expression = parts.map(part => {
+        const match = part.match(/^\{\{(\d+)\}\}$/);
+        if (!match) return escapeRE(part);
+        ids.push(match[1]); return '([\\s\\S]*?)';
+      }).join('');
+      patterns.push({ regex: new RegExp('^' + expression + '$'), ids, target, literalLength });
+    }
+    patterns.sort((a, b) => b.literalLength - a.literalLength);
+    const data = { catalog, patterns };
+    catalogs.set(locale, data);
+    return data;
   }
-  patterns.sort((a, b) => b.literalLength - a.literalLength);
-  let language = 'en';
   const explicit = new URL(root.location.href).searchParams.get('lang');
   let remembered = null;
   try {
     remembered = root.localStorage.getItem('lfm-language');
-    if (explicit === 'en' || explicit === 'ur') root.localStorage.setItem('lfm-language', explicit);
-  } catch (_) { /* A blocked preference store must not block the website. */ }
-  language = ['en', 'ur'].includes(explicit) ? explicit : remembered === 'ur' ? 'ur' : 'en';
+    if (Object.hasOwn(languages, explicit)) root.localStorage.setItem('lfm-language', explicit);
+  } catch (_) { /* Keep direct language links usable without storage. */ }
+  let preferred = Object.hasOwn(languages, explicit) ? explicit :
+    Object.hasOwn(languages, remembered) ? remembered : 'en';
+  let language = available.includes(preferred) ? preferred : 'en';
   function translate(value, depth = 0) {
     const original = String(value ?? '');
-    if (language !== 'ur' || !/[A-Za-z]/.test(original)) return original;
+    if (language === 'en' || !/[A-Za-z]/.test(original)) return original;
+    const { catalog, patterns } = getCatalog(language);
     const key = normalize(original);
     if (catalog.has(key)) return catalog.get(key);
     if (depth < 3) {
@@ -71,7 +91,7 @@
   if (!doc) return;
   function setDirection() {
     doc.documentElement.lang = language;
-    doc.documentElement.dir = language === 'ur' ? 'rtl' : 'ltr';
+    doc.documentElement.dir = languages[language].dir;
     doc.documentElement.dataset.siteLanguage = language;
   }
   setDirection();
@@ -117,7 +137,7 @@
       const url = new URL(record.source, root.location.href);
       if (url.origin !== root.location.origin || !/^https?:$/.test(url.protocol)) return;
       if (!url.pathname.endsWith('/') && !/\.html?$/.test(url.pathname)) return;
-      if (language === 'ur') url.searchParams.set('lang', 'ur');
+      if (preferred !== 'en') url.searchParams.set('lang', preferred);
       else url.searchParams.delete('lang');
       record.output = url.pathname + url.search + url.hash;
       linkSources.set(element, record);
@@ -154,6 +174,19 @@
   function refreshControl() {
     const bar = doc.getElementById('site-language');
     if (!bar) return;
+    const info = languages[language];
+    const label = bar.querySelector('.site-language-label');
+    label.textContent = info.label;
+    label.lang = language;
+    label.dir = info.dir;
+    bar.setAttribute('aria-label', info.label);
+    const note = bar.querySelector('.site-language-note');
+    const request = languages[preferred];
+    const notice = preferred !== language ? request.fallback : doc.body.hasAttribute('data-course-links') ? request.scope : '';
+    note.textContent = notice || '';
+    note.hidden = !notice;
+    note.lang = preferred;
+    note.dir = request.dir;
     bar.querySelectorAll('[data-language]').forEach(link => {
       const value = link.dataset.language;
       const url = new URL(root.location.href); url.searchParams.set('lang', value);
@@ -162,8 +195,10 @@
     });
   }
   function setLanguage(value, updateHistory = true) {
-    if (value !== 'en' && value !== 'ur') return;
-    language = value; setDirection();
+    if (!Object.hasOwn(languages, value)) return;
+    preferred = value;
+    language = available.includes(value) ? value : 'en';
+    setDirection();
     try { root.localStorage.setItem('lfm-language', value); } catch (_) {}
     if (updateHistory) {
       const url = new URL(root.location.href); url.searchParams.set('lang', value);
@@ -173,14 +208,26 @@
       observer.disconnect(); walk(doc.documentElement); refreshControl(); observe();
       root.dispatchEvent(new root.CustomEvent('lfmlanguagechange', { detail: { language } }));
       const status = doc.getElementById('site-language-status');
-      status.textContent = language === 'ur' ? 'ویب سائٹ کی زبان اردو ہے۔' : 'Website language is English.';
+      status.lang = language;
+      status.dir = languages[language].dir;
+      status.textContent = languages[language].status;
     }
   }
   function mount() {
     if (mounted) return; mounted = true;
     const bar = doc.createElement('nav');
-    bar.id = 'site-language'; bar.className = 'site-language'; bar.dir = 'ltr'; bar.setAttribute('aria-label', 'Website language / ویب سائٹ کی زبان');
-    bar.innerHTML = '<div class="site-language-inner"><span class="site-language-label">Language <span lang="ur">/ زبان</span></span><div class="site-language-options"><a href="?lang=en" data-language="en" lang="en" hreflang="en">English</a><a href="?lang=ur" data-language="ur" lang="ur" hreflang="ur" dir="rtl">اردو</a></div><span id="site-language-status" class="language-sr-only" aria-live="polite"></span></div>';
+    bar.id = 'site-language'; bar.className = 'site-language'; bar.dir = 'ltr';
+    bar.innerHTML = '<div class="site-language-inner"><span class="site-language-label"></span><div class="site-language-options"></div><span id="site-language-status" class="language-sr-only" aria-live="polite"></span></div><p class="site-language-note" hidden></p>';
+    const options = bar.querySelector('.site-language-options');
+    for (const locale of available) {
+      const link = doc.createElement('a');
+      link.dataset.language = locale;
+      link.lang = locale;
+      link.hreflang = locale;
+      link.dir = languages[locale].dir;
+      link.textContent = languages[locale].name;
+      options.append(link);
+    }
     doc.body.prepend(bar);
     bar.addEventListener('click', event => {
       const link = event.target.closest('[data-language]');
@@ -200,7 +247,7 @@
   }
   root.addEventListener('popstate', () => {
     const selected = new URL(root.location.href).searchParams.get('lang');
-    if (selected === 'en' || selected === 'ur') setLanguage(selected, false);
+    if (Object.hasOwn(languages, selected)) setLanguage(selected, false);
   });
   // Browser dialogs are authored UI too. User-entered form values are never changed.
   for (const name of ['alert', 'confirm']) {

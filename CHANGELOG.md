@@ -1,5 +1,10 @@
 # Changelog
 
+## 30 November 2026 — Punjabi introductions
+
+- Added Gurmukhi and Shahmukhi to the homepage animation, seven stages, Explore directory, book page and author page. Readers can share a script-specific URL and switch scripts on the current page.
+- Preserved the selected script through English-only fallback display on pages that also offer Urdu. Added local font support, catalog tests and browser checks at 320, 390 and 1280 pixels.
+
 ## 22 November 2026 — watch videos inside the course
 
 - Restore the framework introduction on the homepage with a small YouTube channel link in the footer. Existing video bookmarks open the course video list.

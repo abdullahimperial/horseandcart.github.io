@@ -11,7 +11,7 @@ GitHub Pages serves static HTML/CSS/JavaScript and local images/fonts. There is 
 | Snapshot reports/plans | `guidance.js`, `resilience.js`, `intelligence.js`, `planner.js`, `plan-ui.js`, `dashboard.js` in that app | Assumptions, readiness, saved schema, action planning and reports |
 | Snapshot interaction | `app.js`, `journey.js`, `explore-engine.js`, `explore-ui.js`, `review-chart.js` | Five steps, editable review, charts and optional scenarios |
 | Merchant evidence | `merchant-extra.js`, `merchant-rules.js`, `MERCHANT-SOURCES.md` | Suggestions, source attribution and editable classification |
-| English/Urdu | `assets/i18n/ur.js`, `i18n.js`, `i18n.css` | Authored translation map, runtime language control and RTL fonts/styles |
+| Website languages | `assets/i18n/` | English source, site-wide Urdu, opt-in Punjabi script catalogs, shared runtime and local fonts |
 | Currency | `assets/currency.js`, `assets/CURRENCY.md` | Scenario/display currency; never converts Snapshot CAD records |
 | Games | `games/assets/life-engine.js`, `life.js`, `board-geometry.js`, `snakes.js` | Arithmetic, interaction and artwork positioning |
 | Android | `android/app/src/`, `android/web/`, `android/scripts/bundle_web.py` | Restricted local WebView, native import/export/print and generated bundle |
