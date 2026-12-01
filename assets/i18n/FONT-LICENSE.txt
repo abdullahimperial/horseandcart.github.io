@@ -1,4 +1,4 @@
-Noto Naskh Arabic
+Noto Naskh Arabic and Noto Sans Gurmukhi
 Copyright 2010,2012–2020 Google Inc.; 2015–2020 Google LLC.
 SIL OPEN FONT LICENSE Version 1.1
 

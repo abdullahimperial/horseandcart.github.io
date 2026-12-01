@@ -4,9 +4,17 @@ Updated 30 November 2026 (Edmonton).
 
 ## Money Snapshot merchant codes
 
-Based on main `4b8490b`. The [source register](../apps/financial-reset/MERCHANT-SOURCES.md#statement-mccs-and-canadian-payees-30-november-2026) documents the 71-code CSV lookup, review precedence and 15 new merchant/payee identities. The website and Android load the same data. No live lookup or private examples are used.
+[PR #11](https://github.com/abdullahimperial/horseandcart.github.io/pull/11) started from main `4b8490b` and incorporates the Punjabi introduction update at `1ee7298`. The [source register](../apps/financial-reset/MERCHANT-SOURCES.md#statement-mccs-and-canadian-payees-30-november-2026) documents the 71-code CSV lookup, review precedence and 15 new merchant/payee identities. The website and Android load the same data. No live lookup or private examples are used.
 
-Local verification: `python3 scripts/check.py` passed 173 JavaScript tests, six Android bundle tests and four narration tests. The unmodified baseline had 167 JavaScript tests. `python3 android/scripts/bundle_web.py` generated the offline site. The local browser launcher lacks its Chromium executable. The [Android workflow](https://github.com/abdullahimperial/horseandcart.github.io/actions/workflows/android.yml) exercises the actual MCC column selection, manual correction, Urdu evidence link and offline bundle before native compilation. Use the matching commit's successful Preview artifact for device acceptance with a fictional CSV. The source register lists the boundaries for extending coverage.
+Local verification: `python3 scripts/check.py` passed 177 JavaScript tests, six Android bundle tests and four narration tests after integration. The unmodified baseline had 167 JavaScript tests. `python3 android/scripts/bundle_web.py` generated the offline site. The local browser launcher lacks its Chromium executable. The first CI browser run closed the open review table before inspecting a link. The corrected smoke test waits for the visible table. The [Android workflow](https://github.com/abdullahimperial/horseandcart.github.io/actions/workflows/android.yml) exercises the actual MCC column selection, manual correction, Urdu evidence link and offline bundle before native compilation. Use the matching commit's successful Preview artifact for device acceptance with a fictional CSV. The source register lists the boundaries for extending coverage.
+
+## Punjabi web introductions
+
+The Gurmukhi and Shahmukhi versions cover the homepage animation, all seven stage introductions, Explore, the book and the author. See [the language guide](../assets/i18n/README.md) for scope and deep links. Course lessons, apps, games, legal pages, videos and the book manuscript have separate language coverage.
+
+The change started from main `4b8490b`. Local repository checks passed (171 JavaScript tests, six Android bundle tests and four narration tests). The browser preview showed both scripts and confirmed navigation from the Shahmukhi homepage into the savings stage. The repeatable Punjabi browser suite covers both scripts at 320, 390 and 1280 pixels, every stage, navigation, persistence, fallback and switching back to Urdu/English. Chrome passed all six script/viewport combinations in the [browser run for PR #10](https://github.com/abdullahimperial/horseandcart.github.io/actions/runs/46548690728) on `348dbfb`. The [repository checks](https://github.com/abdullahimperial/horseandcart.github.io/actions/runs/46548690874) also passed. The published commit’s **pages build and deployment** run records the hosting result.
+
+To expand Punjabi coverage, begin with the course overview and lesson text in the course renderer. Add authored copy and expand the coverage tests before enabling the Punjabi selector on a new page.
 
 ## YouTube videos in the lessons
 

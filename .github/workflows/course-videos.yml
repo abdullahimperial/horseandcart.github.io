@@ -1,10 +1,10 @@
 name: Course video browser checks
 on:
   pull_request:
-    paths: ['index.html', 'explore.html', 'course/**', 'assets/i18n/**', '.github/workflows/course-videos.yml']
+    paths: ['index.html', 'explore.html', 'stage.html', 'book.html', 'about.html', 'assets/stage.js', 'course/**', 'assets/i18n/**', '.github/workflows/course-videos.yml']
   push:
     branches: [main]
-    paths: ['index.html', 'explore.html', 'course/**', 'assets/i18n/**', '.github/workflows/course-videos.yml']
+    paths: ['index.html', 'explore.html', 'stage.html', 'book.html', 'about.html', 'assets/stage.js', 'course/**', 'assets/i18n/**', '.github/workflows/course-videos.yml']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install playwright==1.58.0
-      - name: Test lesson videos in English and Urdu at phone and desktop widths
+      - name: Test lesson videos and Punjabi page navigation at phone and desktop widths
         run: |
           python3 -m http.server 8010 > /tmp/course-server.log 2>&1 &
           python3 - <<'PY'
@@ -32,3 +32,4 @@ jobs:
               raise SystemExit('Course test server did not start')
           PY
           CHROMIUM_EXECUTABLE="$(command -v google-chrome)" python3 course/tests/videos-browser.py
+          CHROMIUM_EXECUTABLE="$(command -v google-chrome)" python3 assets/i18n/tests/punjabi-browser.py

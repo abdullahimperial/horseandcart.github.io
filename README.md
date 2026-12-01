@@ -29,10 +29,11 @@ Open `http://localhost:8010/`. On Windows, `py -3` can replace `python3`. Serve 
 
 - [Live website](https://www.letsfixmoney.com/)
 - [Urdu website](https://www.letsfixmoney.com/?lang=ur)
+- Punjabi introductions in [Gurmukhi](https://www.letsfixmoney.com/?lang=pa-Guru) and [Shahmukhi](https://www.letsfixmoney.com/?lang=pa-Arab)
 - [Course](https://www.letsfixmoney.com/course/index.html) and [lessons with embedded videos](https://www.letsfixmoney.com/course/index.html#videos)
 - [Money Snapshot](https://www.letsfixmoney.com/apps/financial-reset/)
 
-English is the first-visit default. The top English/اردو control preserves the current page and entered values. A remembered preference applies later; `?lang=en` or `?lang=ur` overrides it.
+English is the first-visit default. The language bar preserves the current page and entered values. The homepage, seven stage introductions, Explore, book and author pages offer Punjabi in two scripts. Course lessons, tools and other pages offer English and Urdu. A direct language link overrides the remembered preference.
 
 ## Repository map
 
@@ -44,7 +45,7 @@ English is the first-visit default. The top English/اردو control preserves t
 | `apps/true-cost/`, `apps/investment/`, `apps/checklist/`, `apps/savings-planner/` | Other tools and calculation engines |
 | `activities/`, `calculators/`, [games/](games/README.md) | Exercises, mortgage calculator and financial games |
 | [android/](android/README.md) | Native shell and offline bundle of the shared Money Snapshot code |
-| [assets/i18n/](assets/i18n/README.md) | Authored Urdu copy, language runtime, RTL styling and local fonts |
+| [assets/i18n/](assets/i18n/README.md) | Authored Urdu and Punjabi copy, language controls, RTL styling and local fonts |
 | `scripts/`, `.github/workflows/` | Repeatable checks and Android build automation |
 | `docs/`, `AGENTS.md`, `CHANGELOG.md` | Project instructions and continuity |
 
