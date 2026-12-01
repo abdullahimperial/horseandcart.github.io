@@ -101,7 +101,10 @@ const rules=[
    "walmart store",
    "walmart ecommerce",
    "walmart neighborhood market",
-   "walmart purchase"
+   "walmart purchase",
+   "wm supercentre",
+   "wm superctr",
+   "wal mart supercentre"
   ],
   "negativeAliases": [
    "sam club",
@@ -120,7 +123,9 @@ const rules=[
    "costco whse",
    "costco wholesale",
    "costco.com",
-   "costco purchase"
+   "costco purchase",
+   "costco whsl",
+   "costco entrepot"
   ],
   "negativeAliases": [],
   "category": "Shopping",
@@ -168,7 +173,8 @@ const rules=[
    "staples",
    "staples.com",
    "staples direct",
-   "staples purchase"
+   "staples purchase",
+   "bureau en gros"
   ],
   "negativeAliases": [],
   "category": "Shopping",
@@ -412,7 +418,8 @@ const rules=[
   "name": "KFC",
   "aliases": [
    "kfc",
-   "kentucky fried chicken"
+   "kentucky fried chicken",
+   "poulet frit kentucky"
   ],
   "negativeAliases": [],
   "category": "Dining & shopping",
@@ -756,7 +763,9 @@ const rules=[
    "tim hortons",
    "tim horton s",
    "timhortons",
-   "tim hortons us"
+   "tim hortons us",
+   "tim horton",
+   "tim hortns"
   ],
   "negativeAliases": [],
   "category": "Dining & shopping",
@@ -855,7 +864,8 @@ const rules=[
    "costco vision",
    "costco optical #",
    "costco hearing",
-   "costco hearing aid"
+   "costco hearing aid",
+   "centre d'optique costco"
   ],
   "negativeAliases": [],
   "category": "Health & care",
@@ -1105,7 +1115,9 @@ const rules=[
   "aliases": [
    "costco gas",
    "costco gasoline",
-   "costco fuel"
+   "costco fuel",
+   "essence costco",
+   "costco gas stn"
   ],
   "category": "Transport",
   "sourceName": "Official merchant or organization website",
@@ -1275,6 +1287,513 @@ const rules=[
   ],
   "sourceName": "Official payment guide",
   "sourceUrl": "https://support.google.com/paymentscenter/answer/9003663"
+ },
+ {
+  "id": "studio:air_canada",
+  "name": "Air Canada",
+  "aliases": [
+   "air canada",
+   "aircanada",
+   "aircanada.com",
+   "air canada rouge"
+  ],
+  "negativeAliases": [
+   "air canada vacations",
+   "air canada centre",
+   "air canada foundation",
+   "air canada pilots",
+   "air canada credit card"
+  ],
+  "category": "Transport",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "air_canada"
+ },
+ {
+  "id": "studio:chipotle",
+  "name": "Chipotle",
+  "aliases": [
+   "chipotle mexican grill",
+   "chipotle online"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "chipotle"
+ },
+ {
+  "id": "studio:chick_fil_a",
+  "name": "Chick-fil-A",
+  "aliases": [
+   "chick-fil-a",
+   "chickfila",
+   "cfarestaurant"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "chick_fil_a"
+ },
+ {
+  "id": "studio:papa_johns",
+  "name": "Papa John's",
+  "aliases": [
+   "papa johns",
+   "papajohns",
+   "papa john s"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "papa_johns"
+ },
+ {
+  "id": "studio:popeyes",
+  "name": "Popeyes",
+  "aliases": [
+   "popeyes chicken",
+   "popeyes louisiana kitchen"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "popeyes"
+ },
+ {
+  "id": "studio:panda_express",
+  "name": "Panda Express",
+  "aliases": [
+   "panda express",
+   "panda exp"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "panda_express"
+ },
+ {
+  "id": "studio:arbys",
+  "name": "Arby's",
+  "aliases": [
+   "arbys",
+   "arby s",
+   "arbys restaurant"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "arbys"
+ },
+ {
+  "id": "studio:dairy_queen",
+  "name": "Dairy Queen",
+  "aliases": [
+   "dairy queen",
+   "dairy queen ltd",
+   "dairyqueen.com"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "dairy_queen"
+ },
+ {
+  "id": "studio:little_caesars",
+  "name": "Little Caesars",
+  "aliases": [
+   "little caesars",
+   "littlecaesars.com"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "little_caesars"
+ },
+ {
+  "id": "studio:baskin_robbins",
+  "name": "Baskin-Robbins",
+  "aliases": [
+   "baskin robbins",
+   "baskinrobbins"
+  ],
+  "negativeAliases": [],
+  "category": "Dining & shopping",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "baskin_robbins"
+ },
+ {
+  "id": "studio:national_car_rental",
+  "name": "National Car Rental",
+  "aliases": [
+   "national car rental",
+   "national rent a car",
+   "nationalcar.com"
+  ],
+  "negativeAliases": [],
+  "category": "Transport",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "national_car_rental"
+ },
+ {
+  "id": "studio:alamo_rent_a_car",
+  "name": "Alamo Rent A Car",
+  "aliases": [
+   "alamo rent a car",
+   "alamo car rental",
+   "alamo rac"
+  ],
+  "negativeAliases": [
+   "alamo drafthouse"
+  ],
+  "category": "Transport",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "alamo_rent_a_car"
+ },
+ {
+  "id": "studio:dollar_rent_a_car",
+  "name": "Dollar Rent A Car",
+  "aliases": [
+   "dollar rent a car",
+   "dollar car rental",
+   "dollar rac"
+  ],
+  "negativeAliases": [],
+  "category": "Transport",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "dollar_rent_a_car"
+ },
+ {
+  "id": "studio:thrifty_car_rental",
+  "name": "Thrifty Car Rental",
+  "aliases": [
+   "thrifty car rental",
+   "thrifty rent a car",
+   "thrifty rac"
+  ],
+  "negativeAliases": [],
+  "category": "Transport",
+  "sourceName": "Merchant Studio",
+  "sourceUrl": "https://github.com/jtvargas/merchant-studio",
+  "sourceId": "thrifty_car_rental"
+ },
+ {
+  "id": "official:food_basics",
+  "name": "Food Basics",
+  "category": "Groceries",
+  "aliases": [
+   "Food Basics",
+   "FoodBasics"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.corpo.metro.ca/en/about-us/food.html"
+ },
+ {
+  "id": "official:super_c",
+  "name": "Super C",
+  "category": "Groceries",
+  "aliases": [
+   "Super C alimentation",
+   "Marché Super C",
+   "Super C épicerie"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.corpo.metro.ca/en/about-us/food.html",
+  "numberedAliases": [
+   "SUPER C"
+  ]
+ },
+ {
+  "id": "official:marche_richelieu",
+  "name": "Marché Richelieu",
+  "category": "Groceries",
+  "aliases": [
+   "Marché Richelieu"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.corpo.metro.ca/en/about-us/food.html"
+ },
+ {
+  "id": "official:marche_ami",
+  "name": "Marché Ami",
+  "category": "Groceries",
+  "aliases": [
+   "Marché Ami"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.corpo.metro.ca/en/about-us/food.html"
+ },
+ {
+  "id": "official:metro_pharmacy",
+  "name": "Metro Pharmacy",
+  "category": "Health & care",
+  "aliases": [
+   "Metro Pharmacy",
+   "Pharmacie Metro"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.corpo.metro.ca/en/about-us/pharmacy.html"
+ },
+ {
+  "id": "official:food_basics_pharmacy",
+  "name": "Food Basics Pharmacy",
+  "category": "Health & care",
+  "aliases": [
+   "Food Basics Pharmacy",
+   "Food Basics Pharm"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.corpo.metro.ca/en/about-us/pharmacy.html"
+ },
+ {
+  "id": "official:buy_low_foods",
+  "name": "Buy-Low Foods",
+  "category": "Groceries",
+  "aliases": [
+   "Buy-Low Foods",
+   "Buylow Foods"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://pattisonfoodgroup.com/retail-banners/"
+ },
+ {
+  "id": "official:nesters_market",
+  "name": "Nesters Market",
+  "category": "Groceries",
+  "aliases": [
+   "Nesters Market"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://pattisonfoodgroup.com/retail-banners/"
+ },
+ {
+  "id": "official:pricesmart_foods",
+  "name": "PriceSmart Foods",
+  "category": "Groceries",
+  "aliases": [
+   "PriceSmart Foods",
+   "Price Smart Foods"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://pattisonfoodgroup.com/retail-banners/"
+ },
+ {
+  "id": "official:natures_fare",
+  "name": "Nature’s Fare Markets",
+  "category": "Groceries",
+  "aliases": [
+   "Natures Fare Markets",
+   "Natures Fare Market"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://pattisonfoodgroup.com/retail-banners/"
+ },
+ {
+  "id": "official:meinhardt",
+  "name": "Meinhardt Fine Foods",
+  "category": "Groceries",
+  "aliases": [
+   "Meinhardt Fine Foods",
+   "Meinhardt Foods"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://pattisonfoodgroup.com/retail-banners/"
+ },
+ {
+  "id": "official:atlantic_superstore",
+  "name": "Real Atlantic Superstore",
+  "category": "Groceries",
+  "aliases": [
+   "Real Atlantic Superstore",
+   "Atlantic Superstore",
+   "Atlantic Superstr"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.atlanticsuperstore.ca/en"
+ },
+ {
+  "id": "official:northmart",
+  "name": "NorthMart",
+  "category": "Shopping",
+  "aliases": [
+   "NorthMart",
+   "North Mart"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.northwest.ca/about-us/operations"
+ },
+ {
+  "id": "official:northern_store",
+  "name": "Northern Store",
+  "category": "Shopping",
+  "aliases": [
+   "Northern Store",
+   "Northern Stores"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://www.northwest.ca/about-us/operations"
+ },
+ {
+  "id": "official:canadian_tire_bank",
+  "name": "Canadian Tire Bank",
+  "category": "Other",
+  "aliases": [
+   "Canadian Tire Bank",
+   "Canadian Tire Mastercard",
+   "Triangle Mastercard",
+   "Canadian Tire Financial Services"
+  ],
+  "sourceName": "Official merchant or organization website",
+  "sourceUrl": "https://triangle.canadiantire.ca/en/credit-cards/digital-banking.html"
+ },
+ {
+  "id": "official:koodo_mobile",
+  "name": "Koodo Mobile",
+  "category": "Utilities",
+  "aliases": [
+   "Koodo Mobile",
+   "KoodoMobile"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.koodomobile.com/en/help/how-pay-your-bill"
+ },
+ {
+  "id": "official:atco_energy",
+  "name": "ATCO Energy",
+  "category": "Utilities",
+  "aliases": [
+   "ATCOenergy",
+   "ATCO Energy"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.atcoenergy.com/customer-care/faq"
+ },
+ {
+  "id": "official:enmax_energy",
+  "name": "ENMAX Energy",
+  "category": "Utilities",
+  "aliases": [
+   "Enmax Energy",
+   "Enmax Easymax"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.enmax.com/customer-support/for-my-home/payment-options"
+ },
+ {
+  "id": "official:manitoba_hydro",
+  "name": "Manitoba Hydro",
+  "category": "Utilities",
+  "aliases": [
+   "Manitoba Hydro",
+   "ManitobaHydro"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.hydro.mb.ca/account/billing/payment/"
+ },
+ {
+  "id": "official:saskenergy",
+  "name": "SaskEnergy",
+  "category": "Utilities",
+  "aliases": [
+   "SaskEnergy",
+   "Sask Energy"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.saskenergy.com/manage-account/pay-your-bill"
+ },
+ {
+  "id": "official:ns_power",
+  "name": "Nova Scotia Power",
+  "category": "Utilities",
+  "aliases": [
+   "Nova Scotia Power",
+   "NS Power Inc"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.nspower.ca/ways-to-pay"
+ },
+ {
+  "id": "official:hydro_quebec",
+  "name": "Hydro-Québec",
+  "category": "Utilities",
+  "aliases": [
+   "Hydro-Québec",
+   "HydroQuebec"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.hydroquebec.com/residential/customer-space/payment/payment-options.html"
+ },
+ {
+  "id": "official:toronto_hydro",
+  "name": "Toronto Hydro-Electric System",
+  "category": "Utilities",
+  "aliases": [
+   "Toronto Hydro Electric System",
+   "Toronto Hydro Electric",
+   "Toronto Hydro"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.torontohydro.com/for-home/ways-to-pay"
+ },
+ {
+  "id": "official:ottawa_water",
+  "name": "City of Ottawa water",
+  "category": "Utilities",
+  "aliases": [
+   "City of Ottawa Water",
+   "Ottawa City of Water"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://ottawa.ca/en/living-ottawa/water-utility-bills/pay-your-water-utility-bill/how-pay-your-water-utility-bill"
+ },
+ {
+  "id": "official:ottawa_tax",
+  "name": "City of Ottawa property tax",
+  "category": "Taxes",
+  "aliases": [
+   "Ottawa Property Taxes",
+   "Ottawa Property Tax"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://ottawa.ca/en/pay-through-financial-institution"
+ },
+ {
+  "id": "official:calgary_tax",
+  "name": "City of Calgary property tax",
+  "category": "Taxes",
+  "aliases": [
+   "Calgary City of Property Tax",
+   "Calgary Property Tax"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.calgary.ca/content/dam/www/cfod/finance/documents/property-tax/tax-bill-sample.pdf#page=2"
+ },
+ {
+  "id": "official:vancouver_tax",
+  "name": "City of Vancouver property tax",
+  "category": "Taxes",
+  "aliases": [
+   "Vancouver City Prop Tax",
+   "Vancouver Property Taxes",
+   "Vancouver Property Tax",
+   "Vancouver City of Tax",
+   "Vancouver City of Taxes",
+   "Vancouver City of Property Taxes",
+   "City of Vancouver Property Tax"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://vancouver.ca/home-property-development/pay-through-bank-and-credit-union.aspx"
  }
 ];
 root.ResetMerchantExtras={rules,version:'4f495fbc63a89c9ed8b9faac318d4826e29508d8'};

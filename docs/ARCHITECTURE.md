@@ -10,7 +10,7 @@ GitHub Pages serves static HTML/CSS/JavaScript and local images/fonts. There is 
 | Snapshot import/totals | `apps/financial-reset/engine.js`, `bank-files.js` | Imports, classification, coverage, income/spending/transfers |
 | Snapshot reports/plans | `guidance.js`, `resilience.js`, `intelligence.js`, `planner.js`, `plan-ui.js`, `dashboard.js` in that app | Assumptions, readiness, saved schema, action planning and reports |
 | Snapshot interaction | `app.js`, `journey.js`, `explore-engine.js`, `explore-ui.js`, `review-chart.js` | Five steps, editable review, charts and optional scenarios |
-| Merchant evidence | `merchant-extra.js`, `merchant-rules.js`, `MERCHANT-SOURCES.md` | Suggestions, source attribution and editable classification |
+| Merchant evidence | `merchant-extra.js`, `merchant-rules.js`, `MERCHANT-SOURCES.md` | Shared offline rules, source attribution and editable classification. The Canadian NSI section is generated from the reviewed selection in `scripts/merchant-data/` |
 | Website languages | `assets/i18n/` | English source, site-wide Urdu, opt-in Punjabi script catalogs, shared runtime and local fonts |
 | Currency | `assets/currency.js`, `assets/CURRENCY.md` | Scenario/display currency; never converts Snapshot CAD records |
 | Games | `games/assets/life-engine.js`, `life.js`, `board-geometry.js`, `snakes.js` | Arithmetic, interaction and artwork positioning |

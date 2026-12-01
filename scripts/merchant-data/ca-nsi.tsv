@@ -1,0 +1,196 @@
+source	id	name	wikidata	category	numbered_aliases	aliases
+amenity/cafe	49thparallelcoffeeroasters-aa8067	49th Parallel Coffee Roasters	Q104844785	Dining & shopping		49th Parallel Coffee Roasters
+amenity/cafe	aromaespressobar-872610	Aroma Espresso Bar	Q2909872	Dining & shopping		Aroma Espresso Bar
+amenity/cafe	blenzcoffee-aa8067	Blenz Coffee	Q4926090	Dining & shopping		Blenz Coffee
+amenity/cafe	cafedepot-aa8067	Café Dépôt	Q64924449	Dining & shopping		Café Dépôt
+amenity/cafe	jjbean-aa8067	JJ Bean	Q111937483	Dining & shopping		JJ Bean
+amenity/cafe	realfruitbubbletea-aa8067	Real Fruit Bubble Tea	Q66072331	Dining & shopping		Real Fruit Bubble Tea
+amenity/cafe	wavescoffeehouse-aa8067	Waves Coffee House	Q114096538	Dining & shopping		Waves Coffee House
+amenity/charging_station	circuitelectrique-1f220b	Circuit électrique	Q24934590	Transport		Circuit électrique recharge|Le Circuit électrique|Circuit électrique EV
+amenity/charging_station	electrifycanada-1f220b	Electrify Canada	Q104844533	Transport		Electrify Canada
+amenity/charging_station	flo-d2b245	FLO	Q64971203	Transport		FLO EV Charging|Recharge FLO|FLO EV
+amenity/fast_food	241pizza-e49d2e	241 Pizza	Q4631768	Dining & shopping		241 Pizza
+amenity/fast_food	basilbox-72d462	Basil Box	Q112966056	Dining & shopping		Basil Box
+amenity/fast_food	burritoboyz-72d462	Burrito Boyz	Q123409967	Dining & shopping		Burrito Boyz
+amenity/fast_food	chezashton-e49d2e	Chez Ashton	Q2963156	Dining & shopping		Chez Ashton
+amenity/fast_food	churchschicken-484ae5	Church's Chicken	Q1089932	Dining & shopping		Church's Chicken
+amenity/fast_food	dqgrillandchill-d2abf0	DQ Grill & Chill	Q1141226	Dining & shopping		DQ Grill & Chill|DQ Grill and Chill
+amenity/fast_food	extremepita-d2abf0	Extreme Pita	Q5422367	Dining & shopping		Extreme Pita
+amenity/fast_food	fatbastardburrito-e49d2e	Fat Bastard Burrito	Q123865546	Dining & shopping		Fat Bastard Burrito
+amenity/fast_food	fatburger-d2abf0	Fatburger	Q1397976	Dining & shopping		Fatburger
+amenity/fast_food	firehousesubs-d2abf0	Firehouse Subs	Q5451873	Dining & shopping		Firehouse Subs
+amenity/fast_food	fiveguys-f26f5c	Five Guys	Q1131810	Dining & shopping		Five Guys
+amenity/fast_food	freshslicepizza-e49d2e	Freshslice Pizza	Q5503082	Dining & shopping		Freshslice Pizza
+amenity/fast_food	gabrielpizza-e49d2e	Gabriel Pizza	Q5515791	Dining & shopping		Gabriel Pizza
+amenity/fast_food	ginospizza-e49d2e	Gino's Pizza	Q84029134	Dining & shopping		Gino's Pizza
+amenity/fast_food	herocertifiedburgers-e49d2e	Hero Certified Burgers	Q5742641	Dining & shopping		Hero Certified Burgers
+amenity/fast_food	ikeabistro-e746e6	IKEA Bistro	Q54078	Dining & shopping		IKEA Bistro
+amenity/fast_food	jimmythegreek-bf41de	Jimmy the Greek	Q17077817	Dining & shopping		Jimmy the Greek
+amenity/fast_food	jugojuice-e49d2e	Jugo Juice	Q119705456	Dining & shopping		Jugo Juice
+amenity/fast_food	kernelspopcorn-e49d2e	Kernels Popcorn	Q64876684	Dining & shopping		Kernels Popcorn
+amenity/fast_food	kingofdonair-e49d2e	King of Donair	Q6412223	Dining & shopping		King of Donair
+amenity/fast_food	lafleurrestaurant-e49d2e	Lafleur Restaurant	Q3216107	Dining & shopping		Lafleur Restaurant
+amenity/fast_food	orangejulius-d2abf0	Orange Julius	Q3355059	Dining & shopping		Orange Julius
+amenity/fast_food	osmows-d2abf0	Osmow's	Q115048716	Dining & shopping		Osmows|Osmows Shawarma
+amenity/fast_food	pitaland-72d462	Pita Land	Q133249489	Dining & shopping		Pita Land
+amenity/fast_food	pizzadepot-a3b89f	Pizza Depot	Q133254934	Dining & shopping		Pizza Depot
+amenity/fast_food	pizzasalvatore-e49d2e	Pizza Salvatoré	Q121738133	Dining & shopping		Pizza Salvatoré
+amenity/fast_food	pizzaville-e49d2e	Pizzaville	Q113001369	Dining & shopping		Pizzaville
+amenity/fast_food	quesada-e49d2e	Quesada	Q66070360	Dining & shopping		Quesada Burritos|Quesada Burrito
+amenity/fast_food	robinsdonuts-e49d2e	Robin's Donuts	Q7352199	Dining & shopping		Robin's Donuts
+amenity/fast_food	smokespoutinerie-e49d2e	Smoke's Poutinerie	Q7545801	Dining & shopping		Smoke's Poutinerie
+amenity/fast_food	southstreetburger-e49d2e	South Street Burger	Q123410175	Dining & shopping		South Street Burger
+amenity/fast_food	sthubertexpress-e49d2e	St-Hubert Express	Q3495225	Dining & shopping		St-Hubert Express
+amenity/fast_food	sushishop-e49d2e	Sushi Shop	Q64840990	Dining & shopping		Sushi Shop Canada|SushiShop
+amenity/fast_food	tacotime-d2abf0	Taco Time	Q7673969	Dining & shopping		Taco Time
+amenity/fast_food	tahinis-e49d2e	Tahini's	Q135991974	Dining & shopping		Tahinis Restaurant|Tahinis Mediterranean
+amenity/fast_food	teriyakiexperience-e49d2e	Teriyaki Experience	Q7702453	Dining & shopping		Teriyaki Experience
+amenity/fast_food	thaiexpress-d2abf0	Thaï Express	Q7711610	Dining & shopping		Thaï Express
+amenity/fast_food	theburgerspriest-e49d2e	The Burger's Priest	Q100255453	Dining & shopping		The Burger's Priest
+amenity/fast_food	topperspizza-e49d2e	Topper's Pizza	Q7825105	Dining & shopping		Topper's Pizza
+amenity/fast_food	villamadina-e49d2e	Villa Madina	Q64876884	Dining & shopping		Villa Madina
+amenity/fast_food	wingsup-e49d2e	WingsUp!	Q137167877	Dining & shopping		WingsUp|Wings Up Restaurants
+amenity/fuel	canadiantire-04874d	Canadian Tire Gas+	Q1032400	Transport		Canadian Tire Gas Bar|Canadian Tire Gas+|CDN Tire Gas Bar|Canadian Tire Gas|CT Gas Bar
+amenity/fuel	coop-04874d	Co-op	Q5440676	Transport		Co-op Gas Bar|Coop Gas Bar|Co-op Cardlock|Coop Cardlock
+amenity/fuel	fasgas-04874d	Fas Gas	Q61743505	Transport		Fas Gas Plus|Fas Gas
+amenity/fuel	husky-04874d	Husky	Q702049	Transport		Husky Gas|Husky Travel Centre|Husky Cardlock
+amenity/fuel	irving-337af2	Irving	Q1673286	Transport		Irving Oil|Irving Gas|Irving Big Stop
+amenity/fuel	petrocanada-04874d	Petro-Canada	Q1208279	Transport		Petro-Canada|PetroCanada
+amenity/fuel	pioneer-04874d	Pioneer	Q7196684	Transport		Pioneer Gas|Pioneer Energy
+amenity/fuel	supersavegas-04874d	Super Save Gas	Q136397758	Transport		Super Save Gas
+amenity/fuel	ufa-22e5cc	UFA	Q1809831	Transport		UFA Petroleum|UFA Cardlock
+amenity/pharmacy	brunet-b56451	Brunet	Q2926589	Health & care		Pharmacie Brunet|Brunet pharmacie|Brunet Plus
+amenity/pharmacy	familiprix-b56451	Familiprix	Q3064881	Health & care		Familiprix
+amenity/pharmacy	guardian-b56451	Guardian	Q65553864	Health & care		Guardian Pharmacy|Pharmacie Guardian
+amenity/pharmacy	ida-b56451	I.D.A.	Q65553883	Health & care		I.D.A. Pharmacy|IDA Pharmacy
+amenity/pharmacy	londondrugs-b56451	London Drugs	Q3258955	Health & care		London Drugs|London Drgs
+amenity/pharmacy	proxim-b56451	Proxim	Q3408523	Health & care		Pharmacie Proxim|Proxim pharmacie
+amenity/pharmacy	sobeyspharmacy-b56451	Sobeys Pharmacy	Q1143340	Health & care		Sobeys Pharmacy|Sobeys Pharm
+amenity/pharmacy	uniprix-b56451	Uniprix	Q683265	Health & care		Uniprix
+amenity/restaurant	bennyandco-e68b16	Benny & Co.	Q106963815	Dining & shopping		Benny & Co.|Benny et Co
+amenity/restaurant	bentosushi-85c92c	Bento Sushi	Q134445293	Dining & shopping		Bento Sushi
+amenity/restaurant	bostonpizza-85c92c	Boston Pizza	Q894578	Dining & shopping		Boston Pizza
+amenity/restaurant	cactusclubcafe-e68b16	Cactus Club Cafe	Q5016149	Dining & shopping		Cactus Club Cafe
+amenity/restaurant	chucksroadhouse-0314e3	Chuck's Roadhouse	Q132856003	Dining & shopping		Chuck's Roadhouse
+amenity/restaurant	eastsidemarios-e68b16	East Side Mario's	Q5329375	Dining & shopping		East Side Mario's
+amenity/restaurant	eggsmart-e68b16	Eggsmart	Q113001388	Dining & shopping		Eggsmart
+amenity/restaurant	freshii-2d261b	Freshii	Q5503051	Dining & shopping		Freshii
+amenity/restaurant	jackastors-85c92c	Jack Astor's	Q6111066	Dining & shopping		Jack Astor's
+amenity/restaurant	lonestartexasgrill-f8643e	Lone Star Texas Grill	Q133255608	Dining & shopping		Lone Star Texas Grill
+amenity/restaurant	montanas-e68b16	Montana's	Q17022490	Dining & shopping		Montanas BBQ|Montanas Cookhouse
+amenity/restaurant	moxies-12e5ab	Moxie's	Q6927497	Dining & shopping		Moxies Grill|Moxies Restaurant
+amenity/restaurant	mrmikes-e68b16	Mr. Mike's	Q6928929	Dining & shopping		Mr. Mike's
+amenity/restaurant	opaofgreece-e68b16	OPA! of Greece	Q127596609	Dining & shopping		OPA! of Greece
+amenity/restaurant	originaljoes-e68b16	Original Joe's	Q118744382	Dining & shopping		Original Joe's
+amenity/restaurant	pizzadelight-e68b16	Pizza Delight	Q3389502	Dining & shopping		Pizza Delight
+amenity/restaurant	poutineville-e68b16	Poutineville	Q125489462	Dining & shopping		Poutineville
+amenity/restaurant	purandsimple-e68b16	Pür & Simple	Q118558630	Dining & shopping		Pür & Simple
+amenity/restaurant	scaddabush-f8643e	Scaddabush	Q137363894	Dining & shopping		Scaddabush
+amenity/restaurant	shoelessjoes-e68b16	Shoeless Joe's	Q106195639	Dining & shopping		Shoeless Joe's
+amenity/restaurant	stateandmain-e68b16	State & Main	Q118744509	Dining & shopping		State & Main
+amenity/restaurant	sthubert-e68b16	St-Hubert	Q3495225	Dining & shopping	STHUBERT	Rôtisserie St-Hubert|St-Hubert BBQ|Restaurant St-Hubert|St Hubert Rôtisserie
+amenity/restaurant	stlouisbarandgrill-e68b16	St. Louis Bar & Grill	Q65567668	Dining & shopping		St. Louis Bar & Grill
+amenity/restaurant	swisschalet-e68b16	Swiss Chalet	Q2372909	Dining & shopping		Swiss Chalet
+amenity/restaurant	thechoppedleaf-85c92c	The Chopped Leaf	Q116904982	Dining & shopping		The Chopped Leaf
+amenity/restaurant	thekeg-85c92c	The Keg	Q7744066	Dining & shopping		The Keg Steakhouse|Keg Steakhouse
+amenity/restaurant	theoldspaghettifactory-e21bab	The Old Spaghetti Factory	Q7754912	Dining & shopping		The Old Spaghetti Factory
+amenity/restaurant	whitespot-e68b16	White Spot	Q7995414	Dining & shopping		White Spot Restaurant|White Spot Restaurants|White Spot Hospitality
+leisure/fitness_centre	econofitness-122858	Éconofitness	Q123073582	Recreation		Éconofitness
+leisure/fitness_centre	fit4less-aa8143	Fit4Less	Q64821050	Recreation		Fit4Less|Fit 4 Less
+leisure/fitness_centre	goodlifefitness-aa8143	GoodLife Fitness	Q3110654	Recreation		GoodLife Fitness|Good Life Fitness
+leisure/fitness_centre	orangetheoryfitness-f1c5c5	Orangetheory Fitness	Q25005163	Recreation		Orangetheory Fitness
+leisure/fitness_centre	planetfitness-9a38b2	Planet Fitness	Q7201095	Recreation		Planet Fitness
+leisure/fitness_centre	snapfitness-551086	Snap Fitness	Q7547254	Recreation		Snap Fitness
+shop/bakery	boulangerieange-8d5c0d	Boulangerie Ange	Q98383422	Groceries		Boulangerie Ange
+shop/bakery	cobsbread-515502	COBS Bread	Q116771375	Groceries		COBS Bread|COBSBread
+shop/car_parts	bensonautoparts-aab137	Benson Auto Parts	Q133249533	Transport		Benson Auto Parts
+shop/car_parts	lordcoautoparts-00c584	Lordco Auto Parts	Q120811641	Transport		Lordco Auto Parts
+shop/car_parts	napaautoparts-808aac	NAPA Auto Parts	Q6970842	Transport		NAPA Auto Parts
+shop/car_parts	partsource-b5fe01	PartSource	Q7140095	Transport		PartSource
+shop/car_repair	canadiantireautocentre-8cbc80	Canadian Tire Auto Centre	Q1032400	Transport		Canadian Tire Auto Centre|Canadian Tire Auto Center|Centre d'auto Canadian Tire|CDN Tire Auto
+shop/car_repair	greatcanadianoilchange-10e248	Great Canadian Oil Change	Q120502925	Transport		Great Canadian Oil Change
+shop/car_repair	jiffylube-3fdb50	Jiffy Lube	Q6192247	Transport		Jiffy Lube
+shop/car_repair	mistertransmission-10e248	Mister Transmission	Q24190642	Transport		Mister Transmission
+shop/car_repair	mrlube-10e248	Mr. Lube	Q17104067	Transport		Mr. Lube
+shop/car_repair	speedyautoservice-10e248	Speedy Auto Service	Q22318193	Transport		Speedy Auto Service
+shop/car_repair	speedyglass-10e248	Speedy Glass	Q119104960	Transport		Speedy Glass
+shop/car_repair	take5oilchange-3fdb50	Take 5 Oil Change	Q112359190	Transport		Take 5 Oil Change
+shop/car_repair	walmarttireandlubeexpresscentre-10e248	Walmart Tire & Lube Express Centre	Q483551	Transport		Walmart Tire & Lube Express Centre
+shop/clothes	arcteryx-ac779b	Arc'teryx	Q3271455	Shopping		Arc'teryx
+shop/clothes	ardene-d1f154	Ardene	Q2860764	Shopping		Ardene
+shop/clothes	aritzia-0615dc	Aritzia	Q4791147	Shopping		Aritzia
+shop/clothes	bikinivillage-9e1367	Bikini Village	Q123409891	Shopping		Bikini Village
+shop/clothes	clubmonaco-ac779b	Club Monaco	Q2979949	Shopping		Club Monaco
+shop/clothes	eddiebauer-6680bd	Eddie Bauer	Q842174	Shopping		Eddie Bauer
+shop/clothes	harryrosen-9e1367	Harry Rosen	Q16983381	Shopping		Harry Rosen
+shop/clothes	indochino-0615dc	Indochino	Q64448127	Shopping		Indochino
+shop/clothes	joefresh-9e1367	Joe Fresh	Q6209926	Shopping		Joe Fresh
+shop/clothes	lasenza-728022	La Senza	Q3212802	Shopping		La Senza
+shop/clothes	lequipeur-36b8ca	L'Équipeur	Q6766373	Shopping		L'Équipeur|L Equipeur
+shop/clothes	marks-0d69da	Mark's	Q6766373	Shopping		Marks Work Wearhouse|Marks Work Warehouse|Marks Workwear
+shop/clothes	melanielyne-9e1367	Melanie Lyne	Q64861470	Shopping		Melanie Lyne
+shop/clothes	penningtons-9e1367	Penningtons	Q16956527	Shopping		Penningtons
+shop/clothes	reitmans-9e1367	Reitmans	Q7310506	Shopping		Reitmans
+shop/clothes	rwandco-9e1367	RW&CO.	Q65965663	Shopping		RW&CO.
+shop/clothes	suzyshier-9e1367	Suzy Shier	Q65464976	Shopping		Suzy Shier
+shop/clothes	tiptoptailors-9e1367	Tip Top Tailors	Q7808781	Shopping		Tip Top Tailors
+shop/clothes	urbanplanet-9e1367	Urban Planet	Q112965875	Shopping		Urban Planet
+shop/convenience	bonisoir-eea72f	Boni-Soir	Q126371804	Shopping		Boni-Soir
+shop/convenience	couchetard-eea72f	Couche-Tard	Q2836957	Shopping		Couche-Tard
+shop/department_store	canadiantire-63d0ba	Canadian Tire	Q1032400	Shopping	CTIRE	Canadian Tire|CDN Tire|CDN Tire Store
+shop/department_store	gianttiger-07b2aa	Giant Tiger	Q5558429	Shopping		Giant Tiger|Tigre Géant|GiantTiger
+shop/department_store	winners-c81e81	Winners	Q845257	Shopping	WINNERS	Winners Merchants|Winners Homesense
+shop/doityourself	bathdepot-fd1fd9	Bath Depot		Home renovation		Bath Depot|Bain Dépôt
+shop/electronics	bestbuyexpress-88d59f	Best Buy Express	Q3212934	Shopping		Best Buy Express|BestBuy Express
+shop/electronics	visionselectronics-88d59f	Visions Electronics	Q113001366	Shopping		Visions Electronics
+shop/frozen_food	mandmfoodmarket-3f4a2c	M&M Food Market	Q6711827	Groceries		M&M Food Market|M and M Food Market|M&M Meat Shops|Les aliments M&M
+shop/furniture	lazboy-637554	La-Z-Boy	Q6391583	Shopping		La-Z-Boy
+shop/furniture	leons-8eabee	Leon's	Q6524456	Shopping		Leons Furniture|Meubles Léon
+shop/furniture	structube-a33c55	Structube	Q17022054	Shopping		Structube
+shop/furniture	thebrick-a33c55	The Brick	Q7720000	Shopping		The Brick Furniture|The Brick Warehouse|Brick Warehouse
+shop/furniture	urbanbarn-a33c55	Urban Barn	Q62515207	Shopping		Urban Barn
+shop/hardware	canac-f34a8a	Canac	Q2935743	Home renovation	CANAC	Canac Marquis|Quincaillerie Canac
+shop/hardware	homehardware-98155f	Home Hardware	Q3139611	Home renovation		Home Hardware
+shop/hardware	leevalley-98155f	Lee Valley	Q17050668	Home renovation		Lee Valley Tools|Outils Lee Valley
+shop/health_food	healthyplanet-b5c6bb	Healthy Planet	Q113001393	Groceries		Healthy Planet Canada|Healthy Planet Store
+shop/optician	fyidoctors-8232b6	FYidoctors	Q119574464	Health & care		FYidoctors
+shop/optician	hakimoptical-8232b6	Hakim Optical	Q28232761	Health & care		Hakim Optical
+shop/optician	laurieroptical-8c405e	Laurier Optical	Q133255927	Health & care		Laurier Optical
+shop/optician	lenscrafters-108284	LensCrafters	Q6523209	Health & care		LensCrafters
+shop/optician	pearlevision-108284	Pearle Vision	Q2231148	Health & care		Pearle Vision
+shop/optician	theodoreandpringleoptical-8232b6	Theodore & Pringle Optical	Q122811127	Health & care		Theodore & Pringle Optical|Theodore and Pringle Optical
+shop/optician	warbyparker-108284	Warby Parker	Q7968882	Health & care		Warby Parker
+shop/outdoor	bassproshops-069867	Bass Pro Shops	Q4867953	Shopping		Bass Pro Shops
+shop/outdoor	cabelas-069867	Cabela's	Q2793714	Shopping		Cabela's
+shop/outdoor	mecmountainequipmentcompany-388b66	MEC Mountain Equipment Company	Q104867916	Shopping		MEC Mountain Equipment Company|Mountain Equipment Company|Mountain Equipment Co-op
+shop/outdoor	mountainwarehouse-19caf6	Mountain Warehouse	Q6925414	Shopping		Mountain Warehouse
+shop/pet	globalpetfoods-4f78bb	Global Pet Foods	Q57985699	Shopping		Global Pet Foods
+shop/pet	mondou-4f78bb	Mondou	Q130223796	Shopping		Mondou
+shop/pet	petplanet-852051	Pet Planet	Q133566481	Shopping		Pet Planet
+shop/pet	petsmart-e394eb	PetSmart	Q3307147	Shopping		PetSmart
+shop/pet	petvalu-e394eb	Pet Valu	Q58009635	Shopping		Pet Valu|PetValu
+shop/second_hand	valuevillage-d58a94	Value Village	Q135741450	Shopping		Value Village
+shop/shoes	softmoc-189a70	Soft Moc	Q65012391	Shopping		Soft Moc|SoftMoc
+shop/shoes	theshoecompany-189a70	The Shoe Company	Q7763892	Shopping		The Shoe Company
+shop/shoes	workauthority-189a70	Work Authority	Q133255976	Shopping		Work Authority Canada|WorkAuthority
+shop/sports	golftown-80660e	Golf Town	Q112966691	Shopping		Golf Town
+shop/sports	playitagainsports-2a6203	Play It Again Sports	Q7203029	Shopping		Play It Again Sports
+shop/sports	prohockeylife-80660e	Pro Hockey Life	Q123466336	Shopping		Pro Hockey Life
+shop/sports	runningroom-2a6203	Running Room	Q102351412	Shopping		Running Room Canada|The Running Room
+shop/sports	sourceforsports-80660e	Source For Sports	Q120792804	Shopping		Source For Sports
+shop/sports	sportchek-80660e	Sport Chek	Q3494037	Shopping		Sport Chek|SportChek
+shop/supermarket	hmart-90050a	H Mart	Q5636306	Groceries		H Mart|HMart
+shop/supermarket	iga-166dbe	IGA	Q3146662	Groceries	IGA	IGA Extra|IGA Supermarket|IGA Marché
+shop/supermarket	maxi-76454b	Maxi	Q3302441	Groceries	MAXI	Maxi & Cie|Maxi et Cie|Maxi épicerie
+shop/supermarket	metro-7dcd78	Metro	Q1145669	Groceries	METRO	Metro Plus|Metro épicerie|Metro grocery
+shop/supermarket	rabba-388e9d	Rabba	Q109659398	Groceries		Rabba Fine Foods
+shop/supermarket	thesourcebulkfoods-ff3d2b	The Source Bulk Foods	Q113771168	Groceries		The Source Bulk Foods
+shop/toys	buildabearworkshop-0e7d81	Build-A-Bear Workshop	Q1002992	Shopping		Build-A-Bear Workshop
+shop/toys	mastermindtoys-64674c	Mastermind Toys	Q55138088	Shopping		Mastermind Toys
+shop/toys	toysrus-64674c	Toys R Us	Q85847837	Shopping		Toys R Us|ToysRUs
+shop/tyres	costcotirecentre-557aba	Costco Tire Centre	Q715583	Transport		Costco Tire Centre|Costco Tire Center|Centre du pneu Costco
+shop/tyres	fountaintire-20a245	Fountain Tire	Q5474771	Transport		Fountain Tire
+shop/tyres	kaltire-20a245	Kal Tire	Q6349904	Transport		Kal Tire
+shop/tyres	oktire-20a245	OK Tire	Q118368331	Transport		OK Tire
+shop/variety_store	dollarama-05b191	Dollarama	Q3033947	Shopping		Dollarama
+shop/variety_store	greatcanadiandollarstore-f36c63	Great Canadian Dollar Store	Q17107560	Shopping		Great Canadian Dollar Store

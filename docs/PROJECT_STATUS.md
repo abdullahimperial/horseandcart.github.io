@@ -2,7 +2,13 @@
 
 Updated 30 November 2026 (Edmonton).
 
-## Money Snapshot merchant codes
+## Canadian merchant catalog
+
+[PR #11](https://github.com/abdullahimperial/horseandcart.github.io/pull/11) extends the earlier 137-rule head `6c3d5d0` to 373 shared merchant, department and payee rules. Main had 122. The [source register and results](../apps/financial-reset/MERCHANT-SOURCES.md#canadian-merchant-catalog) document the selection, upstream verification commands, six deliberate misses and 37 negative controls. Reviewers can compare releases against the same fictional inputs using `scripts/measure_merchant_coverage.cjs`.
+
+The 195 newly generated NSI entries passed verification against the pinned upstream blobs. Local repository checks passed 181 JavaScript tests, six Android bundle tests and four narration tests. The offline bundle built from the shared sources. The Android workflow exercises a numbered RCSS description in the bundled review table before native compilation. For device acceptance, import a fictional purchase and a repayment on the Preview APK for this PR head.
+
+## Earlier Money Snapshot merchant codes
 
 [PR #11](https://github.com/abdullahimperial/horseandcart.github.io/pull/11) started from main `4b8490b` and incorporates the Punjabi introduction update at `1ee7298`. The [source register](../apps/financial-reset/MERCHANT-SOURCES.md#statement-mccs-and-canadian-payees-30-november-2026) documents the 71-code CSV lookup, review precedence and 15 new merchant/payee identities. The website and Android load the same data. No live lookup or private examples are used.
 

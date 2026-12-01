@@ -35,18 +35,23 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
  await page.screenshot({path:path.resolve(__dirname,'../app/build/android-preview.png'),fullPage:false});
  // A fresh file upload must clear the demo; user transactions never mix with samples.
  await page.locator('.guided-steps [data-step="import"]').click();
- await page.setInputFiles('#card-file',{name:'card.csv',mimeType:'text/csv',buffer:Buffer.from('Merchant Category Code,Date,Description,Amount\n5411,2026-09-01,Fictional Vendor,100\n5411,2026-09-10,PAYMENT RECEIVED,-100')});
+ await page.setInputFiles('#card-file',{name:'card.csv',mimeType:'text/csv',buffer:Buffer.from('Merchant Category Code,Date,Description,Amount\n5411,2026-09-01,Fictional Vendor,100\n,2026-09-02,RCSS #0842 EDMONTON,15\n5411,2026-09-10,PAYMENT RECEIVED,-100')});
  await page.setInputFiles('#chequing-file',{name:'chequing.csv',mimeType:'text/csv',buffer:Buffer.from('Date,Description,Amount\n2026-09-01,PAYROLL,1000\n2026-09-09,CREDIT CARD PMT,-100\n2026-09-10,TELUS PAYMENT,-20')});
  assert.equal(await page.locator('#card-mcc').inputValue(),'0');
  assert.equal(await page.locator('#card-description').inputValue(),'2');
  assert.equal(await page.locator('#chequing-mcc').inputValue(),'-1');
  await page.click('#import');await page.waitForSelector('#review-section:not([hidden])');
  await page.locator('#transactions').waitFor({state:'visible'});
- assert.equal(await page.locator('#transactions > tr').count(),5);
+ assert.equal(await page.locator('#transactions > tr').count(),6);
  for(const description of ['PAYMENT RECEIVED','CREDIT CARD PMT']){
   assert.equal(await page.getByLabel(new RegExp('^Category for '+description+' on ')).inputValue(),'Transfer / card payment');
  }
- assert.ok((await page.locator('#import-quality').innerText()).includes('5 non-zero transactions'));
+ assert.ok((await page.locator('#import-quality').innerText()).includes('6 non-zero transactions'));
+ const canadian=page.locator('#transactions tr').filter({hasText:'RCSS #0842 EDMONTON'});
+ assert.equal(await canadian.locator('[data-category]').inputValue(),'Groceries');
+ assert.equal(await canadian.locator('bdi').filter({hasText:'Real Canadian Superstore'}).textContent(),'Real Canadian Superstore');
+ assert.match(await canadian.getByRole('link',{name:'Name source'}).getAttribute('href'),/name-suggestion-index/);
+ assert.equal(await canadian.getByRole('link',{name:'Code reference'}).count(),0);
  const purchase=page.locator('#transactions tr').filter({hasText:'Fictional Vendor'});
  assert.equal(await purchase.locator('[data-category]').inputValue(),'Groceries');
  assert.match(await purchase.getByRole('link',{name:'Code reference'}).getAttribute('href'),/^https:\/\/www\.interac\.ca\//);
@@ -58,7 +63,7 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
  await purchase.getByRole('link',{name:'کوڈ کا ماخذ'}).waitFor();
  assert.equal(await purchase.locator('bdi').filter({hasText:'5411'}).textContent(),'5411');
  assert.equal(await purchase.locator('[data-category]').inputValue(),'Shopping');
- assert.equal(await page.locator('#transactions > tr').count(),5);
+ assert.equal(await page.locator('#transactions > tr').count(),6);
  for(const description of ['PAYMENT RECEIVED','CREDIT CARD PMT']){
   assert.equal(await page.locator('#transactions tr').filter({hasText:description}).locator('select[data-category]').inputValue(),'Transfer / card payment');
  }
@@ -70,6 +75,6 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
   ...window.ResetEngine.normalize(window.ResetEngine.parseCSV('Date,Description,Amount\n2026-09-01,PAYROLL,1000\n2026-09-09,CREDIT CARD PMT,-100'),{date:0,description:1,amount:2,mode:'signed',positive:'in'},'chequing').transactions
  ],'2026-09-01','2026-09-30').total);
  assert.equal(summary,100);assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
- console.log(JSON.stringify({demos:4,nativeExports:2,nativePrint:true,importedRows:5,urduOffline:true,spendingWithRepayment:summary,errors,missing,screenshot:path.resolve(__dirname,'../app/build/android-preview.png')}));
+ console.log(JSON.stringify({demos:4,nativeExports:2,nativePrint:true,importedRows:6,urduOffline:true,spendingWithRepayment:summary,errors,missing,screenshot:path.resolve(__dirname,'../app/build/android-preview.png')}));
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1);});

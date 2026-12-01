@@ -23,6 +23,7 @@ def main():
     if not tests:
         raise SystemExit('No JavaScript tests were found.')
     commands = [
+        [sys.executable, "scripts/generate_canadian_merchants.py", "--check"],
         [node, '--test', *[str(p.relative_to(ROOT)) for p in sorted(tests)]],
         [sys.executable, '-m', 'unittest', 'discover', '-s', 'android/tests', '-p', 'test_*.py'],
         [sys.executable, '-m', 'unittest', 'discover', '-s', 'media/video-production', '-p', 'test_*.py'],

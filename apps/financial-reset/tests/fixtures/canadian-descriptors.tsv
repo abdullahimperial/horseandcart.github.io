@@ -1,0 +1,125 @@
+expectation	description	merchant	category
+match	DEBIT PURCHASE RCSS #0482 EDMONTON AB	Real Canadian Superstore	Groceries
+match	POS SDM STORE #051 EDMONTON AB	Shoppers Drug Mart	Health & care
+match	ACHAT METRO #0641 QUEBEC QC	Metro	Groceries
+match	IGA STORE 0423 LAVAL QC	IGA	Groceries
+match	SUPER C #0441 GATINEAU QC	Super C	Groceries
+match	POS PURCHASE CTIRE#0570 PRINCE ALBERT SK	Canadian Tire	Shopping
+match	MAXI #0053 DRUMMONDVILLE QC	Maxi	Groceries
+match	ACHAT MARCHE RICHELIEU #019 RIMOUSKI	Marché Richelieu	Groceries
+match	MAXI ET CIE LONGUEUIL	Maxi	Groceries
+match	POS FOODBASICS #441 HAMILTON ON	Food Basics	Groceries
+match	INTERAC FOOD BASICS PHARM #072 OTTAWA	Food Basics Pharmacy	Health & care
+match	METRO PHARMACY AJAX	Metro Pharmacy	Health & care
+match	PJC JEAN COUTU LAVAL	Jean Coutu	Health & care
+match	PHARMACIE BRUNET QUEBEC	Brunet	Health & care
+match	FAMILIPRIX*GATINEAU	Familiprix	Health & care
+match	INTERAC UNIPRIX #453	Uniprix	Health & care
+match	LONDON DRGS #024 CALGARY	London Drugs	Health & care
+match	VISA DEBIT FYIDOCTORS RED DEER	FYidoctors	Health & care
+match	KAL TIRE 501 PRINCE GEORGE	Kal Tire	Transport
+match	CDN TIRE GAS BAR SASKATOON	Canadian Tire Gas+	Transport
+match	CDN TIRE AUTO EDMONTON	Canadian Tire Auto Centre	Transport
+match	POS COOP CARDLOCK YORKTON	Co-op	Transport
+match	POS UFA PETROLEUM CAMROSE	UFA	Transport
+match	ESSENCE COSTCO QUEBEC	Costco Gasoline	Transport
+match	CENTRE DU PNEU COSTCO LAVAL	Costco Tire Centre	Transport
+match	COSTCO PHARMACY #004 HALIFAX	Costco Pharmacy	Health & care
+match	COSTCO FOOD COURT REGINA	Costco Food Court	Dining & shopping
+match	PETROCANADA #421 MOOSE JAW	Petro-Canada	Transport
+match	RECHARGE FLO QUEBEC	FLO	Transport
+match	IRVING BIG STOP MONCTON	Irving	Transport
+match	AIR CANADA ROUGE 00001	Air Canada	Transport
+match	NATIONAL CAR RENTAL WINNIPEG	National Car Rental	Transport
+match	THRIFTY RAC YEG	Thrifty Car Rental	Transport
+match	COBSBREAD EDMONTON	COBS Bread	Groceries
+match	BUYLOW FOODS KAMLOOPS	Buy-Low Foods	Groceries
+match	NESTERS MARKET WHISTLER	Nesters Market	Groceries
+match	NORTHMART IQALUIT	NorthMart	Shopping
+match	NORTHERN STORE INUVIK	Northern Store	Shopping
+match	ATLANTIC SUPERSTR FREDERICTON	Real Atlantic Superstore	Groceries
+match	INTERAC GIANTTIGER #112 BRANDON	Giant Tiger	Shopping
+match	TIGRE GEANT GATINEAU	Giant Tiger	Shopping
+match	M & M MEAT SHOPS BARRIE	M&M Food Market	Groceries
+match	BUREAU EN GROS LAVAL	Staples	Shopping
+match	SPORTCHEK GRANDE PRAIRIE	Sport Chek	Shopping
+match	VALUE VILLAGE VICTORIA	Value Village	Shopping
+match	MEC MOUNTAIN EQUIPMENT COMPANY	MEC Mountain Equipment Company	Shopping
+match	L EQUIPEUR STORE LAVAL	L'Équipeur	Shopping
+match	POS PETVALU CHARLOTTETOWN	Pet Valu	Shopping
+match	LEE VALLEY TOOLS OTTAWA	Lee Valley	Home renovation
+match	HOME HARDWARE BUILDING CENTRE DAUPHIN	Home Hardware Building Centre	Home renovation
+match	CDN TIRE STORE REGINA	Canadian Tire	Shopping
+match	TRIANGLE MASTERCARD	Canadian Tire Bank	Other
+match	WM SUPERCTR #512 YELLOWKNIFE	Walmart	Shopping
+match	SAVE ON FDS WHITEHORSE	Save-On-Foods	Groceries
+match	YOUR INDEP GROCER YELLOWKNIFE	Your Independent Grocer	Groceries
+match	TIM HORTNS #339 FORT MCMURRAY	Tim Hortons	Dining & shopping
+match	SQ *JUGO JUICE EDMONTON	Jugo Juice	Dining & shopping
+match	BOSTON PIZZA #004 REGINA	Boston Pizza	Dining & shopping
+match	ROTISSERIE ST HUBERT QUEBEC	St-Hubert	Dining & shopping
+match	ST HUBERT EXPRESS LAVAL	St-Hubert Express	Dining & shopping
+match	PIZZA SALVATORE SHERBROOKE	Pizza Salvatoré	Dining & shopping
+match	PANDA EXP CALGARY	Panda Express	Dining & shopping
+match	POULET FRIT KENTUCKY MONTREAL	KFC	Dining & shopping
+match	DQ GRILL AND CHILL WINNIPEG	DQ Grill & Chill	Dining & shopping
+match	5 POS TARIF PRESTO FARE HX012	PRESTO contactless	Transport
+match	PREAUTHORIZED SASKENERGY SK	SaskEnergy	Utilities
+match	PAIEMENT HYDROQUEBEC	Hydro-Québec	Utilities
+match	BILL PAYMENT MANITOBA HYDRO	Manitoba Hydro	Utilities
+match	NS POWER INC HALIFAX	Nova Scotia Power	Utilities
+match	KOODOMOBILE PAD	Koodo Mobile	Utilities
+match	ATCOENERGY EDMONTON	ATCO Energy	Utilities
+match	ENMAX ENERGY CALGARY	ENMAX Energy	Utilities
+match	TORONTO HYDRO-ELECTRIC SYSTEM	Toronto Hydro-Electric System	Utilities
+match	BILL PMT VANCOUVER CITY PROP TAX	City of Vancouver property tax	Taxes
+match	CALGARY (CITY OF) PROPERTY TAX	City of Calgary property tax	Taxes
+match	CITY OF OTTAWA-WATER	City of Ottawa water	Utilities
+match	OTTAWA PROPERTY TAXES	City of Ottawa property tax	Taxes
+match	FIT 4 LESS LONDON ON	Fit4Less	Recreation
+match	ECONOFITNESS LAVAL	Éconofitness	Recreation
+match	HOTSPOT PARKING EDMONTON	HotSpot Parking	Transport
+match	VISA STARBUCKS #240 GRANDE PRAIRIE	Starbucks	Dining & shopping
+review	RCSS 0180 EDMONTON	Real Canadian Superstore	Groceries
+review	SDM TORONTO	Shoppers Drug Mart	Health & care
+review	IGA MONTREAL	IGA	Groceries
+review	CT 0184 EDMONTON	Canadian Tire	Shopping
+review	DQ REGINA	Dairy Queen	Dining & shopping
+review	CO-OP SASKATOON	Co-op	Transport
+negative	METRO TAXI #441 TORONTO	-	-
+negative	IGA CONTRACTING #048 WINNIPEG	-	-
+negative	MAXI DENTAL CLINIC LAVAL	-	-
+negative	SDM CONSULTING #188	-	-
+negative	INTERAC PAYMENT TO RCSS PTA	-	-
+negative	SDM#123456789C	-	-
+negative	INVOICE SDM #045	-	-
+negative	SDM #045A	-	-
+negative	METRO 5411	-	-
+negative	SUPER C COMPUTER SERVICES	-	-
+negative	CO-OP HOUSING MEMBERSHIP	-	-
+negative	UFA COMMUNITY HOCKEY	-	-
+negative	CT TUTORING SERVICES	-	-
+negative	FLO PLUMBING LTD	-	-
+negative	GUARDIAN SECURITY MONTREAL	-	-
+negative	INDEPENDENT MUSIC SHOP	-	-
+negative	LANDMARK SURVEYING	-	-
+negative	ADONIS BARBER SHOP	-	-
+negative	POPEYES SUPPLEMENTS	-	-
+negative	AIR CANADA CENTRE CONCERT	-	-
+negative	NATIONAL CAR WASH	-	-
+negative	PIONEER CREDIT UNION	-	-
+negative	MONTANAS ELECTRIC	-	-
+negative	BRUNET ET FILS PLOMBERIE	-	-
+negative	VANCOUVER CITY PROP MANAGEMENT	-	-
+negative	CITY OF OTTAWA PERMITS	-	-
+negative	KINGSTON HYDRO ELECTRIC	-	-
+negative	KOODOO CONSULTING	-	-
+negative	PLANET FITNESSWARE	-	-
+negative	SPORTCHEKOUT SERVICES	-	-
+negative	FOOD BASICSIDE CO	-	-
+negative	UNRELATED VENDOR #5411	-	-
+negative	NORTHERN DESIGN CO-OP	-	-
+negative	CHIPOTLE PEPPER MARKET	-	-
+negative	IRVING DESIGN STUDIO	-	-
+negative	INTUITIVE HOME DESIGNS	-	-
+negative	ATCO TRAILERS	-	-

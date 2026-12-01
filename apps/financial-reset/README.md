@@ -99,11 +99,15 @@ Only chequing balances supply recorded cash. The last dated balance is shown wit
 `merchant-rules.js` adds 53 curated entries from the BSD-3-Clause Name Suggestion Index, with retained NSI and Wikidata identifiers. Longer specific merchant names win over generic retailers, while financial context rules take precedence. Categories remain editable. See [sources, matching notes and format limits](MERCHANT-SOURCES.md) and [the retained licence](LICENSE-merchant-data.txt). No paid SDK, lookup service, account login or remote financial-data processing is used.
 
 
+## Canadian merchant recognition
+
+The shared app recognizes 373 merchant, department and payee identities. Examples include Edmonton’s RCSS and SDM descriptions with marked store numbers, Québec grocery and pharmacy banners, northern general stores, and municipal utility and tax payments. In Review you can see the source of a name match and edit the suggested category. An unlabelled chequing credit from a retailer remains available for review. The [source register](MERCHANT-SOURCES.md#canadian-merchant-catalog) contains the generation commands, licences and fictional benchmark.
+
 ## Merchant category codes and Canadian payees (30 November 2026)
 
 Credit-card and chequing CSVs can include an optional four-digit merchant category code (MCC) column. Check the suggested column during import or choose it manually. The review table displays the supplied code and links to its reference when supported. A supported code can categorize an unfamiliar purchase or a labelled refund. For example, 5552 suggests Transport for an EV charge. Users can correct the suggestion and still see the imported code.
 
-The offline pack now recognizes 71 household MCCs across 14 budget categories and 137 merchant/service identities. Among the 15 new identities are PRESTO contactless, Edmonton's HotSpot Parking, BC Hydro, Freedom Mobile, Toronto tax and utility bills, and university payees. These names also work in supported exports that have no MCC. See the [source register and precedence rules](MERCHANT-SOURCES.md#statement-mccs-and-canadian-payees-30-november-2026).
+The initial MCC update recognized 71 household MCCs across 14 budget categories and 137 merchant/service identities. Among the 15 new identities are PRESTO contactless, Edmonton's HotSpot Parking, BC Hydro, Freedom Mobile, Toronto tax and utility bills, and university payees. These names also work in supported exports that have no MCC. See the [source register and precedence rules](MERCHANT-SOURCES.md#statement-mccs-and-canadian-payees-30-november-2026).
 
 ## Expanded merchant evidence (7 November 2026, Edmonton)
 

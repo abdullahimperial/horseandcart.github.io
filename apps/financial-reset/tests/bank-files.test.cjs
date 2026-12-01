@@ -126,6 +126,6 @@ test('asynchronous file loading keeps the latest selection when an earlier read 
  assert.equal(state.names.card,'new.qbo');assert.equal(state.parsed.card.accounts[0].records[0].signed,-10);
 });
 test('all sourced aliases carry provenance and belong to valid editable categories',()=>{
- assert.equal(globalThis.ResetMerchants.rules.length,53);
+ assert.equal(globalThis.ResetMerchants.rules.length,248);
  for(const rule of globalThis.ResetMerchants.rules){assert.ok(rule.nsi);assert.match(rule.source,/^data\/brands\//);assert.ok(E.categories.includes(rule.category));for(const alias of rule.aliases)assert.ok(globalThis.ResetMerchants.match(alias),alias);}
 });
