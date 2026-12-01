@@ -1112,6 +1112,169 @@ const rules=[
   "sourceUrl": "https://www.costco.ca/w/-/ab/edmonton/154",
   "note": "Costco fuel-station wording, separate from warehouse shopping.",
   "negativeAliases": []
+ },
+ {
+  "id": "official:presto_contactless",
+  "name": "PRESTO contactless",
+  "category": "Transport",
+  "aliases": [
+   "presto fare",
+   "presto unpaid fare",
+   "presto inspection"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.prestocard.ca/en/help-centre/help-by-topic/faq?type=prestoContactless"
+ },
+ {
+  "id": "official:hotspot_parking",
+  "name": "HotSpot Parking",
+  "category": "Transport",
+  "aliases": [
+   "hotspot parking"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.edmonton.ca/programs_services/apps_mobile/hotspot-parking-app"
+ },
+ {
+  "id": "official:bc_hydro",
+  "name": "BC Hydro",
+  "category": "Utilities",
+  "aliases": [
+   "bc hydro"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://app.bchydro.com/accounts-billing/bill-payment/ways-to-pay.html"
+ },
+ {
+  "id": "official:hydro_one_networks",
+  "name": "Hydro One Networks",
+  "category": "Utilities",
+  "aliases": [
+   "hydro one networks",
+   "hydroonenetworks"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.hydroone.com/rates-and-billing/billing-and-payments"
+ },
+ {
+  "id": "official:freedom_mobile",
+  "name": "Freedom Mobile",
+  "category": "Utilities",
+  "aliases": [
+   "freedom mobile"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.freedommobile.ca/en-CA/support/about-payment-options"
+ },
+ {
+  "id": "official:encor",
+  "name": "Encor by EPCOR",
+  "category": "Utilities",
+  "aliases": [
+   "encor by epcor",
+   "encor commercial"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.epcor.com/content/dam/epcor/encor-marketing/documents/encor-commercial-bill-example.pdf#page=2"
+ },
+ {
+  "id": "official:toronto_property_tax",
+  "name": "City of Toronto property tax",
+  "category": "Taxes",
+  "aliases": [
+   "toronto city of property taxes",
+   "toronto city of property tax",
+   "city of toronto tax",
+   "city of toronto property taxes",
+   "toronto city property taxes"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.toronto.ca/services-payments/property-taxes-utilities/making-online-payments/"
+ },
+ {
+  "id": "official:toronto_utility",
+  "name": "City of Toronto utilities",
+  "category": "Utilities",
+  "aliases": [
+   "toronto city of utility",
+   "city of toronto utility",
+   "toronto city utility bill"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.toronto.ca/services-payments/property-taxes-utilities/making-online-payments/"
+ },
+ {
+  "id": "official:ualberta_tuition",
+  "name": "University of Alberta tuition",
+  "category": "Education & training",
+  "aliases": [
+   "university of alberta tuition fees"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.ualberta.ca/en/registrar/media-library/registration-and-courses/2024-01-12_studentfinancialsguide.pdf#page=14"
+ },
+ {
+  "id": "official:ualberta_room_board",
+  "name": "University of Alberta residence and meal plan",
+  "category": "Other",
+  "aliases": [
+   "university of alberta residence and meal plan"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.ualberta.ca/en/registrar/media-library/registration-and-courses/2024-01-12_studentfinancialsguide.pdf#page=14"
+ },
+ {
+  "id": "official:ucalgary_tuition",
+  "name": "University of Calgary tuition",
+  "category": "Education & training",
+  "aliases": [
+   "university of calgary tuition"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.ucalgary.ca/registrar/finances/pay-your-fees"
+ },
+ {
+  "id": "official:ucalgary_residence",
+  "name": "University of Calgary residence",
+  "category": "Housing",
+  "aliases": [
+   "university of calgary residence",
+   "university of calgary res",
+   "univ of calgary residence fee"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://www.ucalgary.ca/registrar/finances/pay-your-fees"
+ },
+ {
+  "id": "official:ubc_tuition",
+  "name": "UBC tuition",
+  "category": "Education & training",
+  "aliases": [
+   "ubc tuition"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://students.ubc.ca/finances/tuition-fees/paying-tuition/"
+ },
+ {
+  "id": "official:google_devices",
+  "name": "Google Store devices",
+  "category": "Shopping",
+  "aliases": [
+   "google devices",
+   "google google store"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://support.google.com/paymentscenter/answer/9003663"
+ },
+ {
+  "id": "official:google_play_credit",
+  "name": "Google Play balance",
+  "category": "Other",
+  "aliases": [
+   "google play credit"
+  ],
+  "sourceName": "Official payment guide",
+  "sourceUrl": "https://support.google.com/paymentscenter/answer/9003663"
  }
 ];
 root.ResetMerchantExtras={rules,version:'4f495fbc63a89c9ed8b9faac318d4826e29508d8'};

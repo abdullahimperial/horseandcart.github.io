@@ -1,5 +1,10 @@
 # Changelog
 
+## 30 November 2026 — statement MCCs and Canadian payees
+
+- Recognize 71 explicit CSV merchant category codes and 15 additional sourced names across the website and offline Android bundle. Review shows code evidence separately from the merchant identity.
+- Cover refunds, settlements, transfers, unsupported codes, specific retailer departments, and manual overrides. Add the MCC column to the bilingual offline browser import test.
+
 ## 22 November 2026 — watch videos inside the course
 
 - Restore the framework introduction on the homepage with a small YouTube channel link in the footer. Existing video bookmarks open the course video list.

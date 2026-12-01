@@ -579,6 +579,6 @@ function match(description){
  const note=temporary?'This description mentions a temporary authorization. Verify whether it posted; use Exclude for an unposted hold or its reversal.':r.note||'Suggested category; check what you purchased.';
  return {category:r.category,reason:`Merchant name matches ${r.name} (${source}). ${note}`,merchantId:r.id||r.nsi,merchantName:r.name,source,sourceUrl:r.evidenceUrl||r.sourceUrl||`https://github.com/osmlab/name-suggestion-index/blob/b4e8deb6e95d0508f2bca9337d96f387d995622f/${r.source}`,reviewHint:temporary?'Check posting status':null};
 }
-root.ResetMerchants={match,rules,allRules,version:'20261108-expanded-merchants'};
+root.ResetMerchants={match,rules,allRules,version:'20261130-canadian-payees'};
 })(typeof window!=='undefined'?window:globalThis);
 

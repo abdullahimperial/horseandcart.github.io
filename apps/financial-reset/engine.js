@@ -79,7 +79,7 @@ function isCardPayment(s,flow,account){
  // A chequing bill payment could instead be rent, utilities, or a loan.
  return account==='card'&&flow==='in'&&/^(?:(?:online(?: banking)?|internet|mobile|automatic|auto ?pay|pre ?authorized|pre ?authorised) )?(?:payment|pymt|pmt)(?: received| from (?:chequing|checking|bank account))?(?: \d+)?$/.test(s);
 }
-function categorySuggestion(description,flow,account){
+function categorySuggestion(description,flow,account,mcc){
  const s=String(description).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
  const identity=root.ResetMerchants?.match(description);
  const match=(category,reason)=>({category,reason,merchantId:identity?.merchantId||null,merchantName:identity?.merchantName||null,source:identity?.source||null,sourceUrl:identity?.sourceUrl||null});
@@ -94,6 +94,18 @@ function categorySuggestion(description,flow,account){
  if(flow==='in'&&account==='chequing'&&['studio:uber','studio:lyft','studio:doordash','studio:uber_eats'].includes(identity?.merchantId)&&/\b(?:payout|driver earnings|dasher earnings)\b/.test(s))return match('Income','Ride or delivery platform earnings wording. Confirm the income against the payout record.');
  if(/loan payment|mortgage payment|student loan|installment|instalment|car loan/.test(s))return match('Debt payments','Loan or mortgage-payment wording.');
  if(/cashback reward|cash back reward/.test(s))return match('Other','Cashback reward: review how to categorize this credit.');
+ // MCCs describe the merchant's business. Only use them for purchases or named refunds.
+ const code = root.ResetMerchantCodes?.lookup(mcc);
+ const purchaseOrRefund = flow === 'out' || /\brefund\b/.test(s);
+ const moneyMovement = /\b(?:transfer|etransfer|xfer|withdrawal|withdraw|atm|advance|deposit|payment|pmt|repayment|reward|cashback|payout|payroll|rebate|reversal|hold|authorization|authorisation)\b|\bcash back\b/.test(s);
+ const codeSuggestion = code && purchaseOrRefund && !moneyMovement
+  ? {...match(code.category,'Suggested from the statement MCC. Check the purchase or refund.'),categorySource:'MCC'}
+  : null;
+ // The parent brand cannot distinguish departments at these general merchants.
+ if(codeSuggestion && ['studio:walmart','studio:costco','studio:amazon'].includes(identity?.merchantId))return codeSuggestion;
+ if(identity?.source==='Official payment guide' && flow==='in' && account==='chequing' && !/\brefund\b/.test(s)){
+  return match('Other','Check whether this deposit is a refund or another kind of payment.');
+ }
  if(identity)return identity;
  // Specific merchants take precedence over broad words such as INV or school.
  if(/\bpc\s*express\b|\bh\s*w\s*produce\b|grocery|groceries|superstore|safeway|sobeys|save on foods|no frills|freshco|food basics|loblaws|t\s*t supermarket|produce/.test(s))return match('Groceries','Grocery merchant or food-market wording.');
@@ -113,7 +125,7 @@ function categorySuggestion(description,flow,account){
  if(/charity|donation|\b(?:masjid|mosque|church|temple|gurdwara|markaz)\b/.test(s))return match('Giving','Giving or community-organization wording; check whether this was a donation or a fee.');
  if(/\binv\b/.test(s)&&!(/\binvoice\b/.test(s)))return match('Investments','INV may mean investment. Confirm that it is not an invoice reference.');
  if(/transfer|etransfer|e transfer|xfer|cashback reward|cash back reward|moneygram|cash withdra/.test(s))return match('Other','Transfer, cash withdrawal or reward: its purpose needs your review.');
- return match('Other','No clear merchant or keyword match. Choose the category.');
+ return codeSuggestion || match('Other','No clear merchant or keyword match. Choose the category.');
 }
 function classify(description,flow,account){return categorySuggestion(description,flow,account).category;}
 
@@ -123,6 +135,7 @@ function normalize(parsed,map,account){
  if(map.mode==='separate'&&(map.debit<0||map.credit<0||map.debit===map.credit))throw Error('Choose distinct debit and credit columns.');
  const used=[map.date,map.description,...(map.descriptionExtra>=0?[map.descriptionExtra]:[]),...(map.mode==='signed'?[map.amount]:[map.debit,map.credit])];
  if(new Set(used).size!==used.length)throw Error('Date, description, and amount columns must be distinct.');
+ if(map.mcc>=0 && [...used,map.currency,map.balance,...(map.mode==='signed'?[map.direction]:[])].includes(map.mcc))throw Error('Choose a separate column for the merchant category code.');
  const transactions=[],invalid=[],currencies=new Set();let zero=0;
  parsed.rows.forEach((row,i)=>{
   try{
@@ -141,8 +154,9 @@ function normalize(parsed,map,account){
    }
    if(!amount){zero++;return;}
    let balance=null;if(map.balance>=0)balance=number(row[map.balance],map.numberStyle);
-   const suggestion=categorySuggestion(description,flow,account),category=suggestion.category;
-   transactions.push({id:`${account}-${i}`,account,row:i+(parsed.rowOffset??2),date:dt,description,merchant:merchant(description),amount,flow,category,categoryReason:suggestion.reason,merchantId:suggestion.merchantId||null,merchantName:suggestion.merchantName||null,merchantSource:suggestion.source||null,merchantSourceUrl:suggestion.sourceUrl||null,categorySource:suggestion.source||null,balance,review:'Unreviewed',ambiguous:category==='Other'});
+   const mcc=map.mcc>=0 ? root.ResetMerchantCodes?.read(row[map.mcc]) : null;
+   const suggestion=categorySuggestion(description,flow,account,mcc),category=suggestion.category;
+   transactions.push({id:`${account}-${i}`,account,row:i+(parsed.rowOffset??2),date:dt,description,merchant:merchant(description),amount,flow,category,categoryReason:suggestion.reason,merchantId:suggestion.merchantId||null,merchantName:suggestion.merchantName||null,merchantSource:suggestion.source||null,merchantSourceUrl:suggestion.sourceUrl||null,categorySource:suggestion.categorySource||suggestion.source||null,mcc,balance,review:'Unreviewed',ambiguous:category==='Other'});
   }catch(error){invalid.push({row:i+(parsed.rowOffset??2),reason:error.message});}
  });
  if(!transactions.length)throw Error('No transactions imported. '+(invalid.length?invalid.slice(0,3).map(e=>`Row ${e.row}: ${e.reason}`).join('; '):'Only zero-amount rows were found. Check the column mapping and amounts.'));

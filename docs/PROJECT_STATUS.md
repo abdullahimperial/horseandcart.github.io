@@ -1,6 +1,12 @@
 # Current project checkpoint
 
-Updated 22 November 2026 (Edmonton).
+Updated 30 November 2026 (Edmonton).
+
+## Money Snapshot merchant codes
+
+Based on main `4b8490b`. The [source register](../apps/financial-reset/MERCHANT-SOURCES.md#statement-mccs-and-canadian-payees-30-november-2026) documents the 71-code CSV lookup, review precedence and 15 new merchant/payee identities. The website and Android load the same data. No live lookup or private examples are used.
+
+Local verification: `python3 scripts/check.py` passed 173 JavaScript tests, six Android bundle tests and four narration tests. The unmodified baseline had 167 JavaScript tests. `python3 android/scripts/bundle_web.py` generated the offline site. The local browser launcher lacks its Chromium executable. The [Android workflow](https://github.com/abdullahimperial/horseandcart.github.io/actions/workflows/android.yml) exercises the actual MCC column selection, manual correction, Urdu evidence link and offline bundle before native compilation. Use the matching commit's successful Preview artifact for device acceptance with a fictional CSV. The source register lists the boundaries for extending coverage.
 
 ## YouTube videos in the lessons
 

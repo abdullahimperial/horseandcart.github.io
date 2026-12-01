@@ -2,6 +2,36 @@
 
 Money Snapshot uses local, editable categorization suggestions. No transaction data is sent to a merchant lookup service. There is no subscription or paid data dependency.
 
+## Statement MCCs and Canadian payees (30 November 2026)
+
+The offline catalog has 137 merchant/service identities (53 NSI, 57 Merchant Studio, 27 official) and a separate lookup for 71 MCCs in 14 spending categories. The categories assigned in Money Snapshot are editorial suggestions. None of these mappings establishes a rewards rate, tax eligibility, the specific item purchased or the merchant's identity.
+
+### Four-digit codes
+
+| Primary reference | Examples of codes used |
+| --- | --- |
+| [Interac, Understanding Fees](https://www.interac.ca/en/payments/business/understanding-fees/) | 5411 groceries, 4111 public transit, 5552 EV charging, 8062 hospitals, 9311 taxes |
+| [Tangerine, Merchant Category Codes](https://www.tangerine.ca/en/personal/spend/credit-cards/merchant-category-codes) | 5542 fuel pumps, 5912 pharmacies, 5251 hardware, 7998 zoos and aquariums |
+| [Visa Canada, April 2026 Merchant Data Standards Manual, section 2](https://www.visa.ca/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf#page=28) | 4900 utilities, 6300 insurance, 8021 dental care, 8220 postsecondary education, 8351 childcare |
+
+Each group in [merchant-codes.js](merchant-codes.js) links to its originating table or manual page. The app matches exact strings in a selected CSV column. Unknown four-digit codes remain visible, including leading zeroes. Empty or malformed values fall back to the existing rules. Store or terminal numbers in descriptions, merchant IDs and OFX/QFX/QBO SIC values never supply an MCC. A bank's CSV may omit MCCs entirely.
+
+The code fills an otherwise unclassified purchase or explicitly labelled refund. It can also refine a Walmart, Costco or Amazon parent-brand match while retaining the merchant's separate name evidence. A specific merchant or department, an explicit financial event and a user's correction retain precedence. A code alone cannot identify income, turn an unexplained deposit into a refund, or establish the purpose of a money transfer. The review row preserves the imported code after edits.
+
+### Additional merchant and payee identities
+
+| Source | What is matched |
+| --- | --- |
+| [PRESTO contactless FAQ](https://www.prestocard.ca/en/help-centre/help-by-topic/faq?type=prestoContactless) | Published fare, unpaid fare and inspection descriptors. PRESTO alone is ambiguous. |
+| [City of Edmonton](https://www.edmonton.ca/programs_services/apps_mobile/hotspot-parking-app) | HotSpot Parking service name, excluding bare “HotSpot”. |
+| [BC Hydro](https://app.bchydro.com/accounts-billing/bill-payment/ways-to-pay.html), [Hydro One](https://www.hydroone.com/rates-and-billing/billing-and-payments), [EPCOR sample bill](https://www.epcor.com/content/dam/epcor/encor-marketing/documents/encor-commercial-bill-example.pdf#page=2) | BC Hydro, Hydro One Networks and Encor by EPCOR payees, including the joined Hydro One code and Encor Commercial. |
+| [Freedom Mobile](https://www.freedommobile.ca/en-CA/support/about-payment-options) | Published telecommunications bill payee. |
+| [City of Toronto banking table](https://www.toronto.ca/services-payments/property-taxes-utilities/making-online-payments/) | Distinct property-tax and utility payees across six banks. |
+| [University of Alberta, payment guide p. 14](https://www.ualberta.ca/en/registrar/media-library/registration-and-courses/2024-01-12_studentfinancialsguide.pdf#page=14), [University of Calgary](https://www.ucalgary.ca/registrar/finances/pay-your-fees), [UBC](https://students.ubc.ca/finances/tuition-fees/paying-tuition/) | Three tuition payees, Calgary residence, and a combined Alberta residence/meal-plan payee left for review. |
+| [Google Payments](https://support.google.com/paymentscenter/answer/9003663) | Device purchases and Play balance funding. The latter stays in Other for review. |
+
+Payee names support matching a description on CSV, OFX, QFX and QBO imports. Published bank-payee spellings and provider service names may appear differently in an export. The additions use factual identifiers and locally authored mappings. There is no measured bank-wide recognition rate.
+
 ## Merchant names
 
 The original 53 curated entries are derived from the [Name Suggestion Index](https://nsi.guide/) (NSI), snapshot [b4e8deb6e95d0508f2bca9337d96f387d995622f](https://github.com/osmlab/name-suggestion-index/tree/b4e8deb6e95d0508f2bca9337d96f387d995622f), retrieved 7 November 2026 (Edmonton). NSI is an open community-maintained index of brand names, geographic scope and identifiers. It is not an authoritative bank statement descriptor database.
@@ -39,7 +69,7 @@ Bank-specific variants may need further compatibility work. The automated fixtur
 
 ## Expanded research and curated subset (7 November 2026, Edmonton)
 
-The current pack contains **122 merchant and service entries**: the 53 NSI entries described above, 57 entries adapted from Merchant Studio, and 12 independently researched entries supported by official merchant/organization websites. Identifiers in this app identify its matching rules or the source dataset; they are **not bank-issued merchant IDs, transaction MCCs, or proof of payment purpose**.
+The November 7 pack contained **122 merchant and service entries**: the 53 NSI entries described above, 57 entries adapted from Merchant Studio, and 12 independently researched entries supported by official merchant/organization websites. Identifiers in this app identify its matching rules or the source dataset; they are **not bank-issued merchant IDs, transaction MCCs, or proof of payment purpose**.
 
 ### Merchant Studio
 
