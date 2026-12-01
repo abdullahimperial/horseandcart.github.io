@@ -41,7 +41,7 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
  assert.equal(await page.locator('#card-description').inputValue(),'2');
  assert.equal(await page.locator('#chequing-mcc').inputValue(),'-1');
  await page.click('#import');await page.waitForSelector('#review-section:not([hidden])');
- await page.getByText('Review transactions and suggested categories',{exact:true}).click();
+ await page.locator('#transactions').waitFor({state:'visible'});
  assert.equal(await page.locator('#transactions > tr').count(),5);
  for(const description of ['PAYMENT RECEIVED','CREDIT CARD PMT']){
   assert.equal(await page.getByLabel(new RegExp('^Category for '+description+' on ')).inputValue(),'Transfer / card payment');
