@@ -30,7 +30,7 @@ test('boundaries and removed ambiguous aliases resist plausible false matches',(
  for(const text of ['BK TRANSFER','EB PAYMENT','SUBWAY TRANSIT','ENTERPRISE SOFTWARE','GAP PAYMENT','ZOOM CAR','CI INVOICE SERVICES','TELUS HEALTH','PC EXPRESSWAY','STARBUCKSON','LYFTON','RONAUD'])assert.equal(M.match(text),null,text);
 });
 test('all additional entries have valid categories, stable unique identifiers and source links',()=>{
- assert.equal(M.rules.length,53);assert.equal(M.allRules.length,122);assert.equal(globalThis.ResetMerchantExtras.rules.length,69);
+ assert.equal(M.rules.length,248);assert.equal(M.allRules.length,373);assert.equal(globalThis.ResetMerchantExtras.rules.length,125);
  const ids=globalThis.ResetMerchantExtras.rules.map(x=>x.id);assert.equal(new Set(ids).size,ids.length);
  for(const r of globalThis.ResetMerchantExtras.rules){assert.ok(E.categories.includes(r.category));assert.match(r.sourceUrl,/^https:/);assert.ok(r.aliases.length);assert.ok(r.sourceName);}
  const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');assert.ok(html.indexOf('merchant-extra.js')<html.indexOf('merchant-rules.js'));assert.match(html,/Enrichment from Merchant Studio by Jonathan Taveras/);assert.match(html,/CC BY 4.0/);

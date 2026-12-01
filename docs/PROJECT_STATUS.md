@@ -2,6 +2,18 @@
 
 Updated 30 November 2026 (Edmonton).
 
+## Canadian merchant catalog
+
+[PR #11](https://github.com/abdullahimperial/horseandcart.github.io/pull/11) extends the earlier 137-rule head `6c3d5d0` to 373 shared merchant, department and payee rules. Main had 122. The [source register and results](../apps/financial-reset/MERCHANT-SOURCES.md#canadian-merchant-catalog) document the selection, upstream verification commands, six deliberate misses and 37 negative controls. Reviewers can compare releases against the same fictional inputs using `scripts/measure_merchant_coverage.cjs`.
+
+The 195 newly generated NSI entries passed verification against the pinned upstream blobs. Local repository checks passed 181 JavaScript tests, six Android bundle tests and four narration tests. The offline bundle built from the shared sources. The Android workflow exercises a numbered RCSS description in the bundled review table before native compilation. For device acceptance, import a fictional purchase and a repayment on the Preview APK for this PR head.
+
+## Earlier Money Snapshot merchant codes
+
+[PR #11](https://github.com/abdullahimperial/horseandcart.github.io/pull/11) started from main `4b8490b` and incorporates the Punjabi introduction update at `1ee7298`. The [source register](../apps/financial-reset/MERCHANT-SOURCES.md#statement-mccs-and-canadian-payees-30-november-2026) documents the 71-code CSV lookup, review precedence and 15 new merchant/payee identities. The website and Android load the same data. No live lookup or private examples are used.
+
+Local verification: `python3 scripts/check.py` passed 177 JavaScript tests, six Android bundle tests and four narration tests after integration. The unmodified baseline had 167 JavaScript tests. `python3 android/scripts/bundle_web.py` generated the offline site. The local browser launcher lacks its Chromium executable. The first CI browser run closed the open review table before inspecting a link. The corrected smoke test waits for the visible table. The [Android workflow](https://github.com/abdullahimperial/horseandcart.github.io/actions/workflows/android.yml) exercises the actual MCC column selection, manual correction, Urdu evidence link and offline bundle before native compilation. Use the matching commit's successful Preview artifact for device acceptance with a fictional CSV. The source register lists the boundaries for extending coverage.
+
 ## Punjabi web introductions
 
 The Gurmukhi and Shahmukhi versions cover the homepage animation, all seven stage introductions, Explore, the book and the author. See [the language guide](../assets/i18n/README.md) for scope and deep links. Course lessons, apps, games, legal pages, videos and the book manuscript have separate language coverage.

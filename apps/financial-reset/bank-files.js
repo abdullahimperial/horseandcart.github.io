@@ -134,13 +134,15 @@ function normalize(parsed,index,role){
  if(a.role!==role)fail(`Choose a ${role==='card'?'credit-card':'deposit-account'} statement for this input.`);
  if(a.error)fail(a.error);
  const transactions=a.records.map((r,i)=>{
-  const flow=r.signed<0?'out':'in';let suggestion=root.ResetEngine.categorySuggestion(r.description,flow,role);
+  const flow=r.signed<0?'out':'in';
+  const identity=root.ResetEngine.categorySuggestion(r.description,flow,role);
+  let suggestion=identity;
   if(['FEE','SRVCHG'].includes(r.trnType))suggestion={category:'Bank fees',reason:'Bank export identifies a fee or service charge.'};
   else if(r.trnType==='INT')suggestion={category:flow==='out'?'Financing charges':role==='chequing'?'Income':'Other',reason:'Bank export identifies interest. Check whether this is a charge, income or a reversal.'};
   else if(r.trnType==='DIV'&&flow==='in'&&role==='chequing')suggestion={category:'Income',reason:'Bank export identifies an incoming dividend.'};
   else if(r.trnType==='PAYMENT'&&flow==='in'&&role==='card')suggestion={category:'Transfer / card payment',reason:'Bank export identifies an incoming credit-card payment.'};
   const category=suggestion.category;
-  return {id:`${role}-${i}`,account:role,row:r.row,date:r.date,description:r.description,merchant:root.ResetEngine.merchant(r.description),amount:Math.abs(r.signed),flow,category,categoryReason:suggestion.reason,merchantId:suggestion.merchantId||null,merchantName:suggestion.merchantName||null,merchantSource:suggestion.source||null,merchantSourceUrl:suggestion.sourceUrl||null,categorySource:suggestion.source||null,balance:null,statementBalance:i===0?a.balance:null,review:'Unreviewed',ambiguous:category==='Other',sourceFormat:parsed.format,fitid:r.fitid,bankTransactionType:r.trnType,sic:r.sic};
+  return {id:`${role}-${i}`,account:role,row:r.row,date:r.date,description:r.description,merchant:root.ResetEngine.merchant(r.description),amount:Math.abs(r.signed),flow,category,categoryReason:suggestion.reason,merchantId:identity.merchantId||null,merchantName:identity.merchantName||null,merchantSource:identity.source||null,merchantSourceUrl:identity.sourceUrl||null,categorySource:suggestion===identity?(identity.categorySource||identity.source||null):'OFX transaction type',balance:null,statementBalance:i===0?a.balance:null,review:'Unreviewed',ambiguous:category==='Other',sourceFormat:parsed.format,fitid:r.fitid,bankTransactionType:r.trnType,sic:r.sic};
  });
  return {transactions,invalid:a.invalid,zero:a.zero,duplicates:a.duplicates,pending:a.pending};
 }

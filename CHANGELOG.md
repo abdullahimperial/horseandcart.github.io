@@ -1,5 +1,15 @@
 # Changelog
 
+## 30 November 2026 — Canadian merchant coverage
+
+- Expand the shared catalog to 373 merchant, department and payee rules, with qualified store abbreviations and source-linked Canadian billing names. Preserve merchant evidence on OFX transaction-type overrides.
+- Add a reproducible generator, upstream provenance checks and 124 fictional Canadian descriptions for measuring matches, misses and false identities.
+
+## 30 November 2026 — statement MCCs and Canadian payees
+
+- Recognize 71 explicit CSV merchant category codes and 15 additional sourced names across the website and offline Android bundle. Review shows code evidence separately from the merchant identity.
+- Cover refunds, settlements, transfers, unsupported codes, specific retailer departments, and manual overrides. Add the MCC column to the bilingual offline browser import test.
+
 ## 30 November 2026 — Punjabi introductions
 
 - Added Gurmukhi and Shahmukhi to the homepage animation, seven stages, Explore directory, book page and author page. Readers can share a script-specific URL and switch scripts on the current page.
