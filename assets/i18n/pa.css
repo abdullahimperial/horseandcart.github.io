@@ -1,0 +1,36 @@
+/* Load Gurmukhi glyphs locally, including on devices without a Punjabi font. */
+@font-face {
+  font-family: LFMPunjabi;
+  src: url('./NotoSansGurmukhi-Regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: LFMPunjabi;
+  src: url('./NotoSansGurmukhi-Bold.woff') format('woff');
+  font-weight: 600 900;
+  font-display: swap;
+}
+html[lang=pa-Guru] body,
+html[lang=pa-Guru] :is(h1,h2,h3,h4,h5,p,button,span,strong,small,a,div,li,summary) {
+  font-family: LFMPunjabi,Arial,sans-serif !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+html[lang=pa-Guru] :is(p,li,button,a) { line-height: 1.65 }
+html[lang=pa-Guru] :is(h1,h2,h3) { line-height: 1.4 }
+html[lang=pa-Guru] #lfm-future { min-height: calc(100svh - 50px) }
+.site-language-inner, .site-language-options { flex-wrap: wrap }
+.site-language-inner { row-gap: 0 }
+.site-language-options { justify-content: flex-end }
+html[dir] .site-language [lang=pa-Guru] { font-family: LFMPunjabi,Arial,sans-serif !important }
+html[dir] .site-language [lang=pa-Arab],
+html[dir] .site-language [lang=ur] { font-family: LFMUrdu,serif !important }
+html[dir] .site-language a[lang=pa-Arab] { font-size: 19px !important }
+@media (max-width: 620px) {
+  .site-language-inner { justify-content: center; padding-block: 4px }
+  .site-language-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .site-language-options { justify-content: center }
+  .site-language-options a { min-width: auto; padding-inline: 8px !important }
+  .site-language .site-language-note { text-align: center }
+}
