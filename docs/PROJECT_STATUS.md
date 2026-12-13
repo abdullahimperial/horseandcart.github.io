@@ -1,6 +1,14 @@
 # Current project checkpoint
 
-Updated 30 November 2026 (Edmonton).
+Updated 13 December 2026 (Edmonton).
+
+## On-demand languages
+
+Branch `perf/on-demand-languages` started at `1ee7298`. All 40 HTML entry points now defer the shared control. The [language guide](../assets/i18n/README.md) describes catalog selection, video labels and retries. The homepage also avoids rebuilding the canvas mask for duplicate resize events and skipped intros.
+
+Local `python3 scripts/check.py` passed 173 JavaScript tests, six Android bundle tests and four narration tests. The homepage HTML plus initial CSS and JavaScript measured 14,500 bytes with gzip, down from 290,530. These are compressed file sizes, independent of live hosting and browser timing.
+
+The local Chromium binary was unavailable. Verify the repository, Chrome and Android workflows on the change, then check the Pages deployment for the merged commit. The Chrome suite runs the new request checks through `assets/i18n/tests/punjabi-browser.py`.
 
 ## Punjabi web introductions
 

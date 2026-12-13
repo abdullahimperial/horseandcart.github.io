@@ -20,6 +20,8 @@ GitHub Pages serves static HTML/CSS/JavaScript and local images/fonts. There is 
 
 **One engine for web and Android.** Android copies runtime files during its build. Its explicit dependency allowlist avoids bundling unrelated/private files. Add dependencies and tests when shared pages change, including dependent fonts/licences.
 
+**Languages load on demand.** The deferred control uses the requested or remembered language to fetch only the necessary local resources. English pages avoid a translation pass. The control shares ongoing downloads and checks request order before changing the visible language. It resolves asset URLs relative to its own script so nested pages and the Android bundle use the same implementation.
+
 **Language changes presentation, not data.** English is the source language. Urdu changes authored labels/explanations; dynamic placeholders remain intact. Raw/user data is isolated with `translate="no"` or `data-lfm-private`. Input/category values stay stable. Canvas and some exports call `window.LFM.t` explicitly. See [localization instructions](../assets/i18n/README.md).
 
 **Repayments are not new spending.** Purchases count once. Settlements stay visible as transfers, fees/interest as expenses and refunds as reductions. Classification uses account/description/type, not amount-only deduplication. Preserve coverage/review gates and `card-payments.test.cjs`.
@@ -38,4 +40,4 @@ GitHub Pages serves static HTML/CSS/JavaScript and local images/fonts. There is 
 
 ## Lesson video integration
 
-`course/assets/lesson-videos.js` separates planned topic-to-lesson associations from verified public YouTube IDs. Only valid published entries render. The existing course renderer mounts the optional video block without changing progress keys or lesson hashes. The player is created only after a learner click, uses the privacy-enhanced YouTube domain and retains a direct Shorts link. `video-copy.js` augments the Urdu catalog before the shared language runtime initializes. Private scheduling receipts are not website data. See `course/VIDEOS.md` for how to add a publication and check it.
+`course/assets/lesson-videos.js` separates planned topic-to-lesson associations from verified public YouTube IDs. Only valid published entries render. The existing course renderer mounts the optional video block without changing progress keys or lesson hashes. The player is created only after a learner click, uses the privacy-enhanced YouTube domain and retains a direct Shorts link. When Urdu is requested on Explore or a course page, `video-copy.js` extends the Urdu catalog before the first translation pass. Private scheduling receipts are not website data. See `course/VIDEOS.md` for how to add a publication and check it.

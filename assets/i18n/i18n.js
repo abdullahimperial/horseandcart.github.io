@@ -12,7 +12,47 @@
     'pa-Arab': { name: 'پنجابی (شاہ مکھی)', dir: 'rtl', label: 'بولی تے لپی', status: 'تسی پنجابی شاہ مکھی لپی وچ پڑھ رہے او۔',
       fallback: 'ایہہ صفحہ انگریزی تے اردو وچ ملدا اے۔', scope: 'کورس دے سبق تے اوزار انگریزی تے اردو وچ ملدے نیں۔' }
   };
-  const available = root.LFM_PA ? Object.keys(languages) : ['en', 'ur'];
+  // Capture this while the deferred script is executing. Nested pages and the
+  // offline Android bundle both keep the same paths relative to this file.
+  const entry = doc?.currentScript;
+  const punjabi = entry ? entry.hasAttribute('data-punjabi') : !!root.LFM_PA;
+  const available = punjabi ? Object.keys(languages) : ['en', 'ur'];
+  const loading = new Map();
+  function asset(path, valid) {
+    if (loading.has(path)) return loading.get(path);
+    const task = new Promise((resolve, reject) => {
+      const url = new URL(path, entry.src).href;
+      const style = path.includes('.css?');
+      const node = doc.createElement(style ? 'link' : 'script');
+      if (style) { node.rel = 'stylesheet'; node.href = url; }
+      else node.src = url;
+      node.onerror = () => {
+        node.remove();
+        reject(new Error('Could not load ' + path));
+      };
+      node.onload = () => valid && !valid() ? node.onerror() : resolve();
+      doc.head.append(node);
+    }).catch(error => {
+      loading.delete(path); // Allow a new click to retry a failed transfer.
+      throw error;
+    });
+    loading.set(path, task);
+    return task;
+  }
+  async function loadLanguage(locale) {
+    if (locale === 'ur') {
+      await asset('ur.js?v=20261112-ur1', () => root.LFM_UR?.Income);
+      // Video labels extend the Urdu object, so load them after its definition.
+      if (entry.hasAttribute('data-video-copy')) {
+        await asset('../../course/assets/video-copy.js?v=20261120-gallery', () => root.LFM_UR['Load video']);
+      }
+    } else {
+      await Promise.all([
+        asset('pa.js?v=20261130', () => root.LFM_PA?.Replay),
+        asset('pa.css?v=20261213')
+      ]);
+    }
+  }
   const catalogs = new Map();
   function getCatalog(locale) {
     if (catalogs.has(locale)) return catalogs.get(locale);
@@ -44,8 +84,9 @@
     remembered = root.localStorage.getItem('lfm-language');
     if (Object.hasOwn(languages, explicit)) root.localStorage.setItem('lfm-language', explicit);
   } catch (_) { /* Keep direct language links usable without storage. */ }
-  let preferred = Object.hasOwn(languages, explicit) ? explicit :
+  const initial = Object.hasOwn(languages, explicit) ? explicit :
     Object.hasOwn(languages, remembered) ? remembered : 'en';
+  let preferred = doc ? 'en' : initial;
   let language = available.includes(preferred) ? preferred : 'en';
   function translate(value, depth = 0) {
     const original = String(value ?? '');
@@ -80,8 +121,8 @@
   const API = {
     get lang() { return language; },
     t: translate,
-    source: node => !node ? undefined : node.nodeType === 3 ? (sources.get(node)?.source ?? node.nodeValue) : [...node.childNodes].map(child => API.source(child)).join(''),
-    refresh: () => { if (mounted) { observer.disconnect(); walk(doc.documentElement); observe(); } },
+    source: node => !node ? undefined : node.nodeType === 3 ? (language === 'en' ? node.nodeValue : sources.get(node)?.source ?? node.nodeValue) : [...node.childNodes].map(child => API.source(child)).join(''),
+    refresh: () => { if (mounted && preferred !== 'en') { observer.disconnect(); walk(doc.documentElement); observe(); } },
     setLanguage,
     // Search labels can be matched in the selected language without changing stored values.
     searchText: value => normalize(String(value) + ' ' + translate(value)).toLocaleLowerCase(),
@@ -159,6 +200,7 @@
     }
   }
   function observe() {
+    if (preferred === 'en') return;
     observer?.observe(doc.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [...attributeNames, 'href', 'content'] });
   }
   function flush() {
@@ -194,29 +236,67 @@
       link.setAttribute('aria-current', value === language ? 'true' : 'false');
     });
   }
+  let generation = 0;
   function setLanguage(value, updateHistory = true) {
-    if (!Object.hasOwn(languages, value)) return;
+    if (!Object.hasOwn(languages, value)) return Promise.resolve(false);
+    API.ready = selectLanguage(value, updateHistory, ++generation);
+    return API.ready;
+  }
+  async function selectLanguage(value, updateHistory, request) {
+    const next = available.includes(value) ? value : 'en';
+    const bar = doc.getElementById('site-language');
+    const status = doc.getElementById('site-language-status');
+    bar.removeAttribute('aria-busy');
+    bar.removeAttribute('data-loading');
+    if (next !== 'en' && !catalogs.has(next)) {
+      bar.setAttribute('aria-busy', 'true');
+      bar.dataset.loading = next;
+      status.textContent = languages[next].name + '…';
+      try {
+        await loadLanguage(next);
+      } catch (_) {
+        if (request !== generation) return false;
+        bar.removeAttribute('aria-busy');
+        bar.removeAttribute('data-loading');
+        const note = bar.querySelector('.site-language-note');
+        note.lang = 'en'; note.dir = 'ltr'; note.hidden = false;
+        note.textContent = 'Could not load ' + languages[next].name + '. Select the language again to retry.';
+        status.lang = 'en'; status.textContent = note.textContent;
+        return false;
+      }
+      // A slower download must never undo a more recent selection.
+      if (request !== generation) return false;
+      bar.removeAttribute('aria-busy');
+      bar.removeAttribute('data-loading');
+      getCatalog(next);
+    }
+    const changed = preferred !== value;
     preferred = value;
-    language = available.includes(value) ? value : 'en';
+    language = next;
     setDirection();
     try { root.localStorage.setItem('lfm-language', value); } catch (_) {}
     if (updateHistory) {
       const url = new URL(root.location.href); url.searchParams.set('lang', value);
       root.history.replaceState(root.history.state, '', url.pathname + url.search + url.hash);
     }
-    if (mounted) {
-      observer.disconnect(); walk(doc.documentElement); refreshControl(); observe();
+    refreshControl();
+    if (changed) {
+      observer.disconnect();
+      pending.clear();
+      walk(doc.documentElement);
+      observe();
       root.dispatchEvent(new root.CustomEvent('lfmlanguagechange', { detail: { language } }));
-      const status = doc.getElementById('site-language-status');
-      status.lang = language;
-      status.dir = languages[language].dir;
-      status.textContent = languages[language].status;
     }
+    status.lang = language;
+    status.dir = languages[language].dir;
+    status.textContent = languages[language].status;
+    return true;
   }
   function mount() {
     if (mounted) return; mounted = true;
     const bar = doc.createElement('nav');
     bar.id = 'site-language'; bar.className = 'site-language'; bar.dir = 'ltr';
+    if (punjabi) bar.classList.add('has-punjabi');
     bar.innerHTML = '<div class="site-language-inner"><span class="site-language-label"></span><div class="site-language-options"></div><span id="site-language-status" class="language-sr-only" aria-live="polite"></span></div><p class="site-language-note" hidden></p>';
     const options = bar.querySelector('.site-language-options');
     for (const locale of available) {
@@ -234,16 +314,18 @@
       if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault(); setLanguage(link.dataset.language);
     });
-    refreshControl(); walk(doc.documentElement);
+    refreshControl();
     observer = new root.MutationObserver(mutations => {
       for (const mutation of mutations) {
         if (mutation.type === 'childList') mutation.addedNodes.forEach(schedule);
         else schedule(mutation.target);
       }
     });
-    observe();
     doc.documentElement.classList.add('lfm-i18n-ready');
-    API.ready = Promise.resolve();
+    // English already exists in the HTML. No scanning or observing the
+    // document is necessary until a reader asks for a different language.
+    if (initial === 'en') API.ready = Promise.resolve(true);
+    else setLanguage(initial, false);
   }
   root.addEventListener('popstate', () => {
     const selected = new URL(root.location.href).searchParams.get('lang');

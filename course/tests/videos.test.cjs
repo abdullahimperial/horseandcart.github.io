@@ -28,10 +28,11 @@ test('planned entries are hidden until a valid public video is registered', () =
   assert.deepEqual(videos.forLesson(1,1,registry),[]);
 });
 
-test('every module loads the video renderer and copy before their consumers', () => {
+test('every module opts in to Urdu video labels and loads the video renderer before the course', () => {
   for(let i=1;i<=9;i++){
     const html=fs.readFileSync(path.join(root,`course/module-${i}.html`),'utf8');
-    assert.ok(html.indexOf('video-copy.js')<html.indexOf('i18n.js'));
+    assert.match(html, /<script [^>]*i18n\.js[^>]*data-video-copy/);
+    assert.doesNotMatch(html, /src="[^"]*video-copy\.js/);
     assert.ok(html.indexOf('lesson-videos.js')<html.indexOf('assets/course.js'));
     assert.ok(html.includes('lesson-videos.css'));
   }

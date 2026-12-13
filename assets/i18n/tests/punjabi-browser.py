@@ -3,6 +3,7 @@ import os
 import re
 from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright
+from language_requests import check_requests
 
 BASE = os.environ.get("SITE_TEST_URL", "http://localhost:8010").rstrip("/")
 STAGES = ("understand", "save", "resilience", "preserve", "grow", "transfer", "give")
@@ -10,6 +11,7 @@ LATIN = re.compile(r"[A-Za-z]{2,}")
 
 
 def check_translated_page(page, locale):
+    assert page.evaluate("window.LFM.ready")
     assert page.locator("html").get_attribute("lang") == locale
     assert page.locator("html").get_attribute("dir") == ("rtl" if locale == "pa-Arab" else "ltr")
     assert page.locator(f'[data-language="{locale}"]').get_attribute("aria-current") == "true"
@@ -56,6 +58,7 @@ def check_journey(browser, width, locale, other):
     page.go_back()
     check_translated_page(page, other)
     page.locator('[data-language="ur"]').press("Enter")
+    assert page.evaluate("window.LFM.ready")
     assert page.locator("html").get_attribute("dir") == "rtl"
     page.locator('[data-language="en"]').press("Enter")
     assert page.locator("h1").inner_text() == "Save"
@@ -66,6 +69,7 @@ def check_journey(browser, width, locale, other):
 if __name__ == "__main__":
     with sync_playwright() as driver:
         browser = driver.chromium.launch(executable_path=os.getenv("CHROMIUM_EXECUTABLE") or None)
+        check_requests(browser, BASE)
         for width in (320, 390, 1280):
             for chosen, other in (("pa-Guru", "pa-Arab"), ("pa-Arab", "pa-Guru")):
                 check_journey(browser, width, chosen, other)

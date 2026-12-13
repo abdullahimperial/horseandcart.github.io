@@ -1,5 +1,11 @@
 # Changelog
 
+## 13 December 2026 — Faster English startup
+
+- Defer language controls across the website. Fetch Urdu and Punjabi on demand and reuse successful requests. Keep the current page available during loading and allow retries.
+- Skip translation scans in English and avoid repeated homepage banner processing, including for visitors using reduced motion.
+- Check the homepage download size and exercise browser requests, saved choices, retry, rapid changes and retained form values.
+
 ## 30 November 2026 — Punjabi introductions
 
 - Added Gurmukhi and Shahmukhi to the homepage animation, seven stages, Explore directory, book page and author page. Readers can share a script-specific URL and switch scripts on the current page.

@@ -1,12 +1,22 @@
 # Website languages
 
-English is the source language and the first-visit default. Every public page loads the shared language control, the edited Urdu copy in `ur.js`, and RTL styles. Visitors can switch at the top of the page without losing entered values; `?lang=ur` and `?lang=en` work on any page and override the stored preference.
+English is the source language and the first-visit default. Pages load shared styles and a deferred language control. On English visits the browser skips the translation dictionaries, custom script fonts and translation observer. Visitors can switch at the top of the page without losing entered values; `?lang=ur` and `?lang=en` work on any page and override the stored preference.
 
 The Urdu copy follows the professionally edited Urdu manuscript of **آئیے پیسے کے معاملات سنواریں** by Abdullah Mohiuddin. It covers the site, all nine course modules, activities, games, calculators, checklists, Money Snapshot and generated human-readable exports. Proper names, banking identifiers, raw transaction descriptions, user notes and machine-readable plan files retain their original values. External websites and existing videos retain their original language.
 
+## Loading and switching
+
+Use the shared `i18n.css` and deferred `i18n.js` tags from a page at the same folder depth. The current script URL anchors all asset paths, even inside the Android offline bundle. Keep the catalog files and Urdu fonts in that bundle.
+
+- `?lang=` takes priority over a remembered choice. Selecting a language requests the appropriate catalog, preserves the page and updates the URL. Only the latest choice can take effect. English restores the source text and stops translation observation.
+- Add `data-punjabi` on the runtime script for pages with full Punjabi copy. Use `data-video-copy` on the course and Explore pages. The additional video labels extend `ur.js` only after it loads.
+- The menu uses system fonts for unselected scripts. A dotted underline indicates a pending language. If a request fails, the page stays usable and the reader can select the language again. Successful requests are shared for the lifetime of the page.
+- Use `await window.LFM.setLanguage('ur')` when calling from JavaScript. Await `window.LFM.ready` after page load or menu actions. A failed or superseded request resolves to false.
+- The homepage test checks the combined size of the compressed HTML, CSS and JavaScript. The Chrome suite also verifies actual requests, form preservation and retries.
+
 ## Punjabi introductions
 
-Readers can open `/?lang=pa-Guru` for Gurmukhi or `/?lang=pa-Arab` for Shahmukhi. The homepage (including the animated banner), all seven stage introductions, Explore, book and author pages load `pa.js` and `pa.css` before the shared runtime. Each English key in the catalog has an authored Gurmukhi and Shahmukhi pair in that order. The script determines text direction. Gurmukhi uses locally hosted Noto Sans Gurmukhi and Shahmukhi uses Noto Naskh Arabic. Both are distributed under the bundled font licence.
+Readers can open `/?lang=pa-Guru` for Gurmukhi or `/?lang=pa-Arab` for Shahmukhi. The homepage (including the animated banner), all seven stage introductions, Explore, book and author pages load `pa.js` and `pa.css` together when either Punjabi script is requested. Each English key in the catalog has an authored Gurmukhi and Shahmukhi pair in that order. The script determines text direction. Gurmukhi uses locally hosted Noto Sans Gurmukhi and Shahmukhi uses Noto Naskh Arabic. Both are distributed under the bundled font licence.
 
 Only pages with a Punjabi catalog offer the two Punjabi choices. Other pages open in English with a Punjabi availability notice and an Urdu switch. Internal links retain the preferred script, including the stage query and lesson fragment, so returning to a translated page restores Punjabi. This also works with preference storage blocked when following language links. Choosing English or Urdu explicitly sets a new preference.
 
@@ -22,4 +32,4 @@ When adding coverage, translate visible text, metadata, accessibility attributes
 - Listen for `lfmlanguagechange` only where redraw is needed (canvas, date formatting, search). Use `window.LFM.refresh()` before synchronous exports/printing.
 - Urdu uses locally hosted Noto Naskh Arabic, with the font copyright and SIL Open Font License in `FONT-LICENSE.txt`. Numeric inputs, charts and equations keep their appropriate direction.
 
-Run `node --test assets/i18n/tests/i18n.test.cjs`, the existing engine tests, and check the changed screens in both languages. Keep `ur.js` before `i18n.js` when adding a page. Update the language asset query version after a release.
+Run `node --test assets/i18n/tests/i18n.test.cjs`, the existing engine tests, and check the changed screens in both languages. Keep catalog URLs in the loader. Bump the version of any changed catalog there and update the shared script version on public pages.
