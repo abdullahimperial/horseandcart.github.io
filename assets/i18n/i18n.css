@@ -5,7 +5,7 @@
 .site-language-label{color:#c4d8d0;font-size:12px}.site-language-label [lang=ur]{font-family:LFMUrdu,serif;font-size:16px;margin-inline-start:3px}
 .site-language-options{display:flex;align-items:center;gap:4px;padding:3px 0}
 .site-language a{display:inline-flex!important;align-items:center;justify-content:center;min-width:76px;min-height:40px;border:1px solid transparent;border-radius:7px;padding:6px 14px!important;color:#f4f5e9!important;background:transparent!important;text-decoration:none!important;font:14px/1.4 Arial,Helvetica,sans-serif!important;letter-spacing:normal!important;box-sizing:border-box}
-.site-language a[lang=ur]{font-family:LFMUrdu,serif!important;font-size:20px!important;padding-block:2px!important}
+.site-language a[lang=ur]{font-size:20px!important;padding-block:2px!important}
 .site-language a[aria-current=true]{color:#061b22!important;background:#f0d49a!important;border-color:#f0d49a;font-weight:700!important}
 .site-language a:hover{border-color:#8cebd0}.site-language a:focus-visible{outline:3px solid #8cebd0!important;outline-offset:2px}
 .language-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -42,3 +42,24 @@ html[dir=rtl] .lab-svg text{font-family:LFMUrdu,"DejaVu Sans",Arial,serif!import
 
 .site-language .site-language-note{max-width:1280px;margin:0 auto;padding:0 16px 7px;color:#c4d8d0;font-size:14px;line-height:1.65;text-align:end}
 .site-language .site-language-note[hidden]{display:none}
+
+/* Language choices use system fonts until the reader selects that script. */
+.site-language a[lang=ur], .site-language a[lang^=pa-] { font-family: system-ui, sans-serif !important }
+.site-language a[lang=pa-Arab] { font-size: 19px !important }
+.site-language.has-punjabi :is(.site-language-inner, .site-language-options) { flex-wrap: wrap }
+.site-language.has-punjabi .site-language-inner { row-gap: 0 }
+.site-language.has-punjabi .site-language-options { justify-content: flex-end }
+.site-language[data-loading=ur] [data-language=ur],
+.site-language[data-loading=pa-Guru] [data-language=pa-Guru],
+.site-language[data-loading=pa-Arab] [data-language=pa-Arab] {
+  cursor: progress;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+@media (max-width: 620px) {
+  .site-language.has-punjabi .site-language-inner { justify-content: center; padding-block: 4px }
+  .site-language.has-punjabi .site-language-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .site-language.has-punjabi .site-language-options { justify-content: center }
+  .site-language.has-punjabi .site-language-options a { min-width: auto; padding-inline: 8px !important }
+  .site-language.has-punjabi .site-language-note { text-align: center }
+}

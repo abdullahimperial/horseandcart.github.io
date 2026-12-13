@@ -1,11 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <!-- Shared language preference: English is the default. -->
-<link rel="stylesheet" href="assets/i18n/i18n.css?v=20261130">
-<script src="assets/i18n/ur.js?v=20261112-ur1"></script>
-<link rel="stylesheet" href="assets/i18n/pa.css?v=20261130">
-<script src="assets/i18n/pa.js?v=20261130"></script>
-<script src="assets/i18n/i18n.js?v=20261130"></script>
+<link rel="stylesheet" href="assets/i18n/i18n.css?v=20261213">
+<script src="assets/i18n/i18n.js?v=20261213" defer data-punjabi></script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061b22"><meta name="description" content="Explore the seven stages of Let’s Fix Money: Understand, Save, Build Resilience, Preserve, Grow, Transfer and Give."><title>Let’s Fix Money — Your journey starts here</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#061b22;color:#f4f5e9;font-family:Arial,Helvetica,sans-serif}
@@ -37,7 +34,7 @@ const root=document.getElementById('lfm-future');if(!root)return;
 const canvas=root.querySelector('canvas'),c=canvas.getContext('2d');if(!c)return;
 const steps=[...root.querySelectorAll('#explore li')],title=root.querySelector('h2'),caption=root.querySelector('.caption'),status=root.querySelector('#lfm-status'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const HOLD=2.1,MORPH=1.9,SPIRAL=6,TOTAL=HOLD+MORPH+SPIRAL;
-let w=0,h=0,raf=0,start=null,elapsed=0,done=false,particles=[],banner={};
+let w=0,h=0,scale=0,raf=0,start=null,elapsed=0,done=false,particles=[],banner=null;
 const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>{n=clamp(n);return n*n*(3-2*n);};
 function point(p,t){const r=8+p*Math.min(w*.35,245),a=p*Math.PI*6-Math.PI/2+t*.28;return[w/2+r*Math.cos(a),h*.87-p*h*.67+r*.18*Math.sin(a)];}
 function line(points,color,width=1,glow=0){c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=color;c.lineWidth=width;c.shadowColor=color;c.shadowBlur=glow;c.stroke();c.shadowBlur=0;}
@@ -64,6 +61,13 @@ function prepareBanner(){
  const pixels=m.getImageData(0,0,mask.width,mask.height).data;particles=[];const stride=narrow?2:3;
  for(let y=0;y<mask.height;y+=stride)for(let x=0;x<mask.width;x+=stride)if(pixels[(y*mask.width+x)*4+3]>80)particles.push({x,y});
  particles.sort((a,b)=>a.x-b.x||a.y-b.y);
+ // Rebuild the glyph mask just once when a requested script's font arrives.
+ const current=banner,font='500 40px '+family,text=lines.join(' ');
+ if(lang && lang!=='en' && document.fonts && !document.fonts.check(font,text)){
+  document.fonts.load(font,text).then(()=>{
+   if(banner===current && document.fonts.check(font,text)){banner=null;render(elapsed);}
+  }).catch(()=>{}); // The system fallback remains usable offline.
+ }
 }
 function drawBanner(alpha,shrink=0){
  c.save();c.globalAlpha=alpha;const {lines,size,gap,cy,bw,bh}=banner;
@@ -91,22 +95,30 @@ function setCaption(key){
  if(title.textContent!==label)title.textContent=label;
 }
 function render(seconds){
+ if(!w||!h)return;
+ if(seconds<HOLD+MORPH && !banner)prepareBanner();
  c.clearRect(0,0,w,h);stars();
  if(seconds<HOLD){drawBanner(ease(seconds/.5));caption.style.opacity='0';steps.forEach(e=>e.classList.remove('active'));}
  else if(seconds<HOLD+MORPH){morph((seconds-HOLD)/MORPH);caption.style.opacity=String(ease((seconds-HOLD-MORPH+.5)/.5));setCaption('Understand');}
  else{const p=clamp((seconds-HOLD-MORPH)/SPIRAL);spiral(p);caption.style.opacity='1';const idx=Math.min(6,Math.floor(p*7));steps.forEach((e,i)=>e.classList.toggle('active',i===idx));setCaption(p===1?'Let’s Fix Money':steps[idx].querySelector('[data-label]').dataset.label);}
 }
-function resize(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);c.setTransform(d,0,0,d,0,0);prepareBanner();render(elapsed);}
+function resize(){
+ const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+ if(!r.width||!r.height||(r.width===w&&r.height===h&&d===scale))return;
+ w=r.width;h=r.height;scale=d;banner=null;
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ c.setTransform(d,0,0,d,0,0);render(elapsed);
+}
 function finish(){cancelAnimationFrame(raf);done=true;elapsed=TOTAL;render(elapsed);if(status)status.textContent='Choose a stage to explore →';try{sessionStorage.setItem('lfm-intro-seen','framework-v1');}catch{}}
 function tick(now){if(done)return;if(start===null)start=now;elapsed=Math.min(TOTAL,(now-start)/1000);render(elapsed);if(elapsed<TOTAL)raf=requestAnimationFrame(tick);else finish();}
 function play(){cancelAnimationFrame(raf);done=false;start=null;elapsed=0;if(status)status.textContent='Choose a stage, or skip to explore all destinations.';if(reduced.matches)finish();else{render(0);raf=requestAnimationFrame(tick);}}
 root.querySelector('#lfm-replay').addEventListener('click',play);
 root.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.querySelector('#lfm-skip'))location.href=root.querySelector('#lfm-skip').href;});
-function refreshBanner(){resize();if(banner.family)document.fonts?.load('500 40px '+banner.family,banner.lines.join(' ')).then(resize);}
-window.addEventListener('lfmlanguagechange',refreshBanner);refreshBanner();
-new ResizeObserver(resize).observe(canvas);reduced.addEventListener('change',()=>{if(reduced.matches)finish();});resize();
+window.addEventListener('lfmlanguagechange',()=>{banner=null;render(elapsed);});
+new ResizeObserver(resize).observe(canvas);reduced.addEventListener('change',()=>{if(reduced.matches)finish();});
 let seen=false;try{seen=sessionStorage.getItem('lfm-intro-seen')==='framework-v1';}catch{}
 if(seen||reduced.matches)finish();else if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){play();io.disconnect();}},{threshold:.15});io.observe(root);}else play();
+resize();
 })();
 </script></body></html>
 

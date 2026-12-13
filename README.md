@@ -33,7 +33,7 @@ Open `http://localhost:8010/`. On Windows, `py -3` can replace `python3`. Serve 
 - [Course](https://www.letsfixmoney.com/course/index.html) and [lessons with embedded videos](https://www.letsfixmoney.com/course/index.html#videos)
 - [Money Snapshot](https://www.letsfixmoney.com/apps/financial-reset/)
 
-English is the first-visit default. The language bar preserves the current page and entered values. The homepage, seven stage introductions, Explore, book and author pages offer Punjabi in two scripts. Course lessons, tools and other pages offer English and Urdu. A direct language link overrides the remembered preference.
+English is the first-visit default. English pages defer the language controls and fetch no Urdu or Punjabi dictionary. Choosing a language, following a direct link or returning with a saved preference loads that language on demand. See the [language guide](assets/i18n/README.md) for loading and retry behavior. The language bar preserves the current page and entered values. The homepage, seven stage introductions, Explore, book and author pages offer Punjabi in two scripts. Course lessons, tools and other pages offer English and Urdu. A direct language link overrides the remembered preference.
 
 ## Repository map
 
