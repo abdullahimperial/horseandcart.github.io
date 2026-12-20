@@ -6,7 +6,7 @@ The course supports relevant narrated YouTube Shorts within lessons, with a dire
 
 `assets/lesson-videos.js` contains 62 planned associations: O01–O12 (original videos) and N01–N50 (new videos). Module and lesson numbers are one-based and match existing `module-N.html#slide-N` URLs. Do not confuse O01 with N01. A video is assigned to its most relevant existing lesson; the course remains complete without it.
 
-The [course video list](index.html#videos) and the Video lessons tile on Explore lead readers to the matching lesson. The list shows each lesson number and topic. The player appears directly after that lesson’s opening explanation. Readers can load it there or open the Short on YouTube.
+The [course video list](index.html#videos) and the Video lessons tile on Explore lead readers to the matching lesson. The list shows the corresponding chapter and topic. The links keep the original reading URLs. The player appears directly after that lesson’s opening explanation. Readers can load it there or open the Short on YouTube.
 
 The homepage introduces the seven stages and has a small channel link in the footer. Existing bookmarks to the former homepage gallery (`/#videos`) open the course video list and keep the language query.
 

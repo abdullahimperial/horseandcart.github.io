@@ -40,7 +40,7 @@ English is the first-visit default. English pages defer the language controls an
 | Path | Purpose |
 | --- | --- |
 | Root HTML and `assets/` | Homepage/framework animation, navigation, resources, currency, privacy and language controls |
-| [course/](course/README.md) | Nine modules, 102 lessons, 55 activities, visual experiments and saved workbook |
+| [course/](course/README.md) | Seven practical chapters, a printable action plan and optional readings with saved workbooks |
 | [apps/financial-reset/](apps/financial-reset/README.md) | Money Snapshot: local statement imports, review, reports and action plans |
 | `apps/true-cost/`, `apps/investment/`, `apps/checklist/`, `apps/savings-planner/` | Other tools and calculation engines |
 | `activities/`, `calculators/`, [games/](games/README.md) | Exercises, mortgage calculator and financial games |

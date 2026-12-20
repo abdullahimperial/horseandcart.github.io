@@ -1,0 +1,34 @@
+.sl-work { color:#123d34; line-height:1.55; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.sl-work p { margin:0; font-size:inherit; color:inherit }
+.sl-work fieldset { min-width:0; padding:0; margin:1em 0; border:0 }
+.sl-work legend { font-size:.95em; font-weight:700; margin-bottom:.28em; padding:0; color:inherit; width:100% }
+.sl-work .sl-pick { display:flex; flex-wrap:wrap; margin:-.2em }
+.sl-work .sl-pick button, .sl-work button.sl-clear {
+  background:white; border:1px solid #699488; border-radius:.5em; min-height:44px;
+  margin:.2em; padding:.43em .78em; cursor:pointer; font:inherit; color:#123d34;
+  font-weight:600; max-width:100%; line-height:1.45; text-align:start; white-space:normal
+}
+.sl-work .sl-pick button[aria-pressed=true] { background:#123d34; border-color:#123d34; color:white }
+.sl-work .sl-pick button[aria-pressed=true]::before { content:"✓"; margin-inline-end:.35em; color:#f1cf87 }
+.sl-work button.sl-clear { border:none; color:#135f4c; margin:0; font-size:.92em; background:none; text-decoration:underline; padding-inline:0 }
+.sl-work button:hover { text-decoration:underline }
+.sl-work button:focus { outline:3px solid #14725b; outline-offset:2px }
+.sl-work .sl-live { margin-top:1em }
+.sl-work .sl-row, .sl-work .sl-ledger div { display:flex; justify-content:space-between; align-items:baseline; gap:.5em; flex-wrap:wrap }
+.sl-work .sl-track { margin:.25em 0 .8em; border-radius:8px; overflow:hidden; background:#e3ece9 }
+.sl-work .sl-track > div { height:10px; background:#14725b }
+.sl-work .sl-track > div.sl-gold { background:#cb8715 }
+.sl-work .sl-track > div.sl-clay { background:#9f4224 }
+.sl-work .sl-answer { padding:.85em 1em; border-inline-start:4px solid #14725b; background:#e8f3ed; color:#123d34 }
+.sl-work .sl-answer strong { display:block; font-size:1.06em; margin:0 0 .25em }
+.sl-work .sl-watch { background:#fff0dd; border-color:#9f4224; color:#79341e }
+.sl-work .sl-ledger { margin:.8em 0 }
+.sl-work .sl-ledger div { border-bottom:1px solid #cbdfd7; padding:.24em 0 }
+.sl-work .sl-ledger dd { margin:0; font-weight:bold }
+.sl-work small { display:block; margin-top:.8em; font-size:.88em; color:#46605a }
+.sl-work bdi { white-space:nowrap; font-variant-numeric:tabular-nums }
+[dir=rtl] .sl-work .sl-pick button { line-height:1.85 }
+@media (forced-colors:active) {
+  .sl-work .sl-pick button[aria-pressed=true] { outline:2px solid Highlight; outline-offset:-4px }
+  .sl-work .sl-track > div { background:ButtonText; forced-color-adjust:none }
+}

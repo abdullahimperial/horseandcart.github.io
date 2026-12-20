@@ -1,5 +1,13 @@
 # Changelog
 
+## 19 December 2026 — Seven practical course chapters
+
+- Open the selected stage directly from the site. Move the games and extended personal story outside chapter progress.
+- Add seven household decisions, interactive exercises, new cases and choice-specific feedback in English and Urdu. Include the phone-plan comparison from the book.
+- Require practice and a dated action for completion. Save a printable plan with three priorities, review notes and a text download.
+- Retain earlier reading, video and workbook links. Preserve previous entries and marks separately. Improve optional examples and quiz feedback.
+- Add tests for chapter order, completion, language consistency, older entries, cross-tab changes, the action plan and the stage navigation.
+
 ## 13 December 2026 — Faster English startup
 
 - Defer language controls across the website. Fetch Urdu and Punjabi on demand and reuse successful requests. Keep the current page available during loading and allow retries.

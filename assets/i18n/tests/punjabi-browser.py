@@ -34,11 +34,14 @@ def check_journey(browser, width, locale, other):
     assert page.locator("#explore li").count() == len(STAGES)
     page.locator("#lfm-replay").press("Enter")
     assert page.locator("#lfm-status").inner_text().strip()
-    for slug in STAGES:
+    for number, slug in enumerate(STAGES, 1):
         page.locator(f'#explore a[href*="stage={slug}"]').click()
         check_translated_page(page, locale)
         query = parse_qs(urlparse(page.url).query)
         assert query == {"stage": [slug], "lang": [locale]}
+        link = page.locator('main .app-card--course')
+        assert link.count() == 1
+        assert urlparse(link.get_attribute("href")).fragment == f"chapter-{number}"
         page.go_back()
     page.locator("#lfm-skip").click()
     check_translated_page(page, locale)
@@ -51,7 +54,7 @@ def check_journey(browser, width, locale, other):
     page.goto(f"{BASE}/")
     check_translated_page(page, other)
     page.locator('#explore a[href*="stage=save"]').click()
-    page.locator('main a[href*="module-3.html"]').click()
+    page.locator('main a[href$="#chapter-2"]').click()
     assert page.locator("html").get_attribute("lang") == "en"
     assert page.locator(".site-language-note").is_visible()
     assert page.locator(".site-language-note").get_attribute("lang") == other

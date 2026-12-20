@@ -1,0 +1,52 @@
+/* Chapter 1–3 diagrams and controls. */
+.ef { color:#123d34; line-height:1.5; font-variant-numeric:tabular-nums; }
+.ef[dir=rtl] { line-height:2; }
+.ef > p:first-child { margin-top:0; }
+.ef p { margin:.8em 0; }
+.ef bdi { display:inline-block; white-space:nowrap; }
+.ef small, .ef .ef-caption { font-size:.88em; color:#405f57; }
+.ef .ef-fields, .ef .ef-pillars { display:grid; gap:.6rem; }
+.ef .ef-fields { grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr)); }
+.ef .ef-fields label { display:flex; flex-direction:column; justify-content:space-between; font-size:.9em; font-weight:650; gap:.25rem; }
+.ef input[type=number] { font:inherit; font-size:1rem; width:100%; min-width:0; box-sizing:border-box; border:1px solid #718e84; border-radius:.45rem; background:white; color:#123d34; padding:.5rem; min-height:44px; }
+.ef input[aria-invalid=true] { border-color:#9f4224; }
+.ef .ef-warn { color:#9f4224; }
+.ef .ef-result { margin-top:1rem; }
+.ef .ef-line, .ef .ef-balance, .ef .ef-cash span, .ef .ef-pair { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; column-gap:.45rem; }
+.ef .ef-track { position:relative; height:.9rem; border-radius:.25rem; background:#e0e9e6; margin:.27rem 0 .85rem; }
+.ef .ef-track i { display:block; background:#14725b; border-radius:inherit; height:100%; }
+.ef .ef-track .ef-cost { background:#b25a3c; }
+.ef .ef-target { margin-bottom:.35rem; }
+.ef .ef-target::after { content:''; position:absolute; left:57.142857%; top:-.2rem; bottom:-.2rem; border-left:3px solid #123d34; box-shadow:0 0 0 1px white; }
+.ef[dir=rtl] .ef-target::after { left:auto; right:57.142857%; }
+.ef .ef-balance, .ef .ef-status { display:flex; margin-top:1rem; padding:.7rem .85rem; border-radius:.5rem; background:#e8f3ed; font-weight:650; }
+.ef .ef-status { display:block; }
+.ef .ef-balance strong { font-size:1.25em; }
+.ef .ef-gap { color:#7b341e; background:#fff0dc; }
+.ef .ef-reset { color:#145f4e; background:transparent; border:0; padding:.4rem .1rem; font:inherit; font-weight:650; font-size:.9em; text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:44px; }
+.ef .ef-pillars { grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr)); }
+.ef .ef-pillars label, .ef .ef-arrival label { display:flex; cursor:pointer; align-items:baseline; padding:.65rem; gap:.55rem; border:1px solid #b9ccc6; border-radius:.55rem; }
+.ef .ef-pillars label:has(:checked), .ef .ef-arrival label:has(:checked) { background:#e8f3ed; border-color:#14725b; }
+.ef .ef-pillars small { display:block; }
+.ef input[type=checkbox], .ef input[type=radio] { accent-color:#14725b; width:1.15rem; height:1.15rem; flex-shrink:0; margin:0; align-self:flex-start; margin-top:.2rem; }
+.ef .ef-pair { border-bottom:1px solid #b9ccc6; padding:.5rem 0; margin-bottom:.55rem; }
+.ef .ef-arrival { padding:0; margin:0; border:0; min-width:0; }
+.ef .ef-arrival legend { margin-bottom:.35rem; padding:0; font-weight:650; }
+.ef .ef-arrival label { display:inline-flex; margin:0 .2rem .4rem 0; font-size:.93em; align-items:center; }
+.ef .ef-cash { display:block; font-weight:650; }
+.ef .ef-cash input { display:block; width:100%; margin:.15rem 0 .55rem; height:40px; cursor:pointer; accent-color:#14725b; }
+.ef .ef-days { padding:0; margin:.25rem 0; list-style:none; font-size:.92em; }
+.ef .ef-days li { display:grid; grid-template-columns:1.05fr 2.6fr 1.75fr; gap:.4rem; padding:.5rem 0; border-bottom:1px solid #cadbd5; align-items:center; }
+.ef .ef-days strong { text-align:end; }
+.ef input:focus-visible, .ef button:focus-visible { outline:3px solid #14725b; outline-offset:3px; }
+@media (max-width:480px) {
+  .ef .ef-fields { grid-template-columns:1fr; }
+  .ef .ef-fields label { flex-direction:row; align-items:center; gap:.5rem; }
+  .ef input[type=number] { width:6.4rem; flex-shrink:0; }
+  .ef .ef-days li { grid-template-columns:1fr auto; row-gap:.05rem; }
+  .ef .ef-days li span:first-child { grid-column:1/-1; font-size:.9em; color:#405f57; }
+}
+@media (forced-colors: active) {
+  .ef .ef-track i { outline:1px solid CanvasText; }
+  .ef .ef-pillars input { appearance:auto; }
+}

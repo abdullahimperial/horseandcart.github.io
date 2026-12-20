@@ -1,6 +1,14 @@
 # Current project checkpoint
 
-Updated 13 December 2026 (Edmonton).
+Updated 19 December 2026 (Edmonton).
+
+## Seven practical course chapters
+
+Work on `course/seven-practical-chapters` started from `e090d66`. The [course guide](../course/README.md) documents all seven exercises, readiness checks, language support and local plan storage. The site entry points now open the selected stage. Existing workbooks, bookmarked readings and lesson videos remain accessible. Games and the extended personal story are optional.
+
+Local verification covered the repository suite and all seven chapters in English and Urdu at 320, 390 and 1280 pixels using Qt WebEngine with compatibility shims. Cases included wrong answers, a reset without practice, reload, review dates, two open tabs and plan export. Use the repository and Chrome workflow results for the exact commit, followed by the Pages run on main. No learner outcome study has been run.
+
+Next, try a small learner pilot. Ask participants to explain the phone plan choice with $200 and $400 on hand, then revisit one action on the chosen review date. Track where an explanation or decision needs help without collecting financial details.
 
 ## On-demand languages
 

@@ -1,10 +1,69 @@
-/* Static course player. All learner notes stay in this browser. */
+/* Optional readings and earlier workbook links. IDs are storage and URL keys,
+   independent of the seven chapters. Keep existing learner records intact. */
 (() => {
 'use strict';
 const courses = window.COURSE;
 const learning = window.COURSE_LEARNING || {};
 const $ = (selector, root = document) => root.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Only these new labels sit outside the existing translation catalogue.
+// Update them in place so a language switch preserves focus, inputs and videos.
+const labels = {
+ // Short, answer-specific hints make a second attempt useful. Keys refer
+ // to the original topic, activity and choice indices, never display order.
+ '1-3-0':['Can you choose how many jobs are available?', 'کیا آپ طے کر سکتے ہیں کہ کتنی ملازمتیں دستیاب ہوں گی؟'],
+ '1-3-2':['Try the same choice with a different roll. What can still change?', 'وہی فیصلہ کریں اور پاسا دوبارہ پھینکیں۔ کیا کچھ پھر بھی بدل سکتا ہے؟'],
+ '2-2-0':['What will cover the repayments if your pay stays the same?', 'اگر آمدنی نہ بڑھی تو قسطیں کیسے ادا ہوں گی؟'],
+ '2-2-2':['Which bills will fall due before you can replace the cash?', 'رقم دوبارہ جمع ہونے سے پہلے کون سے بل ادا کرنا ہوں گے؟'],
+ '3-4-0':['Subtract the reward from what you spent. How much cash left your pocket?', 'خرچ سے انعام کی رقم نکالیں۔ جیب سے کتنی رقم گئی؟'],
+ '3-4-2':['What would you have spent without the points offer?', 'اگر پوائنٹس کی پیشکش نہ ہوتی تو آپ کتنا خرچ کرتے؟'],
+ '4-2-0':['Which of these resources could pay for a repair without new borrowing?', 'نیا قرض لیے بغیر مرمت کی ادائیگی کس رقم سے ہو سکتی ہے؟'],
+ '4-2-2':['Would you owe anyone money after using that credit limit?', 'کریڈٹ کی یہ حد استعمال کرنے کے بعد کیا آپ کو رقم واپس کرنی ہو گی؟'],
+ '4-4-0':['Would six minimum payments clear the full balance?', 'اگر چھ ماہ تک صرف کم از کم رقم ادا کریں تو کیا سارا بقایا ختم ہو جائے گا؟'],
+ '4-4-2':['What happens to the cost if a balance remains at the deadline?', 'آخری تاریخ تک کچھ بقایا رہ جائے تو لاگت پر کیا اثر پڑے گا؟'],
+ '5-2-0':['A small transfer still puts money at risk. How could you check for free?', 'تھوڑی سی رقم بھی ضائع ہو سکتی ہے۔ رقم بھیجے بغیر تصدیق کیسے کریں گے؟'],
+ '5-2-2':['Could someone imitate that familiar face or voice?', 'کیا کوئی اس جانے پہچانے چہرے یا آواز کی نقل کر سکتا ہے؟'],
+ '5-4-0':['What if the single cost exceeds all three benefits combined?', 'اگر ایک خرچ تینوں فائدوں کی مجموعی رقم سے زیادہ ہو تو کیا ہو گا؟'],
+ '5-4-2':['What useful service might justify a recurring cost?', 'کون سی مفید خدمت باقاعدہ خرچ کو جائز بنا سکتی ہے؟'],
+ '6-3-0':['What happens to support if no further contribution is eligible?', 'اگر مزید رقم ملانے کی شرائط پوری نہ ہوں تو کیا ہو گا؟'],
+ '6-3-2':['Try a market loss in the example. What happens to the total?', 'مثال میں منڈی کا نقصان درج کریں۔ کل رقم پر کیا اثر پڑا؟'],
+ '6-4-0':['Separate room you already had from room restored after a withdrawal.', 'پہلے سے موجود گنجائش اور رقم نکلوانے سے بحال ہونے والی گنجائش کو الگ دیکھیں۔'],
+ '6-4-2':['Check how a withdrawal affects the next calendar year.', 'دیکھیں رقم نکلوانے کا اگلے کیلنڈر سال پر کیا اثر پڑتا ہے۔'],
+ '7-2-0':['Could teaching a skill today change a young person’s options?', 'کیا آج کوئی ہنر سکھانے سے نوجوان کے لیے نئے راستے کھل سکتے ہیں؟'],
+ '7-2-2':['How could a family help while still covering its own bills?', 'گھر والے اپنے بل ادا کرتے ہوئے مدد کیسے کر سکتے ہیں؟'],
+ '8-3-0':['What could an hour of your time do for someone?', 'آپ کے ایک گھنٹے سے کسی کو کیا فائدہ ہو سکتا ہے؟'],
+ '8-3-2':['How would you recognise a benefit to someone else?', 'آپ کو کیسے پتا چلے گا کہ کسی دوسرے کو فائدہ ہوا ہے؟'],
+ '9-2-1':['Compare the original loan amount with the current home value.', 'اصل قرض اور گھر کی موجودہ قیمت کا موازنہ کریں۔'],
+ '9-2-2':['Subtract the remaining debt before calculating the share you own.', 'اپنی ملکیت کا تناسب نکالنے سے پہلے باقی قرض منہا کریں۔'],
+ readings: ['Optional reading', 'اضافی مطالعہ'],
+ back: ['Back to the chapter', 'باب میں واپس جائیں'],
+ plan: ['My action plan', 'میرا عملی منصوبہ'],
+ topics: ['Related topics', 'متعلقہ موضوعات'],
+ course: ['Seven chapters', 'سات ابواب'],
+ download: ['Download all reference notes', 'تمام اضافی نوٹس ڈاؤن لوڈ کریں'],
+ retained: ['Previously marked complete', 'پہلے مکمل کیا ہوا'],
+ next: ['Next topic →', 'اگلا موضوع ←'],
+ notes: ['My notes', 'میرے نوٹس'],
+ workbook: ['Practice and notes', 'مشق اور نوٹس'],
+ workbookHelp: ['Review your answers here. These optional activities do not affect your chapter progress.', 'یہاں اپنے جوابات دیکھیں۔ یہ اضافی مشقیں ہیں۔ ابواب مکمل کرنے کے لیے یہ ضروری نہیں ہیں۔'],
+ optionalGame: ['If you play, choose one difficult decision. Would you make the same choice after exploring the seven stages?', 'اگر آپ کھیلیں تو ایک مشکل فیصلے پر غور کریں۔ کیا ساتوں مراحل سمجھنے کے بعد بھی آپ یہی فیصلہ کریں گے؟'],
+ revisit: ['Revisit the decision after exploring the seven stages.', 'ساتوں مراحل کو سمجھنے کے بعد اس فیصلے پر دوبارہ غور کریں۔'],
+ teaching: ['If you like, use a game to start a conversation with a child.', 'اگر آپ چاہیں تو بچے سے بات شروع کرنے کے لیے کوئی کھیل استعمال کریں۔'],
+ reconsider: ['Which decision from Understand would you change now, and why?', 'پہلے باب میں کیے گئے کس فیصلے کو آپ اب بدلنا چاہیں گے، اور کیوں؟']
+};
+const copy = key => labels[key][document.documentElement.lang === 'ur' ? 1 : 0];
+const label = key => `<span translate="no" data-ref-copy="${key}">${esc(copy(key))}</span>`;
+window.addEventListener('lfmlanguagechange', () => {
+ document.querySelectorAll('[data-ref-copy]').forEach(el=>{ el.textContent=copy(el.dataset.refCopy); });
+});
+const refKeys = new Map([
+ ['What decision from the first game would you now reconsider?', 'reconsider'],
+ ['Revisit it after later modules.', 'revisit'],
+ ['Use the chapter-one games to start age-appropriate conversations.', 'teaching']
+]);
+const topicText = value => refKeys.has(value) ? label(refKeys.get(value)) : esc(value);
+const gameLink = a => a.href === '../games/financial-life.html';
 const currency = () => window.SiteCurrency?.code || 'CAD';
 const cadMoney = value => new Intl.NumberFormat('en-CA', {style:'currency', currency:'CAD', currencyDisplay:'code', maximumFractionDigits:2}).format(value);
 const money = value => window.SiteCurrency?.format(value, {maximumFractionDigits:2}) || cadMoney(value);
@@ -37,7 +96,7 @@ function getNotes(id) {
  const notes = jsonRead(`pf-course-workbook-v2-m${id}`);
  if (typeof notes.fields !== 'object' || !notes.fields || Array.isArray(notes.fields)) notes.fields = {};
  if (typeof notes.quizzes !== 'object' || !notes.quizzes || Array.isArray(notes.quizzes)) notes.quizzes = {};
- if (!notes.fields.action) notes.fields.action = read(`pf-course-m${id}-action`, '');
+ if (notes.fields.action == null) notes.fields.action = read(`pf-course-m${id}-action`, '');
  const previousReflection = read(`pf-course-m${id}-reflection`, '');
  if (previousReflection && !notes.fields['legacy-reflection']) notes.fields['legacy-reflection'] = previousReflection;
  if (!notes.experiments || typeof notes.experiments !== 'object' || Array.isArray(notes.experiments)) notes.experiments = {};
@@ -83,14 +142,16 @@ function visual(v) {
 function toast(message) {
  $('.toast')?.remove(); const el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role','status'); el.textContent=message; document.body.append(el); setTimeout(()=>el.remove(),4000);
 }
+// The sample worksheets start with the corresponding visual example.
+// Once edited, earlier workbook entries always take precedence.
 const specs = {
- cashflow:{fields:[['income','Monthly take-home income (CAD)',4000],['expenses','Monthly cash outflows (CAD)',3200]],help:'Surplus = income − cash outflows. This does not calculate net worth or predict returns.'},
+ cashflow:{fields:[['income','Monthly take-home income (CAD)',3600],['expenses','Monthly cash outflows (CAD)',3800]],help:'Surplus = income − cash outflows. This does not calculate net worth or predict returns.'},
  annualize:{fields:[['current','Current cost per occurrence (CAD)',5],['replacement','Replacement cost per occurrence (CAD)',1],['frequency','Frequency','daily','frequency']],help:'Assumes 365 daily, 52 weekly, or 12 monthly occurrences. Choose a frequency that fits the actual habit.'},
- cost:{fields:[['price','All-in purchase price (CAD)',100],['deductions','Estimated deductions from gross pay (%)',25],['wage','Gross hourly earnings (CAD)',25]],help:'Gross needed = price ÷ (1 − deduction rate). Hours = gross needed ÷ gross hourly earnings. A flat rate ignores tax brackets, credits, and many individual differences.'},
- emergency:{fields:[['expenses','Essential monthly expenses still payable (CAD)',2500],['months','Planning duration (months)',3],['cash','Accessible emergency savings (CAD)',3000]],help:'Partial reserve estimate = monthly essentials still payable × months. Add annual renewals and unexpected costs separately. Credit limits, unconfirmed benefits and prepaid bills are not accessible savings.'},
- savings:{fields:[['income','Monthly take-home income (CAD)',4000],['expenses','Current monthly expenses (CAD)',3500],['leaks','Leakages you can remove (CAD / month)',50],['bills','Living-cost reductions (CAD / month)',100],['benefits','Additional benefits or support (CAD / month)',0],['habits','Other habit savings (CAD / month)',50]],help:'Additional support increases income; expense reductions lower spending. Keep categories separate and only count reliable recurring amounts.'},
- weekly:{fields:[['resp','Annual RESP plan (CAD)',2500],['rdsp','Annual RDSP plan (CAD)',0],['rrsp','Annual RRSP plan (CAD)',1200],['tfsa','Annual TFSA plan (CAD)',1200],['fhsa','Annual FHSA plan (CAD)',0]],help:'Each annual amount is divided by 52. This does not determine eligibility, contribution room, grants, tax savings, or an optimal allocation. Defaults are examples, not recommendations.'},
- giving:{fields:[['amount','Planned contribution per period (CAD)',10],['frequency','Frequency','monthly','frequency']],help:'Estimate only: 365 daily, 52 weekly, or 12 monthly contributions. No donation tax credit or financial return is calculated.'}
+ cost:{fields:[['price','All-in purchase price (CAD)',105],['deductions','Estimated deductions from gross pay (%)',25],['wage','Gross hourly earnings (CAD)',20]],help:'Gross needed = price ÷ (1 − deduction rate). Hours = gross needed ÷ gross hourly earnings. A flat rate ignores tax brackets, credits, and many individual differences.'},
+ emergency:{fields:[['expenses','Essential monthly expenses still payable (CAD)',2200],['months','Planning duration (months)',1],['cash','Accessible emergency savings (CAD)',1050]],help:'Partial reserve estimate = monthly essentials still payable × months. Add annual renewals and unexpected costs separately. Credit limits, unconfirmed benefits and prepaid bills are not accessible savings.'},
+ savings:{fields:[['income','Monthly take-home income (CAD)',3600],['expenses','Current monthly expenses (CAD)',3800],['leaks','Leakages you can remove (CAD / month)',80],['bills','Living-cost reductions (CAD / month)',120],['benefits','Additional benefits or support (CAD / month)',100],['habits','Other habit savings (CAD / month)',50]],help:'Additional support increases income; expense reductions lower spending. Keep categories separate and only count reliable recurring amounts.'},
+ weekly:{fields:[['resp','Annual RESP plan (CAD)',0],['rdsp','Annual RDSP plan (CAD)',0],['rrsp','Annual RRSP plan (CAD)',1040],['tfsa','Annual TFSA plan (CAD)',0],['fhsa','Annual FHSA plan (CAD)',0]],help:'Each annual amount is divided by 52. This does not determine eligibility, contribution room, grants, tax savings, or an optimal allocation. Defaults are examples, not recommendations.'},
+ giving:{fields:[['amount','Planned contribution per period (CAD)',1],['frequency','Frequency','daily','frequency']],help:'Estimate only: 365 daily, 52 weekly, or 12 monthly contributions. No donation tax credit or financial return is calculated.'}
 };
 function calculate(kind, values) {
  const spec=specs[kind], nums={};
@@ -119,12 +180,12 @@ function workbook(mods) {
  const T=value=>window.LFM?.t(value)??String(value), user=value=>({user:value});
  let lines=['LET’S FIX MONEY — MY COURSE WORKBOOK','Based on the book by Abdullah Mohiuddin','Educational scenario only, not individualized financial, investment, tax, legal, credit or mortgage advice. Outputs depend on the information and assumptions entered; they do not establish suitability, eligibility or guaranteed results. Verify current rules and account terms and obtain qualified advice for decisions. Keep this file private. Terms: https://www.letsfixmoney.com/terms.html · Privacy: https://www.letsfixmoney.com/privacy.html',''];
  for (const m of mods) {
-  const n=getNotes(m.id); lines.push(`MODULE ${m.id}: ${m.title}`,m.bookReference, '');
+  const n=getNotes(m.id); lines.push(m.title, m.bookReference, '');
   m.activities.forEach((a,i)=>{
    lines.push(a.title,`(${a.origin})`);
-   if(a.type==='reflection')a.prompts.forEach((p,j)=>lines.push(p,n.fields[`a${i}-r${j}`]?user(n.fields[`a${i}-r${j}`]):'[Not answered]'));
+   if(a.type==='reflection')a.prompts.forEach((p,j)=>lines.push(refKeys.has(p)?copy(refKeys.get(p)):p,n.fields[`a${i}-r${j}`]?user(n.fields[`a${i}-r${j}`]):'[Not answered]'));
    if(a.type==='checklist')a.items.forEach((item,j)=>lines.push(`${n.fields[`a${i}-tick${j}`]==='yes'?'[x]':'[ ]'} ${item}`));
-   if(a.type==='tool')lines.push(a.prompt, a.href);
+   if(a.type==='tool')lines.push(gameLink(a)?copy('optionalGame'):a.prompt, a.href);
    if(a.type==='quiz') {const q=n.quizzes[i];lines.push(a.prompt,`My answer: ${Number.isInteger(q?.selected)?a.options[q.selected]||'[Not answered]':'[Not answered]'}`,q?.checked?`Feedback: ${a.feedback}`:'[Not checked]');}
    if(a.type==='calculator') {
     const vals={}; specs[a.kind].fields.forEach(([key,label,def])=>{vals[key]=n.fields[`a${i}-c-${key}`]??String(def);lines.push(`${worksheetLabel(a.kind,label)}: ${vals[key]}`);});
@@ -135,20 +196,26 @@ function workbook(mods) {
   });
   if(Object.keys(n.experiments).length){lines.push('VISUAL EXPERIMENT SETTINGS (fictional teaching examples, not personal results)');for(const [key,value] of Object.entries(n.experiments)){const slideIndex=Number(key.replace('lab-',''));lines.push(m.slides[slideIndex]?.title||key,JSON.stringify(value));}lines.push('');}
   if(n.fields['legacy-reflection'])lines.push('Reflection retained from the earlier course:',user(n.fields['legacy-reflection']),'');
-  lines.push('MY NEXT ACTION',n.fields.action?user(n.fields.action):'[Not entered]','Review date',n.fields['review-date']||'[Not entered]',`Completion: ${read(`pf-course-module-${m.id}`)==='complete'?'Marked complete':'Not marked complete'}`,'','—'.repeat(48),'');
+  lines.push('MY NEXT ACTION',n.fields.action?user(n.fields.action):'[Not entered]','Review date',n.fields['review-date']||'[Not entered]',read(`pf-course-module-${m.id}`)==='complete'?copy('retained'):'','','—'.repeat(48),'');
  }
  return lines.map(line=>typeof line==='object'?line.user:T(line)).join('\n');
 }
 function download(mods) {
- const blob=new Blob([workbook(mods)],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=mods.length===1?`lets-fix-money-module-${mods[0].id}-workbook.txt`:'lets-fix-money-course-workbook.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Workbook downloaded. Keep it somewhere private.');
+ const blob=new Blob([workbook(mods)],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=mods.length===1?`lets-fix-money-notes-${mods[0].id}-workbook.txt`:'lets-fix-money-reference-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Workbook downloaded. Keep it somewhere private.');
 }
-function home() {
- const done=courses.filter(m=>read(`pf-course-module-${m.id}`)==='complete').length;
- const next=courses.find(m=>read(`pf-course-module-${m.id}`)!=='complete')||courses[0];
- const groups=[['Understand',[1,2]],['Save',[3]],['Build resilience',[4]],['Preserve',[5]],['Grow',[6]],['Transfer',[7]],['Give',[8]],['Bring it together',[9]]];
- const card=m=>{const completed=read(`pf-course-module-${m.id}`)==='complete',started=Number(read(`pf-course-position-m${m.id}`,0))>0,l=learning[m.id]||{};return `<article class="module-card"><div class="card-art"><span class="card-number">${String(m.id).padStart(2,'0')}</span>${svg(['path','horse','steps','shield','spiral','steps','network','cycle','house'][m.id-1])}</div><div class="card-body"><h3>${esc(m.title)}</h3><p>${esc(l.outcome||m.summary)}</p><p class="module-outcome">Leave with: ${esc(l.deliverable||m.action)}</p><div class="card-meta">${m.slides.length} lessons · Visual experiments · Saved workbook</div><div class="card-status">${completed?'✓ Marked complete':started?'In progress · Pick up where you left off':''}</div><a class="btn ${m.id===next.id?'primary':'light'}" href="module-${m.id}.html">${completed?'Revisit':started?'Continue':'Start module'} →</a></div></article>`;};
- $('#course-home').innerHTML=`<div class="wrap"><section class="hero"><div><div class="eyebrow">An interactive course · By Abdullah Mohiuddin</div><h1>See what changes.<br><em>Make it useful.</em></h1><p class="intro">Move an expense. Test a decision. Watch what happens next. Learn the personal finance framework through visual experiments and build a practical plan as you go.</p><div class="actions"><a class="btn primary" href="module-${next.id}.html">${done?'Continue learning':'Start the course'} →</a><a class="btn light" href="#modules">Choose a stage</a><a class="btn light" href="#videos">Video lessons</a></div><div class="hero-meta"><span>No book required</span><span>Free · Self-paced</span><span>No account needed</span></div></div><div class="hero-figure course-map"><div class="eyebrow">The personal finance framework</div><ol>${groups.slice(0,7).map(([name],i)=>`<li><span>${i+1}</span>${name}</li>`).join('')}</ol><p class="figure-label">A framework to keep returning to.</p></div></section><nav class="journey-strip" aria-label="Jump to a course stage">${groups.map(([name],i)=>`<a href="#stage-${i+1}">${name}</a>`).join('')}</nav><section id="modules"><div class="section-heading"><div><div class="eyebrow">Notice → Predict → Experiment → Apply</div><h2>Your learning journey</h2><p>Follow the story, try a change, then make the idea your own.</p></div><span class="tag">7 stages · 9 modules</span></div><div class="progress-panel"><div><div class="eyebrow">Your progress</div><p>${done} of 9 modules marked complete</p></div><div class="progress-track" role="progressbar" aria-label="Modules marked complete" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="9"><span style="width:${done/9*100}%"></span></div></div>${groups.map(([name,ids],i)=>`<section class="stage-group" id="stage-${i+1}"><div class="stage-group-heading"><span>${i<7?String(i+1).padStart(2,'0'):'↗'}</span><h3>${name}</h3></div><div class="course-grid">${ids.map(id=>card(courses.find(m=>m.id===id))).join('')}</div></section>`).join('')}</section><section class="home-workbook"><div><div class="eyebrow">Your work stays connected</div><h3>A workbook that grows with you.</h3><p>Experiments use labelled fictional examples. Activities help you reflect, compare and choose a next step. Your answers appear in each module’s workbook.</p><p class="storage-note">Notes and progress stay in this browser. Download them before clearing browser data or changing devices. Completion is self-reported.</p></div><button class="btn light" id="download-all">Download my workbook ↓</button></section></div>`;
- $('#download-all').addEventListener('click',()=>download(courses));
+// Vary the order in which choices appear without changing the original
+// option indices, which are part of every saved answer and export.
+function quizOptions(index, activity) {
+ const order = activity.options.map((_,i)=>i);
+ const offset = index % order.length;
+ return [...order.slice(offset), ...order.slice(0,offset)];
+}
+function answerFeedback(id,i,a,q) {
+ if (!q.checked) return '';
+ const correct=q.selected===a.answer;
+ const key=`${id}-${i}-${q.selected}`;
+ const hint=!correct && labels[key]?label(key):esc(a.feedback);
+ return `<strong>${correct?'You’ve got it.':'Revisit the reasoning.'}</strong> ${hint}`;
 }
 function modulePlayer(id) {
  const m=courses.find(c=>c.id===id);if(!m)return;
@@ -163,21 +230,57 @@ function modulePlayer(id) {
   return Number.isInteger(candidate)&&candidate>=0&&candidate<=m.slides.length?candidate:0;
  }
  pos=fromHash();
- $('#course-player').innerHTML=`<div class="wrap"><div class="course-top"><div><div class="breadcrumbs"><a href="index.html">All modules</a> <span aria-hidden="true">/</span> Module ${String(id).padStart(2,'0')} · ${esc(m.stage)}</div><p class="course-title">${esc(m.title)}</p></div><button class="btn light small menu-toggle" aria-controls="lesson-sidebar" aria-expanded="false">Lesson contents <span aria-hidden="true">☰</span></button></div><div class="player-layout"><aside class="sidebar" id="lesson-sidebar" aria-label="Lesson contents"><div class="eyebrow">In this module</div><nav class="toc" aria-label="Lessons">${m.slides.map((s,i)=>`<button type="button" data-slide="${i}"><span class="toc-num">${String(i+1).padStart(2,'0')}</span><span>${esc(s.heading)}</span></button>`).join('')}<button type="button" data-slide="${m.slides.length}"><span class="toc-num">✎</span><span>My workbook & next step</span></button></nav><div class="sidebar-foot">${esc(m.bookReference)}<br>Explore → experiment → apply. Your answers carry into the workbook.<br><a href="index.html" style="display:inline-block;margin-top:12px">Explore another module →</a></div></aside><div class="stage"><div class="stage-progress"><span id="position-label"></span><div class="progress-track" role="progressbar" aria-label="Position in module" aria-valuemin="0" aria-valuemax="${m.slides.length+1}"><span id="position-bar"></span></div><button class="btn light small" id="go-workshop">Workbook <span aria-hidden="true">→</span></button></div><div id="slide-stage"></div><div class="player-controls"><button class="btn light" id="previous">← Previous</button><span class="control-middle">Use ← → arrow keys<br>or choose a heading</span><button class="btn primary" id="next">Next slide →</button></div><p class="storage-note">Your place and notes ${storageWorks?'are saved automatically in this browser':'are available for this session only'}. Download your workbook to keep a copy.</p></div></div><div class="print-content" id="print-content"></div></div>`;
+ // The author's stories link back to the relevant decisions, including
+ // education, home ownership, growth and the learner's own final plan.
+ function backLink() {
+  let chapter = Math.max(1, id-1);
+  if (id === 9) {
+   if (pos >= 11) return `<a href="index.html#plan">${label('plan')}</a>`;
+   chapter = pos === 1 ? 6 : pos >= 3 && pos <= 9 ? 4 : pos === 10 ? 5 : 1;
+  }
+  return `<a href="index.html#chapter-${chapter}">${label('back')}</a>`;
+ }
+ $('#course-player').innerHTML=`<div class="wrap">
+   <div class="course-top"><div>
+     <div class="breadcrumbs"><a href="index.html">${label('course')}</a> / ${label('readings')}</div>
+     <p class="course-title">${esc(m.title)}</p></div>
+     <button class="btn light small menu-toggle" aria-controls="lesson-sidebar" aria-expanded="false">Lesson contents <span aria-hidden="true">☰</span></button>
+   </div>
+   <div class="player-layout">
+     <aside class="sidebar" id="lesson-sidebar" aria-label="Lesson contents">
+       <div class="eyebrow">${label('topics')}</div>
+       <nav class="toc" aria-label="Lessons">
+        ${m.slides.map((s,i)=>`<button type="button" data-slide="${i}"><span>${esc(s.title)}</span></button>`).join('')}
+        <button type="button" data-slide="${m.slides.length}">${label('workbook')}</button>
+       </nav>
+       <div class="sidebar-foot">${esc(m.bookReference)}<br><a href="index.html#plan">${label('plan')}</a></div>
+     </aside>
+     <div class="stage">
+       <div class="stage-progress" style="justify-content:space-between;flex-wrap:wrap">
+         <strong id="back-to-course"></strong>
+         <button class="btn light small" id="go-workshop">${label('notes')}</button>
+       </div>
+       <div id="slide-stage"></div>
+       <div class="player-controls"><button class="btn light" id="previous">← Previous</button>
+         <button class="btn primary" id="next"></button>
+       </div>
+       <p class="storage-note">Your place and notes ${storageWorks?'are saved automatically in this browser':'are available for this session only'}. Download your workbook to keep a copy.</p>
+     </div>
+   </div><div class="print-content" id="print-content"></div></div>`;
  const stage=$('#slide-stage');
  function fieldMarkup(key,label,value,type='textarea') {
   const fieldId=`m${id}-${key}`;
-  return `<label class="field" for="${esc(fieldId)}"><span class="field-label">${esc(label)}</span>${type==='textarea'?`<textarea id="${esc(fieldId)}" data-note="${esc(key)}" placeholder="Your notes…">${esc(value||'')}</textarea>`:`<input type="date" id="${esc(fieldId)}" data-note="${esc(key)}" value="${esc(value||'')}">`}</label>`;
+  return `<label class="field" for="${esc(fieldId)}"><span class="field-label">${topicText(label)}</span>${type==='textarea'?`<textarea id="${esc(fieldId)}" data-note="${esc(key)}" placeholder="Your notes…">${esc(value||'')}</textarea>`:`<input type="date" id="${esc(fieldId)}" data-note="${esc(key)}" value="${esc(value||'')}">`}</label>`;
  }
  function activityHTML(a,i) {
   const prefix=`a${i}`;
   let body='';
   if(a.type==='reflection')body=a.prompts.map((p,j)=>fieldMarkup(`${prefix}-r${j}`,p,notes.fields[`${prefix}-r${j}`])).join('')+(a.tip?`<div class="tip">${esc(a.tip)}</div>`:'');
   if(a.type==='checklist')body=`<p>${esc(a.prompt)}</p><div class="action-checklist">${a.items.map((item,j)=>`<label class="quiz-choice"><input type="checkbox" data-tick="${prefix}-tick${j}" ${notes.fields[`${prefix}-tick${j}`]==='yes'?'checked':''}><span>${esc(item)}</span></label>`).join('')}</div>`;
-  if(a.type==='tool')body=`<p>${esc(a.prompt)}</p><a class="btn primary" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.label)} <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a><p class="calc-help">Keep this workbook open; return here to record what you learned.</p>`;
+  if(a.type==='tool')body=`<p>${gameLink(a)?label('optionalGame'):esc(a.prompt)}</p><a class="btn primary" href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.label)} <span aria-hidden="true">→</span><span class="sr-only"> (opens in a new tab)</span></a><p class="calc-help">Keep this workbook open; return here to record what you learned.</p>`;
   if(a.type==='quiz') {
    const q=notes.quizzes[i]||{};
-   body=`<p>${esc(a.prompt)}</p><fieldset class="quiz-options"><legend>Choose the best answer</legend>${a.options.map((option,j)=>`<label class="quiz-choice"><input type="radio" name="quiz-${i}" value="${j}" data-quiz="${i}" ${q.selected===j?'checked':''}><span>${esc(option)}</span></label>`).join('')}</fieldset><button class="btn primary" type="button" data-check="${i}">Check my answer</button><div class="feedback ${q.checked&&q.selected!==a.answer?'retry':''}" id="feedback-${i}" role="status">${q.checked?`<strong>${q.selected===a.answer?'You’ve got it.':'Revisit the reasoning.'}</strong>${esc(a.feedback)}`:''}</div>`;
+   body=`<p>${esc(a.prompt)}</p><fieldset class="quiz-options"><legend>Choose the best answer</legend>${quizOptions(i,a).map(j=>`<label class="quiz-choice"><input type="radio" name="quiz-${i}" value="${j}" data-quiz="${i}" ${q.selected===j?'checked':''}><span>${esc(a.options[j])}</span></label>`).join('')}</fieldset><button class="btn primary" type="button" data-check="${i}">Check my answer</button><div class="feedback ${q.checked&&q.selected!==a.answer?'retry':''}" id="feedback-${i}" role="status">${answerFeedback(id,i,a,q)}</div>`;
   }
   if(a.type==='calculator') {
    const spec=specs[a.kind];
@@ -202,7 +305,7 @@ function modulePlayer(id) {
   stage.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('click',()=>{
    const idx=Number(el.dataset.check),a=m.activities[idx],q=notes.quizzes[idx],feedback=$(`#feedback-${idx}`);
    if(!q||!Number.isInteger(q.selected)){feedback.className='feedback error';feedback.textContent='Choose an answer before checking.';return;}
-   q.checked=true;save();feedback.className=`feedback ${q.selected===a.answer?'':'retry'}`;feedback.innerHTML=`<strong>${q.selected===a.answer?'You’ve got it.':'Revisit the reasoning.'}</strong>${esc(a.feedback)}`;
+   q.checked=true;save();feedback.className=`feedback ${q.selected===a.answer?'':'retry'}`;feedback.innerHTML=answerFeedback(id,idx,a,q);
   }));
   stage.querySelectorAll('[data-calculator]').forEach(form=>{
    const idx=Number(form.dataset.calculator), a=m.activities[idx];
@@ -217,32 +320,58 @@ function modulePlayer(id) {
   });
  }
  function workshop() {
-  stage.innerHTML=`<div class="workshop-header"><div class="eyebrow">Chapter ${id} · Put it into practice</div><h1 tabindex="-1" id="current-heading">Your course workbook</h1><p>Your in-lesson activities are collected here with their saved answers. Review them, choose a useful next step and download your workbook.</p></div><div class="module-payoff"><strong>Leave with: ${esc(learning[id]?.deliverable || m.action)}</strong>${esc(learning[id]?.outcome || m.summary)}</div><div class="workshop-tools"><button class="btn light" id="download-module">Download my notes ↓</button><button class="btn light" id="print-module">Print lesson & workbook</button></div>${m.activities.map(activityHTML).join('')}${notes.fields['legacy-reflection']?`<section class="activity-card"><span class="origin">Retained from your earlier course</span><h2>Previous reflection</h2>${fieldMarkup('legacy-reflection','Your earlier notes',notes.fields['legacy-reflection'])}</section>`:''}<section class="activity-card completion-card"><span class="origin">${m.activities.length+1} · Your next action</span><h2>One useful step is enough to begin.</h2><p>${esc(m.action)}</p>${fieldMarkup('action','What will you do, and how will you know it helped?',notes.fields.action)}${fieldMarkup('review-date','When will you review it?',notes.fields['review-date'],'date')}<div class="actions"><button class="btn primary" id="complete-module">${read(`pf-course-module-${id}`)==='complete'?'Update my completed module':'Mark module complete'} ✓</button>${id<9?`<a class="btn light" href="module-${id+1}.html">Next module →</a>`:'<a class="btn light" href="index.html">Review my journey →</a>'}</div><p class="completion-status" id="completion-status" role="status">${read(`pf-course-module-${id}`)==='complete'?'You have marked this module complete. You can keep revisiting your notes.':''}</p><p class="calc-help">Completion is your own record of learning, not a certification or financial assessment.</p></section>${m.resources.length?`<section class="activity-card"><span class="origin">Keep learning</span><h2>Check the current official information</h2><p>These links help you investigate rules and eligibility. The course does not verify your individual entitlements.</p><ul class="resource-list">${m.resources.map(r=>`<li><a href="${esc(r.href)}" target="_blank" rel="noopener">${esc(r.label)} →<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul></section>`:''}`;
+  stage.innerHTML=`<div class="workshop-header">
+   <h1 tabindex="-1" id="current-heading">${label('workbook')}</h1>
+   <p>${label('workbookHelp')}</p>
+   ${read(`pf-course-module-${id}`)==='complete'?`<p>✓ ${label('retained')}</p>`:''}
+  </div>
+  <div class="workshop-tools">
+   <button class="btn light" id="download-module">Download my notes ↓</button>
+   <button class="btn light" id="download-all">${label('download')} ↓</button>
+   <button class="btn light" id="print-module">Print lesson & workbook</button>
+  </div>${m.activities.map(activityHTML).join('')}${notes.fields['legacy-reflection']?`<section class="activity-card"><span class="origin">Retained from your earlier course</span><h2>Previous reflection</h2>${fieldMarkup('legacy-reflection','Your earlier notes',notes.fields['legacy-reflection'])}</section>`:''}<section class="activity-card completion-card"><span class="origin">${m.activities.length+1} · Your next action</span><h2>One useful step is enough to begin.</h2><p>${esc(m.action)}</p>${fieldMarkup('action','What will you do, and how will you know it helped?',notes.fields.action)}${fieldMarkup('review-date','When will you review it?',notes.fields['review-date'],'date')}<div class="actions">${backLink()} · <a href="index.html">${label('course')}</a></div></section>${m.resources.length?`<section class="activity-card"><span class="origin">Keep learning</span><h2>Check the current official information</h2><p>These links help you investigate rules and eligibility. The course does not verify your individual entitlements.</p><ul class="resource-list">${m.resources.map(r=>`<li><a href="${esc(r.href)}" target="_blank" rel="noopener">${esc(r.label)} →<span class="sr-only"> (opens in a new tab)</span></a></li>`).join('')}</ul></section>`:''}`;
   bindActivities();
+  $('#download-all').addEventListener('click',()=>download(courses));
   $('#download-module').addEventListener('click',()=>download([m]));
   $('#print-module').addEventListener('click',()=>{
-   $('#print-content').innerHTML=`<h1>${esc(m.title)}</h1><p>Let’s Fix Money · Chapter ${id} · Abdullah Mohiuddin</p>${m.slides.map(s=>`<section><p class="slide-source">${esc(s.bookReference)}</p><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p><ul>${s.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${visual(s.visual)}${s.note?`<p>${esc(s.note)}</p>`:''}</section>`).join('')}<section><h2>My activity workbook</h2><div class="print-answer">${esc(workbook([m]))}</div></section>`;
+   $('#print-content').innerHTML=`<h1>${esc(m.title)}</h1><p>Let’s Fix Money · Abdullah Mohiuddin</p>${m.slides.map(s=>`<section><p class="slide-source">${esc(s.bookReference)}</p><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p><ul>${s.points.map(p=>`<li>${topicText(p)}</li>`).join('')}</ul>${visual(s.visual)}${s.note?`<p>${esc(s.note)}</p>`:''}</section>`).join('')}<section><h2>My activity workbook</h2><div class="print-answer">${esc(workbook([m]))}</div></section>`;
    window.print();
-  });
-  $('#complete-module').addEventListener('click',()=>{
-   save();write(`pf-course-module-${id}`,'complete');write(`pf-course-m${id}-action`,notes.fields.action||'');$('#complete-module').textContent='Update my completed module ✓';$('#completion-status').textContent=storageWorks?'Module marked complete. Your notes are saved on this browser.':'Module marked complete for this session. Download your workbook to retain your notes.';toast(storageWorks?'Progress saved on this browser.':'Download your workbook before leaving.');
   });
  }
  function render(focus=false) {
   write(`pf-course-position-m${id}`,pos);
   $('.toc').querySelectorAll('button').forEach(button=>{if(Number(button.dataset.slide)===pos)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
-  $('#position-label').textContent=pos===m.slides.length?'My workbook':`Lesson ${pos+1} of ${m.slides.length}`;
-  $('#position-bar').style.width=`${(pos+1)/(m.slides.length+1)*100}%`;
-  $('.stage-progress [role=progressbar]').setAttribute('aria-valuenow',pos+1);
+  $('#back-to-course').innerHTML=backLink();
   $('#previous').disabled=pos===0;
   $('#next').hidden=pos===m.slides.length;
-  $('#next').textContent=pos===m.slides.length-1?'Review my workbook →':'Next lesson →';
+  $('#next').innerHTML=pos===m.slides.length-1?label('workbook'):label('next');
   $('#go-workshop').hidden=pos===m.slides.length;
   if(pos===m.slides.length)workshop();else{
    const s=m.slides[pos];
    const l=learning[id]||{}, linked=l.activities?.[pos]||[], lab=l.labs?.[pos]||'concept';
-   stage.innerHTML=`<article class="slide learning-slide"><div class="lesson-intro"><div class="lesson-rhythm"><span>Notice</span><span>Predict</span><span>Experiment</span><span>Apply</span></div><h1 tabindex="-1" id="current-heading">${esc(s.title)}</h1>${pos===0?`<div class="lesson-goal"><strong>By the end of this module</strong>${esc(l.outcome||m.summary)}</div>`:''}<p class="slide-body">${esc(s.body)}</p></div><div id="lesson-video-slot" hidden></div><details class="case-thread" ${pos===0?'open':''}><summary>The Noor household · Fictional continuing example</summary><p>${esc(l.case||'Use the examples to test the idea, then make a plan that fits your circumstances.')}</p></details><div class="lesson-experiment" id="lesson-lab"></div><details class="lesson-details" ${lab==='concept'?'':'open'}><summary>Why it works · Key points and limits</summary><ul class="slide-points">${s.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${s.note?`<p class="slide-note">${esc(s.note)}</p>`:''}<details class="source-details"><summary>Optional book connection</summary><p>${esc(s.bookReference)}</p><p>You can complete this lesson and its activities without the book. The book adds the author’s story and context.</p></details></details>${linked.length?`<details class="lesson-practice" ${linked.some(i=>m.activities[i].type==='quiz')?'open':''}><summary><span>Apply this lesson<small>${linked.length} ${linked.length===1?'activity':'activities'} · Answers save into your workbook</small></span></summary>${linked.map(i=>activityHTML(m.activities[i],i)).join('')}</details>`:`<p class="slide-note">Before moving on: explain this idea in your own words and name one decision it could change.</p>`}<div class="slide-bottom"><span>${esc(pos===m.slides.length-1?l.anchor:s.heading)}</span><span>${String(pos+1).padStart(2,'0')} / ${String(m.slides.length).padStart(2,'0')}</span></div></article>`;
-   if(window.CourseLab)window.CourseLab.mount($('#lesson-lab'),lab,{slide:pos,slideData:s,read:key=>notes.experiments[key],write:(key,value)=>{notes.experiments[key]=value;save();}});
+   stage.innerHTML=`<article class="slide learning-slide">
+     <div class="lesson-intro">
+       <h1 tabindex="-1" id="current-heading">${esc(s.title)}</h1>
+       <p class="slide-body">${esc(s.body)}</p>
+     </div>
+     <div id="lesson-video-slot" hidden></div>
+     <div class="lesson-experiment" id="lesson-lab"></div>
+     <details class="lesson-details" open>
+       <summary>Why it works · Key points and limits</summary>
+       <ul class="slide-points">${s.points.map(p=>`<li>${topicText(p)}</li>`).join('')}</ul>
+       ${s.note?`<p class="slide-note">${esc(s.note)}</p>`:''}
+       <details class="source-details"><summary>Optional book connection</summary><p>${esc(s.bookReference)}</p></details>
+     </details>
+     ${linked.length?`<details class="lesson-practice" open>
+       <summary><span>Apply this lesson<small>${linked.length} ${linked.length===1?'activity':'activities'} · Answers save into your workbook</small></span></summary>
+       ${linked.map(i=>activityHTML(m.activities[i],i)).join('')}
+     </details>`:''}
+     ${l.case?`<details class="case-thread"><summary>The Noor household · Fictional continuing example</summary><p>${esc(l.case)}</p></details>`:''}
+     <div class="slide-bottom">${backLink()} <a href="index.html">${label('course')}</a></div>
+   </article>`;
+   // Present static concepts once with the original diagram. A point-by-point
+   // stepper would merely repeat the text and imply an experiment.
+   if(window.CourseLab && lab!=='concept')window.CourseLab.mount($('#lesson-lab'),lab,{topic:id,slide:pos,slideData:s,read:key=>notes.experiments[key],write:(key,value)=>{notes.experiments[key]=value;save();}});
    else $('#lesson-lab').innerHTML=visual(s.visual);
    window.CourseVideos?.mount($('#lesson-video-slot'),id,pos+1);
    bindActivities();
@@ -267,11 +396,5 @@ function modulePlayer(id) {
  });
  window.addEventListener('hashchange',()=>{pos=fromHash();render(true);});render();
 }
-if($('#course-home'))home();
 if($('#course-player'))modulePlayer(Number(document.body.dataset.module));
 })();
-
-
-
-
-

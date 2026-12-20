@@ -1,5 +1,7 @@
 """Repeatable fixture test: never loads a real YouTube video or changes the catalog."""
 import os
+from pathlib import Path
+import runpy
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
@@ -78,3 +80,6 @@ with sync_playwright() as p:
             page.close()
             print(f'PASS width={width} language={lang}: homepage, directory, lesson embeds, bookmarks and keyboard access')
     browser.close()
+
+# The repository's browser workflow starts the site and calls this entry point.
+runpy.run_path(str(Path(__file__).with_name("stages-browser.py")))

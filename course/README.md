@@ -1,40 +1,42 @@
 # Let’s Fix Money course
 
-A standalone, interactive course based on Abdullah Mohiuddin’s *Let’s Fix Money*. Nine modules contain 102 lessons, 55 activities and nine action plans. The course follows Understand, Save, Build Resilience, Preserve, Grow, Transfer and Give, then closes with the author’s journey.
+[Start the course](index.html) or [open the action plan](index.html#plan). Learners can start anywhere. The book, games and videos are optional. The seven chapters follow the framework on page 72 of the English print edition. The plan follows the prompt on page 74 to pick three next actions.
 
-## Development
+| Chapter | Decision to practise | Evidence to look for |
+| --- | --- | --- |
+| [1 · Understand](index.html#chapter-1) | Compare take-home pay and payments due. Test a $100 cut against a $200 shortfall. | A monthly balance and the next purchase to plan for |
+| [2 · Save](index.html#chapter-2) | Close the gap using four kinds of changes. Compare monthly and upfront phone bills. | A recurring saving separated from a one-time credit |
+| [3 · Build Resilience](index.html#chapter-3) | Move an income payment on a calendar. Find the first uncovered bill. | The amount needed on the due date |
+| [4 · Preserve](index.html#chapter-4) | Test a repair kit in a slow month. Include the cost of running it. | A decision to buy, borrow or wait |
+| [5 · Grow](index.html#chapter-5) | Fit a yearly goal into a weekly budget and try a market loss. | A contribution the household can sustain |
+| [6 · Transfer](index.html#chapter-6) | Practise helping a relative get to interviews within a limit. | A skill or introduction the learner can offer |
+| [7 · Give](index.html#chapter-7) | Try a community commitment with less time and money available. | A useful offer and a way to check its impact |
 
-The course is static HTML, CSS and JavaScript, with no build step or package dependencies. Serve the repository root with a static server and open `course/index.html`.
+## Learning and assessment
 
-- `assets/course-data.js`: original lesson text, activities, quizzes and optional book chapter/section connections.
-- `assets/course.js`: navigation, inline activities, local workbook, export, print and progress.
-- `assets/course.css`: base course layout and original conceptual illustrations.
-- `assets/learning-data.js`: learning outcomes, fictional household story and lesson-to-activity mapping. Activity indices refer to the original activity list; each activity is mapped exactly once.
-- `assets/learning-math.js`: pure arithmetic used by visual experiments and tests.
-- `assets/learning-lab.js`: interactive SVG experiments and manually stepped explanations.
-- `assets/learning-lab.css`: responsive visual teaching layout, focus states and reduced-motion support.
+1. Predict what happens in a fictional situation. Each choice has an explanation. Any first guess reveals a short story or principle from the book.
+2. Change a value or choice and observe the result. The phone example in Save uses the book’s historical prices and 32 GB yearly allowance (pp. 31, 43–45). Cash on hand and tomorrow’s bill are invented for practice. Resetting an untouched exercise earns no credit.
+3. Apply the idea to a fresh situation. Correct the answer if needed, write one action and set a valid review date. The completion button checks these requirements. It cannot assess the quality of free text or verify what happened outside the course.
 
-Each lesson follows Notice → Predict → Experiment → Apply. Seventeen focused experiment types cover topics such as the horse and cart, cash-flow direction, four saving pillars, prepaid bills, income interruptions and grants versus investment returns. Other lessons provide a point-by-point visual explanation. All activities remain available together in the workbook. Full lesson summaries remain readable without JavaScript.
+Choose up to three priorities on the plan, print or download a copy, and record what happened on the review dates. Use fictional details throughout. All amounts in the seven examples are CAD. They illustrate decisions and do not quote current offers. Future income, prepayments and available cash are separate. A negative balance represents an unfunded gap. Contributions, conditional support and market changes are shown separately.
 
-The fictional Noor household connects the stages, with explicit scenario changes and a clear distinction from the author’s experience. Book connections use chapter and section names rather than edition-dependent page numbers. Existing module and lesson URLs remain valid.
+## Maintenance
 
-## Learner data
+The site runs without a build step. Serve the repository root with `python3 -m http.server 8010` and open `/course/index.html`.
 
-Notes, answers, experiment settings and progress are stored locally in the browser. No account or server submission is required. Existing storage keys and completion records are preserved. Clearing browser data removes saved work; learners can download a plain-text workbook. When storage is blocked, the existing session-only fallback and warning remain available. Experiment settings are separate from personal workbook answers.
+- `assets/chapters.js` and the on-demand `assets/chapters-ur.js` hold the cases. Keep the seven positions, question keys and answer order stable across languages. The site handles the surrounding language controls.
+- `assets/stages.js` handles routes, feedback, keyboard focus, chapter navigation and plan export. `assets/stage-model.js` handles restoring, completion, priorities and edits across tabs.
+- `assets/stage-early.js`, `assets/stage-later.js` and `assets/phone-plan.js` render the interactive examples with their companion styles. When changing starting values, update the practice check and tests as needed.
+- The shared stage pages link straight to `index.html#chapter-1` through `#chapter-7`. Preserve `#chapters`, `#plan`, `#videos` and the seven reading links in the no-script fallback.
 
-## Calculation scope
+## Saved work and optional material
 
-Visual examples are labelled fictional CAD amounts, not offers or personalized recommendations. They illustrate cash flow, comparable twelve-month billing, a simplified gross-income calculation, reserve timing, contribution schedules and sustainable choices. Existing workbook currency controls remain available.
+The new browser key `pf-course-stages-v1` stores answers, exercise settings, actions, review dates, notes and up to three priorities. The browser is the only store. Other devices do not synchronize. Changes to separate fields in other tabs are retained. For simultaneous edits to the same field, the last edit wins. A storage warning recommends downloading the plan when a write fails. Clearing browser data removes this work.
 
-Card repayments are excluded from spending when purchases were already recorded; interest and fees remain spending. Principal repayments still require cash. Prepaid bills reduce future obligations but are not accessible emergency cash, and renewals still need funding. Conditional support is separate from market returns. A negative stress-test balance means an unfunded gap, not access to borrowing. Account rules and eligibility still require verification through linked official sources.
+Earlier marks and notes stay under their original keys. A link to earlier workbooks appears when prior work is detected. These marks describe different tasks and remain separate from the seven chapter checks. Keep the `module-N.html#slide-N` and `#activities` URLs usable for existing bookmarks. Underlying module IDs 2–8 correspond to chapters 1–7. IDs 1 and 9 preserve the former game and personal story material as optional references.
 
-## Validation
+The 102 original readings and 55 activities use `assets/course-data.js`, `course.js`, `learning-data.js`, `learning-lab.js` and `learning-math.js`. Keep the original activity IDs when updating feedback or rendering choices. [Video lessons](index.html#videos) link to the corresponding reading. The YouTube player loads only on request. See [VIDEOS.md](VIDEOS.md).
 
-Run `node --test course/tests/learning.test.cjs` from the repository root. Tests cover arithmetic and boundary cases, all pillar combinations, activity mappings, quiz answers, dependency order, no-JavaScript summaries and reduced-motion styles.
+## Checks
 
-Browser checks for the interactive revision covered all 102 lessons and nine workbooks, duplicate IDs, quiz feedback, saved answers after reload, cash-flow changes using the keyboard, and mobile layouts at 320 and 390 pixels. Existing tool links resolve against repository paths; those tools are not modified by this revision.
-
-
-## Relevant YouTube Shorts
-
-[Video lessons](index.html#videos) lists the lessons with published Shorts. Select a topic to open its lesson, then select **Load video** below the opening explanation. The homepage footer links to the YouTube channel. The play icon on Explore opens the course list. See [VIDEOS.md](VIDEOS.md) for lesson mappings and publication updates.
+Run `python3 scripts/check.py` from the repository root. For the browser suite, serve the site on port 8010 with Playwright and Chromium available. Run `python3 course/tests/videos-browser.py` for the video fixtures and the seven-chapter walkthrough, or `python3 course/tests/stages-browser.py` for the latter alone. Run `python3 assets/i18n/tests/punjabi-browser.py` to check stage links and language boundaries. Set `CHROMIUM_EXECUTABLE` if using system Chrome. All tests use fictional entries.
