@@ -127,7 +127,8 @@ def walkthrough(page):
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE", pw.chromium.executable_path))
     for width in (390, 320, 1280):
-        page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+        context = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+        page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         if width == 390:
@@ -138,6 +139,6 @@ with sync_playwright() as pw:
             page.locator('.mc-steps [data-phase="1"]').press("Enter")
             phone(page)
         assert not errors, errors
-        page.close()
+        context.close()
         print(f"PASS seven-stage course at {width}px")
     browser.close()
