@@ -39,7 +39,8 @@ def check_journey(browser, width, locale, other):
         check_translated_page(page, locale)
         query = parse_qs(urlparse(page.url).query)
         assert query == {"stage": [slug], "lang": [locale]}
-        link = page.locator('main .app-card--course')
+        # Icon colours are shared by some tools. Verify the actual course destination.
+        link = page.locator('main a[href*="course/index.html"][href*="#chapter-"]')
         assert link.count() == 1
         assert urlparse(link.get_attribute("href")).fragment == f"chapter-{number}"
         page.go_back()
