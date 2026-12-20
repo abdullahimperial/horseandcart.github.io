@@ -118,7 +118,7 @@
     for (const video of catalog()) {
       const link = element('a');
       link.href = 'module-' + video.module + '.html#slide-' + video.lesson;
-      const number = element('bdi', 'lesson-number', video.module + '.' + video.lesson);
+      const number = element('bdi', 'lesson-number', String(Math.max(1, Math.min(7, video.module - 1))).padStart(2, '0'));
       number.dir = 'ltr';
       const title = video.coverTitle ? element('span', '', video.coverTitle) : englishTitle('span', video);
       link.append(number, title);

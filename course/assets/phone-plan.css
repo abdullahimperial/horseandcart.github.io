@@ -1,0 +1,26 @@
+.pp-case { color:#123d34; background:#fffbf1; border:1px solid #e6d5ac; border-inline-start:4px solid #e7ae43; border-radius:.8rem; padding:clamp(.8rem,3vw,1.4rem); margin:1rem 0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; line-height:1.55 }
+.pp-case[dir=rtl] { line-height:1.85 }
+.pp-case h3 { margin:.25em 0 .45em; font-size:1.3em; color:inherit }
+.pp-case small { display:block; font-size:.9em; color:#495d50 }
+.pp-case > small { font-weight:700; color:#73501a }
+.pp-case p { margin:.65em 0; color:inherit; font-size:inherit }
+.pp-case bdi { white-space:nowrap; display:inline-block }
+.pp-case fieldset, .pp-case legend { min-width:0; padding:0; margin:0; border:0; color:inherit }
+.pp-case legend { font-weight:650; width:100%; margin:.25rem 0 .65rem }
+.pp-case .pp-buttons { display:flex; flex-wrap:wrap; gap:.55rem }
+.pp-case .pp-buttons[hidden] { display:none }
+.pp-case button { border:1px solid #487866; min-height:44px; margin:0; padding:.55em .85em; border-radius:.6em; background:#fff; color:#123d34; font:inherit; font-weight:650; cursor:pointer; white-space:normal; text-align:start; max-width:100% }
+.pp-case button[aria-pressed=true] { background:#123d34; color:#fff }
+.pp-case button[aria-pressed=true]::before { content:"✓"; margin-inline-end:.4em }
+.pp-case button:hover { text-decoration:underline }
+.pp-case :focus { outline:3px solid #14725b; outline-offset:2px }
+.pp-case .pp-answer { padding:.65em .8em; background:#fff1d8; border-radius:.4em }
+.pp-case table { margin:.9em 0; width:100%; table-layout:fixed; border-collapse:collapse; font-size:.94em; color:inherit }
+.pp-case table caption { text-align:start; color:#456250; font-size:.90em; margin-bottom:.3em }
+.pp-case th, .pp-case td { text-align:start; vertical-align:top; padding:.45em .15em; border:0; border-bottom:1px solid #ddd4be; color:inherit; white-space:normal }
+.pp-case th:first-child { width:38% }
+.pp-case td i { display:block; height:.45rem; border-radius:.2rem; background:#14725b; margin-top:.35em }
+.pp-case .pp-short { color:#9f4224 }
+.pp-case .pp-left { color:#11644d }
+.pp-case .pp-again { margin-top:.85em }
+.pp-case .pp-again button:last-child { border:0; text-decoration:underline; background:none }

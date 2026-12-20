@@ -5,7 +5,9 @@ GitHub Pages serves static HTML/CSS/JavaScript and local images/fonts. There is 
 | Area | Main source | Ownership |
 | --- | --- | --- |
 | Shared website | Root HTML, `assets/experience.js`, `assets/journey.js` and shared CSS | Navigation, homepage experience, shell |
-| Course | `course/assets/course-data.js`, `course.js` | Lessons, quizzes, activities, workbook and export |
+| Seven chapters | `course/index.html`, `course/assets/chapters*.js`, `stages.js`, `stage-model.js` | Scenarios, progress, priorities, reviews and export |
+| Chapter exercises | `stage-early.js`, `stage-later.js`, `phone-plan.js` under course assets | Editable examples and visual consequences |
+| Optional readings | `course/assets/course-data.js`, `course.js` | Existing links, quizzes, activities, workbooks and exports |
 | Visual teaching | `learning-data.js`, `learning-lab.js`, `learning-math.js` under course assets | Activity mappings, fictional Noor household, scenes and pure arithmetic |
 | Snapshot import/totals | `apps/financial-reset/engine.js`, `bank-files.js` | Imports, classification, coverage, income/spending/transfers |
 | Snapshot reports/plans | `guidance.js`, `resilience.js`, `intelligence.js`, `planner.js`, `plan-ui.js`, `dashboard.js` in that app | Assumptions, readiness, saved schema, action planning and reports |
@@ -28,7 +30,9 @@ GitHub Pages serves static HTML/CSS/JavaScript and local images/fonts. There is 
 
 **Learning state differs from financial records.** Course answers/progress and site preferences may use browser storage. Snapshot records/context stay in memory; users explicitly export reports/plans. Validate plan imports, retain compatibility, and mark reports stale after data changes.
 
-**The course stands alone.** Book references are supplementary. Activities remain in lessons and the workbook. Fictional scenarios must not become claims about the author.
+**The course stands alone.** One chapter per stage, in book order. Each has a prediction, practice and a new application with a dated action. Keep games and personal stories optional. The [course guide](../course/README.md) maps the seven URL fragments to decisions. Keep fictional cases separate from the author’s experiences.
+
+**Retain earlier work.** New progress lives in `pf-course-stages-v1`. Old module IDs and browser keys still serve the original reading, video and workbook links. Prior completion marks cannot certify the new exercises. English and Urdu share answer indices, user text and dates. The new Urdu content loads on demand.
 
 **Continuity is source-controlled.** `AGENTS.md` defines the workflow, `DEVELOPMENT.md` its commands, `PROJECT_STATUS.md` the current checkpoint and `CHANGELOG.md` the history. Component READMEs explain local assumptions. Editorial originals have a separate source register.
 

@@ -1,12 +1,12 @@
 (()=>{'use strict';
 const stages={
-understand:{name:'Understand',intro:'Notice the choices, costs, and circumstances that shape a financial journey.',modules:[1,2],resources:[['Financial Life','games/financial-life.html','game','games'],['Snakes & Ladders','games/snakes-and-ladders.html','dice','games'],['True Cost of a Purchase','apps/true-cost/','calculator','calculators'],['Money Spiral','activities/money-spiral.html','spiral','tools']]},
-save:{name:'Save',intro:'Explore spending patterns, practical savings, and ways to make more room in a budget.',modules:[3],resources:[['Four Pillars Savings Planner','apps/savings-planner/','pillars','tools'],['Survival Budget','activities/frugal-budget.html','budget','tools'],['Saving Practice Scorecard','apps/checklist/','checklist','course'],['Tap vs. Leak','activities/tap-vs-leak.html','drop','games'],['Credit Card Statement Calendar','activities/statement-calendar.html','calendar','calculators'],['Money Snapshot','apps/financial-reset/','snapshot','about']]},
-resilience:{name:'Build Resilience',intro:'Explore emergency readiness, cash-flow questions, and how a household might prepare for uncertainty.',modules:[4],resources:[['Survival Budget','activities/frugal-budget.html','budget','tools'],['Money Snapshot','apps/financial-reset/','snapshot','about'],['Credit Card Statement Calendar','activities/statement-calendar.html','calendar','calculators']]},
-preserve:{name:'Preserve',intro:'Explore the course lesson on protecting the progress you have made.',modules:[5],resources:[['Tap vs. Leak','activities/tap-vs-leak.html','drop','games']]},
-grow:{name:'Grow',intro:'Explore the course lesson and illustrative investment-growth scenario.',modules:[6],resources:[['Money Snapshot','apps/financial-reset/','snapshot','about'],['Investment Snowball','apps/investment/','chart','calculators']]},
-transfer:{name:'Transfer',intro:'Explore education savings, long-term family planning and the lessons you want to pass on.',modules:[7],resources:[]},
-give:{name:'Give',intro:'Explore the course lesson about using wealth for good.',modules:[8],resources:[]}
+understand:{name:'Understand',intro:'Notice the choices, costs, and circumstances that shape a financial journey.',resources:[['Money Spiral','activities/money-spiral.html','spiral','tools'],['True Cost of a Purchase','apps/true-cost/','calculator','calculators'],['Financial Life','games/financial-life.html','game','games'],['Snakes & Ladders','games/snakes-and-ladders.html','dice','games']]},
+save:{name:'Save',intro:'Explore spending patterns, practical savings, and ways to make more room in a budget.',resources:[['Four Pillars Savings Planner','apps/savings-planner/','pillars','tools'],['Survival Budget','activities/frugal-budget.html','budget','tools'],['Saving Practice Scorecard','apps/checklist/','checklist','course'],['Tap vs. Leak','activities/tap-vs-leak.html','drop','games'],['Credit Card Statement Calendar','activities/statement-calendar.html','calendar','calculators'],['Money Snapshot','apps/financial-reset/','snapshot','about']]},
+resilience:{name:'Build Resilience',intro:'Explore emergency readiness, cash-flow questions, and how a household might prepare for uncertainty.',resources:[['Survival Budget','activities/frugal-budget.html','budget','tools'],['Money Snapshot','apps/financial-reset/','snapshot','about'],['Credit Card Statement Calendar','activities/statement-calendar.html','calendar','calculators']]},
+preserve:{name:'Preserve',intro:'Explore the course lesson on protecting the progress you have made.',resources:[['Tap vs. Leak','activities/tap-vs-leak.html','drop','games']]},
+grow:{name:'Grow',intro:'Explore the course lesson and illustrative investment-growth scenario.',resources:[['Money Snapshot','apps/financial-reset/','snapshot','about'],['Investment Snowball','apps/investment/','chart','calculators']]},
+transfer:{name:'Transfer',intro:'Explore education savings, long-term family planning and the lessons you want to pass on.',resources:[]},
+give:{name:'Give',intro:'Explore the course lesson about using wealth for good.',resources:[]}
 };
 const icons={
 pillars:'<path d="M3 7h18L12 3 3 7zM3 21h18M5 10v8M10 10v8M15 10v8M20 10v8"/>',
@@ -25,15 +25,22 @@ home:'<path d="m3 11 9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/>'
 };
 const root=document.getElementById('stage-root');
 const icon=(name)=>'<span class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24">'+(icons[name]||icons.book)+'</svg></span>';
-const titles={1:'Your financial life',2:'Put the horse before the cart',3:'Find and fix the leakages',4:'Build an emergency system',5:'Protect what you build',6:'Build a deliberate growth plan',7:'Give the next generation a head start',8:'Use wealth for good'};
-const id=new URLSearchParams(location.search).get('stage'),s=stages[id];
-if(!s){root.innerHTML='<header class="nav-intro"><p class="nav-kicker">Your learning journey</p><h1>Choose one of the seven stages</h1><p>Select a stage on the animation, or start with the full course.</p><a class="nav-return" href="course/index.html">Browse all nine course modules →</a></header>';return}
+// Keep the order aligned with the chapter links on the course overview.
+const titles=['Put the horse before the cart','Find and fix the leakages','Build an emergency system','Protect what you build','Build a deliberate growth plan','Give the next generation a head start','Use wealth for good'];
+const id=new URLSearchParams(location.search).get('stage');
+const chapter=Object.keys(stages).indexOf(id)+1;
+if(!chapter){root.innerHTML='<header class="nav-intro"><p class="nav-kicker">Your learning journey</p><h1>Choose one of the seven stages</h1><p>Select a stage on the animation, or start with the full course.</p><a class="nav-return" href="course/index.html">View the full course →</a></header>';return}
+const s=stages[id];
 document.title=s.name+' · Let’s Fix Money';
-const moduleLinks=s.modules.map(n=>'<a class="app-card app-card--course" href="course/module-'+n+'.html">'+icon('book')+'<strong>Module '+String(n).padStart(2,'0')+'<span class="stage-card-title">'+titles[n]+'</span></strong></a>').join('');
+const chapterLink='<a class="app-card app-card--course" href="course/index.html#chapter-'+chapter+'">'+icon('book')+'<strong>'+s.name+'<span class="stage-card-title">'+titles[chapter-1]+'</span></strong></a>';
 const stageResources=[...s.resources,['Resource Library · '+s.name,'resources.html?stage='+id,'book','book']];
 if(id==='give')stageResources.push(['CRA charities listings ↗',"https://www.canada.ca/en/revenue-agency/services/charities-giving/list-charities.html",'book','book']);
 const resourceLinks=stageResources.map(([label,href,iconName,color])=>'<a class="app-card app-card--'+color+'" href="'+href+'">'+icon(iconName)+'<strong>'+label+'</strong></a>').join('');
-const stageNo=String(['understand','save','resilience','preserve','grow','transfer','give'].indexOf(id)+1).padStart(2,'0');
-root.innerHTML='<header class="nav-intro"><p class="nav-kicker">Stage '+stageNo+' · Your learning journey</p><h1>'+s.name+'</h1><p>'+s.intro+'</p></header><div class="app-launcher stage-launcher"><section class="app-section" aria-labelledby="stage-course-title"><h2 id="stage-course-title">Course lesson'+(s.modules.length>1?'s':'')+'</h2><div class="stage-resources">'+moduleLinks+'</div><a class="nav-return" href="course/index.html">See all seven stages and nine modules →</a><a class="nav-return" href="course/module-9.html">Author’s story &amp; milestones →</a></section>'+(stageResources.length?'<section class="app-section" aria-labelledby="stage-resources-title"><h2 id="stage-resources-title">Related tools and activities</h2><div class="stage-resources">'+resourceLinks+'</div></section>':'<p class="stage-note">This stage’s activities are included in the course lesson. You can also browse all calculators, tools, activities and games from the Explore page.</p>')+'</div><p class="stage-note">The same tool may also appear in another collection if it helps with more than one topic.</p>';
+const stageNo=String(chapter).padStart(2,'0');
+root.innerHTML='<header class="nav-intro"><p class="nav-kicker">Stage '+stageNo+' · Your learning journey</p><h1>'+s.name+'</h1><p>'+s.intro+'</p></header>'+
+  '<div class="app-launcher stage-launcher"><section class="app-section" aria-labelledby="stage-course-title"><h2 id="stage-course-title">Course lesson</h2>'+
+  '<div class="stage-resources">'+chapterLink+'</div><a class="nav-return" href="course/index.html">View the full course →</a></section>'+
+  '<section class="app-section" aria-labelledby="stage-resources-title"><h2 id="stage-resources-title">Related tools and activities</h2>'+
+  '<div class="stage-resources">'+resourceLinks+'</div></section></div>'+
+  '<p class="stage-note">The same tool may also appear in another collection if it helps with more than one topic.</p>';
 })();
-
