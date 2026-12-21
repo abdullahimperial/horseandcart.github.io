@@ -1,6 +1,14 @@
 # Current project checkpoint
 
-Updated 19 December 2026 (Edmonton).
+Updated 20 December 2026 (Edmonton).
+
+## December 26 community workshop
+
+The Workshops page now lists the free session at Markaz ul Islam Mosque, Edmonton, on Saturday, December 26, 2026 after Maghrib, with Abdullah Mohiuddin. It uses the owner-supplied corrected poster, repeated accessible event details, an original PNG download, and the permanent `workshops.html#december-26-2026` link. Future workshop inquiries remain below the confirmed event. No exact clock time has been inferred.
+
+This focused change starts from main `d3e0e17fce17013072b884f1aef4d02517e5e35e`. Files: `workshops.html`, `assets/workshops.css`, the poster under `images/workshops/`, Urdu catalog and loader version, and the root README/changelog/checkpoint. The repository baseline was checked before editing; final verification is recorded below.
+
+Verification: `python3 scripts/check.py` passed before and after editing (181 JavaScript tests, six Android bundle tests and four narration tests). New workshop text/metadata/accessibility values have Urdu coverage; the 11 language tests passed. Asset and link targets resolve locally, the poster bytes match the supplied original, intrinsic dimensions match, and `git diff --check` passed. Local Chromium and QtWebEngine are unavailable, so layout verification is deferred to the published page. Check **Repository checks** and **pages build and deployment** for this commit, then inspect the live page in English and Urdu. Archive or relabel this dated event after December 26 while retaining its anchor and poster.
 
 ## Seven practical course chapters
 

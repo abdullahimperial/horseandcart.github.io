@@ -1,5 +1,12 @@
 # Changelog
 
+## 20 December 2026 — December 26 workshop poster
+
+- Add the supplied December 26 poster to the Workshops page with a full-size download and a stable event link.
+- List the confirmed Saturday date, after-Maghrib timing, Markaz ul Islam Mosque venue, Abdullah Mohiuddin as host and free admission in accessible English and Urdu text.
+- Replace page-wide proposed/unconfirmed wording and retain the inquiry path for future workshops.
+- Keep the original poster intact and make its presentation responsive without cropping.
+
 ## 19 December 2026 — Seven practical course chapters
 
 - Open the selected stage directly from the site. Move the games and extended personal story outside chapter progress.

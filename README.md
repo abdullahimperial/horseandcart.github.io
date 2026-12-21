@@ -35,6 +35,12 @@ Open `http://localhost:8010/`. On Windows, `py -3` can replace `python3`. Serve 
 
 English is the first-visit default. English pages defer the language controls and fetch no Urdu or Punjabi dictionary. Choosing a language, following a direct link or returning with a saved preference loads that language on demand. See the [language guide](assets/i18n/README.md) for loading and retry behavior. The language bar preserves the current page and entered values. The homepage, seven stage introductions, Explore, book and author pages offer Punjabi in two scripts. Course lessons, tools and other pages offer English and Urdu. A direct language link overrides the remembered preference.
 
+## Scheduled workshops
+
+[Workshops](https://www.letsfixmoney.com/workshops.html#december-26-2026) lists the free community session at Markaz ul Islam Mosque, Edmonton, on Saturday, December 26, 2026 after Maghrib. The supplied poster is displayed uncropped and available as a full-size PNG download. Its date, venue, host and admission are repeated as accessible text in English and Urdu.
+
+The listing lives in `workshops.html`, its responsive styling in `assets/workshops.css`, and its original poster in `images/workshops/`. When event details change, update the poster, visible details, metadata and language copy together. The start time remains “After Maghrib” as supplied by the host. Future workshop inquiries remain available below the scheduled event.
+
 ## Repository map
 
 | Path | Purpose |
