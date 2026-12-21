@@ -69,6 +69,12 @@
         ${full?`<span class="mc-state">${badge}</span>${arrow}`:''}</a></li>`;
     }).join('')}</ol>`;
   }
+  // Review dates use the learner’s calendar day. No reminders leave the device.
+  function due(row) {
+    const now=new Date();
+    const today=[now.getFullYear(),num(now.getMonth()+1),num(now.getDate())].join('-');
+    return row.action.trim() && row.date && row.date<=today && !row.review.trim();
+  }
   function home() {
     const {next:n} = model.summary(data,chapters);
     const cta = !n ? heading() : data.last ? t('Continue','جاری رکھیں')+' · '+chapters[n-1].name : t('Start with Understand','پہلے سمجھیں');
@@ -86,6 +92,7 @@
         <div class="mc-meter"><i></i></div>
         ${link('#chapter-1','<span>'+copy(t('If they cut $100, will they break even?','اگر وہ $100 بچا لیں تو کیا خرچے پورے ہوں گے؟'))+'</span> '+arrow)}
       </div></div>
+      ${data.chapters.some(due)?link(planUrl,t('An action is ready to review. What changed?','ایک قدم کے جائزے کا وقت آ گیا۔ کیا بدلا؟')+' '+arrow,'mc-reminder'):''}
       <section class="mc-outline" id="chapters">
         <div class="mc-spread"><h2>${t('The seven chapters','سات ابواب')}</h2>${progress()}</div>
         ${chapterMenu(0,true)}
@@ -101,19 +108,42 @@
       [ref(3,3,'Audit a statement','اسٹیٹمنٹ کا جائزہ'),ref(3,5,'Credit card rewards','کریڈٹ کارڈ کے انعامات'),ref(3,6,'Repair or replace?','مرمت یا تبدیلی؟'),['../apps/savings-planner/','Four-pillar savings planner','بچت کے چار ستونوں کا منصوبہ']],
       [ref(4,2,'Build an emergency system','ہنگامی حالات کی تیاری'),ref(4,8,'Check payment terms','ادائیگی کی شرائط'),['../activities/statement-calendar.html','Statement calendar','اسٹیٹمنٹ کا کیلنڈر']],
       [['../activities/tap-vs-leak.html','Try Tap vs. Leak','نل یا رِساؤ آزمائیں'],ref(5,3,'Spot a scam','دھوکا پہچانیں'),ref(5,4,'Keep part of a raise','اضافی تنخواہ میں سے بچت'),ref(9,6,'A mortgage payment explained','گھر کے قرض کی قسط')],
-      [ref(6,8,'Employer matching','آجر کی شراکت'),...[12,13,14,15,16].map((l,i)=>ref(6,l,...Array(2).fill(['RESP','RDSP','RRSP','TFSA','FHSA'][i]))),ref(6,17,'Verify current rules','موجودہ قواعد کی تصدیق')],
+      [ref(6,8,'Employer matching','آجر کی شراکت'),
+        ref(6,12,'Education after high school (RESP)','اسکول کے بعد تعلیم (RESP)'),
+        ref(6,13,'Long-term disability savings (RDSP)','معذوری کی صورت میں طویل مدتی بچت (RDSP)'),
+        ref(6,14,'Retirement savings (RRSP)','ریٹائرمنٹ کی بچت (RRSP)'),
+        ref(6,15,'Tax-free savings (TFSA)','ٹیکس سے آزاد بچت (TFSA)'),
+        ref(6,16,'First home savings (FHSA)','پہلے گھر کے لیے بچت (FHSA)'),ref(6,17,'Verify current rules','موجودہ قواعد کی تصدیق')],
       [ref(7,4,'Teaching money skills','مالی ہنر سکھائیں'),ref(9,2,'Abdullah’s education story','عبداللہ کی تعلیم کی کہانی'),ref(7,8,'Inheritance','وراثت')],
       [ref(8,3,'Choosing where to help','مدد کا انتخاب'),ref(8,9,'Giving time','وقت کا عطیہ'),ref(8,10,'Supporting local businesses','مقامی کاروبار کی مدد')]
     ][n-1];
     return `<details class="mc-more"><summary>${t('Optional reading, tools and activities','مزید مطالعہ اور اختیاری مشقیں')}</summary>
       <div class="mc-links">${links.map(([href,en,u])=>link(href,t(en,u))).join('')}</div></details>`;
   }
+  // Keep equations in reading order, including in an Urdu page.
+  function worked(c) {
+    const rows=c.worked.map(([label,value])=>{
+      const result=/^[0-9$,.% ×+÷=−()]+$/.test(value)
+        ? `<bdi dir="ltr">${esc(value)}</bdi>` : copy(value);
+      return `<div><dt>${copy(label)}</dt><dd>${result}</dd></div>`;
+    });
+    return `<section class="mc-work"><h3>${t('How it works','حساب کیسے ہوا؟')}</h3>
+      <dl>${rows.join('')}</dl></section>`;
+  }
   function question(c,item,first) {
     const field=first?'guess':'check', items=first?c.picks:c.options;
     const selected=item[field], correct=first?c.key:c.answer, responses=first?c.feedback:c.why;
+    const numeric=!first && items.every(value=>model.dollars(value)!==null);
+    const offer=numeric && !item.choices;
+    const entry=offer ? `<form class="mc-calc">
+      <label for="mc-amount">${t('Your answer in dollars','آپ کا جواب ڈالر میں')}</label>
+      <div><input type="text" dir="ltr" inputmode="numeric" maxlength="20" id="mc-amount" autocomplete="off" value="${esc(item.amount)}">
+        <button class="mc-btn" type="submit">${t('Check my answer','جواب جانچیں')}</button></div>
+      <button type="button" class="mc-choice-help">${t('Show me three choices','تین جواب دکھائیں')}</button>
+      </form>` : '';
     return `<div class="mc-quiz" data-question="${field}">
       <h3>${copy(first?c.predict:c.check)}</h3>
-      <div class="mc-answers">${items.map((choice,j)=>`
+      ${entry}<div class="mc-answers" ${offer?'hidden':''}>${items.map((choice,j)=>`
         <button type="button" data-choice="${j}" aria-pressed="${selected===j}">
           <span aria-hidden="true">${ur?['ا','ب','ج'][j]:['A','B','C'][j]}</span><span>${copy(choice)}</span></button>`).join('')}</div>
       <div role="status" class="mc-answer ${selected===correct?'mc-right':''}" ${selected===null?'hidden':''}>${selected===null?'':copy(responses[selected])}</div>
@@ -132,28 +162,37 @@
     let panel='';
     if(p===0) panel=`
       <p class="mc-case">${copy(c.case)}</p>
+      <p class="mc-principle">${copy(c.principle)}</p>
       ${question(c,item,true)}
       <div id="mc-discover" ${item.guess===null?'hidden':''}>
+        ${n===5?'':worked(c)}
         <aside class="mc-story"><h3>${c.story}</h3><p>${copy(c.lesson)}</p></aside>
+        ${n===5?worked(c):''}
         ${phaseButton(1,steps[1]+' '+arrow)}
       </div>`;
     if(p===1) panel=`
       <h2 class="mc-task">${copy(c.task)}</h2>
       <div id="mc-lab"></div>
       ${n===2?'<div id="mc-phone"></div>':''}
+      ${[4,5].includes(n)?'<div id="mc-extra"></div>':''}
       <div class="mc-actions">${phaseButton(0,t('Back to the story','کہانی پر واپس'),true)}
       ${phaseButton(2,t('Try a new case','نئی مثال آزمائیں')+' '+arrow)}</div>`;
     if(p===2) panel=`
       <span class="mc-eyebrow">${t('A new situation','ایک نئی صورت حال')}</span>
+      ${item.earlier?`<p class="mc-muted">${t('Your earlier completion is saved. Try this edition to update your plan.','پہلے مکمل کیا ہوا باب محفوظ ہے۔ اپنا منصوبہ بدلنے کے لیے یہ مشق آزمائیں۔')}</p>`:''}
       ${question(c,item,false)}
+      <aside id="mc-takeaway" ${item.check===c.answer?'':'hidden'}>${copy(c.takeaway)}</aside>
       <section class="mc-action"><h2>${t('Your next step','آپ کا اگلا قدم')}</h2>
-        <label for="mc-action">${copy(c.action)}</label>
         <p class="mc-muted">${t('Use a fictional example. Leave names and account details out.','فرضی مثال استعمال کریں۔ نام اور اکاؤنٹ کی معلومات شامل نہ کریں۔')}</p>
-        <textarea dir="auto" rows="3" maxlength="1500" id="mc-action">${esc(item.action)}</textarea>
-        <details><summary>${t('See a sample action','ایک مثال دیکھیں')}</summary><p>${copy(c.example)}</p></details>
+        <details class="mc-sample"><summary>${t('See a sample plan','ایک مثال دیکھیں')}</summary>
+          <p>${copy(c.example)}</p><p>${copy(c.proof)}</p></details>
+        <label for="mc-action">${copy(c.action)}</label>
+        <textarea dir="auto" rows="2" maxlength="1500" id="mc-action">${esc(item.action)}</textarea>
+        <label for="mc-proof">${copy(c.proofPrompt)}</label>
+        <textarea dir="auto" rows="2" maxlength="1500" id="mc-proof">${esc(item.proof)}</textarea>
         <label for="mc-date">${t('When will you review it?','آپ کب جائزہ لیں گے؟')}</label>
         <input type="date" id="mc-date" value="${esc(item.date)}">
-        <p class="mc-muted">${c.evidence}</p>
+        <p class="mc-muted">${copy(c.evidence)}</p>
         <div id="mc-exit" role="status"></div>
         <div class="mc-actions">${phaseButton(1,t('Back to practice','مشق پر واپس'),true)}
         <button class="mc-btn" id="mc-finish">${done(n-1)?t('Update chapter','باب تازہ کریں'):t('Complete chapter','باب مکمل کریں')}</button></div>
@@ -173,11 +212,53 @@
       window.StageLabs[n]($('#mc-lab'), ur, item.lab, state=>{
         item.lab=state; item.practised=item.practised || model.changed(n,state); save();
       });
+      if([4,5].includes(n)) window.MorePractice(n,$('#mc-extra'),ur,item.extra,state=>{item.extra=state; save();});
       if(n===2) window.PhonePlan($('#mc-phone'), ur, item.phone, state=>{item.phone=state; save();});
     }
     if(p===2) {
+      const form=$('.mc-calc');
+      if (form) {
+        const amount=$('#mc-amount');
+        amount.oninput=()=>{
+          item.amount=amount.value;
+          item.check=null;
+          item.finished=false;
+          $('.mc-answer').hidden=true;
+          $('#mc-takeaway').hidden=true;
+          $('#mc-exit').textContent='';
+          save(); syncProgress();
+        };
+        form.onsubmit=e=>{
+          e.preventDefault();
+          const option=model.answerFor(amount.value,c);
+          if(option!==null && option>=0) {
+            respond(option);
+            return;
+          }
+          const feedback=$('.mc-answer');
+          feedback.hidden=false;
+          feedback.classList.remove('mc-right');
+          feedback.textContent=option===null
+            ? t('Enter a whole dollar amount, or use the choices.','پورے ڈالروں میں جواب لکھیں یا دیے گئے جوابات میں سے چنیں۔')
+            : [
+                t('First find what is left after payments. How far is that from the target?', 'ادائیگیوں کے بعد بچنے والی رقم نکالیں۔ ہدف تک پہنچنے کے لیے مزید کتنی رقم چاہیے؟'),
+                t('Compare two ordinary months. Leave out anything you receive just once.', 'دو عام مہینوں کا موازنہ کریں۔ صرف ایک بار ملنے والی رقم الگ رکھیں۔'),
+                t('What cash can you use by Friday? Subtract it from the rent.', 'جمعے تک کون سی رقم استعمال کر سکتے ہیں؟ اسے کرائے سے منہا کریں۔'),
+                t('Subtract the monthly costs first. After six months, how much of the purchase is still unpaid by the savings?', 'پہلے ماہانہ خرچ نکالیں۔ چھ ماہ کی بچت سے خریداری کی کتنی لاگت ابھی پوری نہیں ہوئی؟'),
+                t('Add both deposits first. Subtract a tenth of that total.', 'پہلے دونوں رقوم جمع کریں۔ پھر کُل رقم کا دسواں حصہ نکال دیں۔')
+              ][n-1];
+          amount.focus();
+        };
+        $('.mc-choice-help').onclick=()=>{
+          item.choices=true; save();
+          form.hidden=true;
+          $('.mc-answers').hidden=false;
+          $('.mc-answers button').focus();
+        };
+      }
       const update = () => {
         item.action=$('#mc-action').value;
+        item.proof=$('#mc-proof').value;
         item.date=$('#mc-date').value;
         if (!item.action.trim()) data.priority=data.priority.filter(v=>v!==n);
         if (item.finished && model.missing(item,c)) { item.finished=false; syncProgress(); }
@@ -185,6 +266,7 @@
         save();
       };
       $('#mc-action').addEventListener('input',update);
+      $('#mc-proof').addEventListener('input',update);
       $('#mc-date').addEventListener('input',update);
       $('#mc-date').addEventListener('change',update);
       $('#mc-finish').addEventListener('click',()=>{
@@ -194,17 +276,20 @@
           const message = {
             guess:t('Make a prediction first. Your first guess can be wrong.','پہلے اندازہ لگائیں۔ پہلا جواب غلط بھی ہو سکتا ہے۔'),
             practice:t('Try changing a value or a choice in the exercise.','مشق میں کوئی رقم یا انتخاب بدل کر دیکھیں۔'),
-            check:t('Choose an answer to the new case and use the feedback to solve it.','نئی مثال کا جواب منتخب کریں اور وضاحت کی مدد سے اسے درست کریں۔'),
-            action:t('Write one step you could take. You can use a fictional case.','ایک عملی قدم لکھیں۔ فرضی مثال بھی استعمال کر سکتے ہیں۔'),
+            check:t('Try the new case and use the feedback to solve it.','نئی مثال حل کریں اور وضاحت کی مدد سے جواب درست کریں۔'),
+            action:t('Name one specific step and what it involves. See the sample plan for an idea.','ایک واضح قدم لکھیں اور بتائیں کیا کریں گے۔ نمونہ بھی دیکھ سکتے ہیں۔'),
+            proof:t('Add a separate way to check the result, such as a bill to compare or a task someone can repeat.','نتیجہ جانچنے کا الگ طریقہ لکھیں، جیسے دو بلوں کا موازنہ یا کسی کام کو خود دہرانا۔'),
             date:t('Choose a valid review date.','جائزے کی درست تاریخ منتخب کریں۔')
           }[missing];
           const dst = $('#mc-exit');
           dst.textContent=message+' ';
           if(['guess','practice'].includes(missing)) dst.insertAdjacentHTML('beforeend',phaseButton(missing==='guess'?0:1,missing==='guess'?steps[0]:steps[1],true));
-          (dst.querySelector('button') || $(missing==='check'?'[data-choice]':'#mc-'+missing)).focus();
+          const target=dst.querySelector('button') || (missing==='check'
+            ? ($('.mc-calc:not([hidden]) input') || $('[data-choice]')) : $('#mc-'+missing));
+          target.focus();
           return;
         }
-        item.finished=true; save();
+        item.finished=true; item.earlier=false; save();
         renderChapter(n);
         const status=$('#mc-exit');
         status.innerHTML='✓ '+t('Chapter complete.','باب مکمل ہوا۔')+' '+(model.summary(data,chapters).count===7?link(planUrl,heading()+' '+arrow):nextLink);
@@ -221,24 +306,27 @@
       }
       const button=e.target.closest('.mc-quiz button[data-choice]');
       if(!button) return;
-      const first=p===0, val=Number(button.dataset.choice);
+      respond(Number(button.dataset.choice));
+    };
+    function respond(val) {
+      const first=p===0;
       item[first?'guess':'check']=val;
       if(!first && val!==c.answer) { item.finished=false; $('#mc-exit').textContent=''; }
       save();
-      root.querySelectorAll('.mc-quiz [data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      root.querySelectorAll('.mc-quiz [data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.choice)===val)));
       const feedback=$('.mc-answer');
       feedback.hidden=false;
       feedback.classList.toggle('mc-right',val===(first?c.key:c.answer));
       feedback.innerHTML=copy((first?c.feedback:c.why)[val]);
       if(first) $('#mc-discover').hidden=false;
+      else $('#mc-takeaway').hidden=val!==c.answer;
       syncProgress();
-    };
+    }
   }
 
   function syncProgress() {
-    const meter=$('.mc-progress');
-    if(!meter) return;
-    meter.outerHTML=progress();
+    if(!$('.mc-list'))return;
+    root.querySelectorAll('.mc-progress').forEach(meter=>{meter.outerHTML=progress();});
     $('.mc-list').outerHTML=chapterMenu(indexOfChapter());
   }
   function focusStart() {
@@ -248,14 +336,17 @@
     root.scrollIntoView({block:'start'});
   }
   function download() {
-    const priority = data.priority.map(n=>n+'. '+chapters[n-1].name+' — '+data.chapters[n-1].action);
+    const priority = data.priority.map(n=>{
+      const row=data.chapters[n-1];
+      return n+'. '+chapters[n-1].name+' — '+row.action+' · '+row.date+'\n'+row.proof;
+    });
     const lines = ['Let’s Fix Money',heading(),'', t('Priority actions','ترجیحی اقدامات'), ...priority,''];
     data.chapters.forEach((record,i)=>{
       const c=chapters[i];
       lines.push((i+1)+'. '+c.name+' · '+(done(i)?t('Complete','مکمل'):t('In progress','جاری ہے')),c.title);
       if(record.guess!==null) lines.push(c.predict,c.picks[record.guess],c.feedback[record.guess]);
       if(record.check!==null) lines.push(c.check,c.options[record.check],c.why[record.check]);
-      lines.push(c.action,record.action||'—',c.evidence,t('Review date','جائزے کی تاریخ')+'  '+(record.date||'—'),record.review,'');
+      lines.push(c.takeaway,c.action,record.action||'—',c.proofPrompt,record.proof||'—',c.evidence,t('Review date','جائزے کی تاریخ')+'  '+(record.date||'—'),record.review,'');
     });
     const blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'});
     const a=document.createElement('a');
@@ -273,10 +364,13 @@
       return `<section class="mc-entry">
         <div class="mc-spread"><h2>${num(n)} · ${c.name} ${done(i)?'✓':''}</h2>
           <a href="${urlFor(n)}" data-edit="${n}">${r.action.trim()?t('Edit action','قدم بدلیں'):t('Open chapter','باب کھولیں')} ${arrow}</a></div>
+        <p class="mc-recap">${copy(c.takeaway)}</p>
         ${r.action.trim()?`
           <p dir="auto" class="mc-note">${esc(r.action)}</p>
-          <p>${t('Review date','جائزے کی تاریخ')} · <bdi>${esc(r.date)||'—'}</bdi></p>
-          <p class="mc-muted">${c.evidence}</p>
+          ${r.proof.trim()?`<p class="mc-proof"><strong>${t('How I’ll check','جانچ کا طریقہ')}</strong> · <bdi>${esc(r.proof)}</bdi></p>`:''}
+          <p>${t('Review date','جائزے کی تاریخ')} · <bdi>${esc(r.date)||'—'}</bdi>
+            <span class="mc-due" data-due="${n}" ${due(r)?'':'hidden'}>${t('Ready to review','جائزے کا وقت آ گیا')}</span></p>
+          <p class="mc-muted">${copy(c.evidence)}</p>
           <label class="mc-priority"><input type="checkbox" data-star="${n}" ${data.priority.includes(n)?'checked':''}>${t('Choose as a priority','ترجیح میں شامل کریں')}</label>
           <label for="review-${n}">${review}</label>
           <textarea maxlength="1500" id="review-${n}" rows="2" dir="auto" data-review="${n}">${esc(r.review)}</textarea>
@@ -292,7 +386,17 @@
         <button id="mc-print" class="mc-btn mc-outline-btn">${t('Print','پرنٹ کریں')}</button></div>
       ${cards.join('')}${earlier()}</div>`;
     function refresh() {
-      $('#mc-top').innerHTML=`<span>${data.priority.length} / 3 ${count}</span><ol>${data.priority.map(n=>`<li><bdi>${esc(data.chapters[n-1].action)}</bdi> · <bdi>${esc(data.chapters[n-1].date)||'—'}</bdi></li>`).join('')}</ol>`;
+      const list=data.priority.map(n=>{
+        const r=data.chapters[n-1];
+        return `<li><bdi>${esc(r.action)}</bdi> · <bdi>${esc(r.date)||'—'}</bdi>
+          <button type="button" data-jump="${n}">${t('Review','جائزہ')} · ${chapters[n-1].name}</button></li>`;
+      });
+      $('#mc-top').innerHTML=`<span>${data.priority.length} / 3 ${count}</span><ol>${list.join('')}</ol>`;
+      root.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
+        const review=$('#review-'+b.dataset.jump);
+        review.focus();
+        review.closest('.mc-entry').scrollIntoView({block:'start'});
+      });
       root.querySelectorAll('[data-star]').forEach(b=>{
         b.disabled=!b.checked && data.priority.length===3;
         b.parentElement.classList.toggle('mc-disabled',b.disabled);
@@ -304,7 +408,9 @@
       model.prioritize(data,n); b.checked=data.priority.includes(n);save();refresh();
     });
     root.querySelectorAll('[data-review]').forEach(b=>b.oninput=()=>{
-      data.chapters[Number(b.dataset.review)-1].review=b.value;
+      const record=data.chapters[Number(b.dataset.review)-1];
+      record.review=b.value;
+      b.closest('.mc-entry').querySelector('[data-due]').hidden=!due(record);
       b.nextElementSibling.textContent=b.value;
       save();
     });
@@ -323,7 +429,7 @@
       if(loading)return;
       loading=true;
       const script=document.createElement('script');
-      script.src='assets/chapters-ur.js?v=20261219';
+      script.src='assets/chapters-ur.js?v=20261220-apply';
       script.onload=script.onerror=()=>{
         loading=false;failed=!window.UrduChapters;
         if(failed)script.remove();

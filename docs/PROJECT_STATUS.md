@@ -2,6 +2,14 @@
 
 Updated 20 December 2026 (Edmonton).
 
+## Seven stages in practice
+
+The course branch `course/learn-and-apply-seven-stages` starts from main `04b8dd6`. The [course guide](../course/README.md) covers the seven-stage route, bilingual cases, numeric checks, feedback, version 2 of saved chapter records and action reviews. The course index, chapter and exercise assets, course tests and documentation changed together. Earlier workbooks and games remain optional. There is no new service or account.
+
+Verification before publishing included 36 local Node tests covering course and entry links. All 42 local chapter walkthroughs passed at 320, 390 and 1280 pixels in English and Urdu, including 48 chart measurements. The local Qt WebEngine walkthrough uses test-only compatibility helpers for its older JavaScript engine. The full repository, browser and publishing checks are tracked in [GitHub Actions](https://github.com/abdullahimperial/horseandcart.github.io/actions) for the exact commit. Check the Pages deployment separately from the Chrome tests.
+
+Next, run the small learner pilot in the course guide. No learner score has been measured. Keep the review notes on the learner’s device.
+
 ## December 26 community workshop
 
 The Workshops page now lists the free session at Markaz ul Islam Mosque, Edmonton, on Saturday, December 26, 2026 after Maghrib, with Abdullah Mohiuddin. It uses the owner-supplied corrected poster, repeated accessible event details, an original PNG download, and the permanent `workshops.html#december-26-2026` link. Future workshop inquiries remain below the confirmed event. No exact clock time has been inferred.

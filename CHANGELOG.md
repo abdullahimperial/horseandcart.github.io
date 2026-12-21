@@ -1,5 +1,12 @@
 # Changelog
 
+## 20 December 2026 — Seven stages in practice
+
+- Follow one fictional household from the monthly shortfall to passing on a skill. Add a principle, a worked example, a new decision and a takeaway in English and Urdu in each chapter.
+- Compare repairing a washer with replacing it, test an employer match and practise the tradeoffs in helping someone. Correct the scales in the last four chapters’ comparison bars.
+- Offer unaided numeric entry before optional choices. Keep earlier awards, ask how each action will be checked and show due reviews in the browser.
+- Extend tests for bilingual calculations, valid chart widths, mobile layouts, review notes, saved progress and exports.
+
 ## 20 December 2026 — December 26 workshop poster
 
 - Add the supplied December 26 poster to the Workshops page with a full-size download and a stable event link.

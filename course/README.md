@@ -7,18 +7,20 @@
 | [1 · Understand](index.html#chapter-1) | Compare take-home pay and payments due. Test a $100 cut against a $200 shortfall. | A monthly balance and the next purchase to plan for |
 | [2 · Save](index.html#chapter-2) | Close the gap using four kinds of changes. Compare monthly and upfront phone bills. | A recurring saving separated from a one-time credit |
 | [3 · Build Resilience](index.html#chapter-3) | Move an income payment on a calendar. Find the first uncovered bill. | The amount needed on the due date |
-| [4 · Preserve](index.html#chapter-4) | Test a repair kit in a slow month. Include the cost of running it. | A decision to buy, borrow or wait |
-| [5 · Grow](index.html#chapter-5) | Fit a yearly goal into a weekly budget and try a market loss. | A contribution the household can sustain |
-| [6 · Transfer](index.html#chapter-6) | Practise helping a relative get to interviews within a limit. | A skill or introduction the learner can offer |
-| [7 · Give](index.html#chapter-7) | Try a community commitment with less time and money available. | A useful offer and a way to check its impact |
+| [4 · Preserve](index.html#chapter-4) | Test a repair kit in a slow month, a washer repair and a bicycle purchase. | A decision to buy, borrow or wait |
+| [5 · Grow](index.html#chapter-5) | Fit a yearly goal into a tight week. Test the employer’s cap and a market loss. | A contribution the household can sustain |
+| [6 · Transfer](index.html#chapter-6) | Limit help with fares and teach a skill before a scholarship deadline. | A skill or introduction the learner can offer |
+| [7 · Give](index.html#chapter-7) | Adapt an offer as needs change. Decide when bus tickets would help. | A useful offer and a way to check its impact |
 
 ## Learning and assessment
 
-1. Predict what happens in a fictional situation. Each choice has an explanation. Any first guess reveals a short story or principle from the book.
-2. Change a value or choice and observe the result. The phone example in Save uses the book’s historical prices and 32 GB yearly allowance (pp. 31, 43–45). Cash on hand and tomorrow’s bill are invented for practice. Resetting an untouched exercise earns no credit.
-3. Apply the idea to a fresh situation. Correct the answer if needed, write one action and set a valid review date. The completion button checks these requirements. It cannot assess the quality of free text or verify what happened outside the course.
+Each stage follows a continuous fictional family story. The three controls keep the seven learning elements on one route.
 
-Choose up to three priorities on the plan, print or download a copy, and record what happened on the review dates. Use fictional details throughout. All amounts in the seven examples are CAD. They illustrate decisions and do not quote current offers. Future income, prepayments and available cash are separate. A negative balance represents an unfunded gap. Contributions, conditional support and market changes are shown separately.
+1. **Predict.** Read the situation and principle in everyday language. Any first guess reveals specific feedback, the author’s example or story and a three-part worked solution.
+2. **Try it.** Change a value and follow the comparison. Resetting an untouched exercise earns no credit. A second example is available in Save, Preserve and Grow. The phone prices and 32 GB annual allowance come from the book (pp. 31, 43–45). The household cash balances, bill due tomorrow, washer and employer match are illustrative.
+3. **Apply.** Tackle a fresh case. The first five chapters accept a dollar answer in Western, Persian or Arabic-Indic numerals. Three choices are available on request. The last two ask for a decision under competing constraints. A correct answer reveals a takeaway. Write a specific action, a distinct way to check it and a review date. Short writing checks catch empty, repeated or common vague responses. Only the learner can assess the quality and real outcome.
+
+Choose up to three priorities on the plan, print or download a copy, and record what happened on the review dates. A due action without notes is highlighted on return. Each priority links to the corresponding review field. No email or system notification is sent. Use fictional details throughout. All amounts in the seven examples are CAD. They illustrate decisions and do not quote current offers. Future income, prepayments and available cash are separate. A negative balance represents an unfunded gap. Contributions, conditional support and market changes are shown separately.
 
 ## Maintenance
 
@@ -26,16 +28,24 @@ The site runs without a build step. Serve the repository root with `python3 -m h
 
 - `assets/chapters.js` and the on-demand `assets/chapters-ur.js` hold the cases. Keep the seven positions, question keys and answer order stable across languages. The site handles the surrounding language controls.
 - `assets/stages.js` handles routes, feedback, keyboard focus, chapter navigation and plan export. `assets/stage-model.js` handles restoring, completion, priorities and edits across tabs.
-- `assets/stage-early.js`, `assets/stage-later.js` and `assets/phone-plan.js` render the interactive examples with their companion styles. When changing starting values, update the practice check and tests as needed.
+- `assets/stage-early.js`, `assets/stage-later.js` `assets/phone-plan.js` and `assets/new-cases.js` render the interactive examples with their companion styles. When changing starting values, update the practice check and tests as needed.
 - The shared stage pages link straight to `index.html#chapter-1` through `#chapter-7`. Preserve `#chapters`, `#plan`, `#videos` and the seven reading links in the no-script fallback.
 
 ## Saved work and optional material
 
-The new browser key `pf-course-stages-v1` stores answers, exercise settings, actions, review dates, notes and up to three priorities. The browser is the only store. Other devices do not synchronize. Changes to separate fields in other tabs are retained. For simultaneous edits to the same field, the last edit wins. A storage warning recommends downloading the plan when a write fails. Clearing browser data removes this work.
+The browser key `pf-course-stages-v1` stores answers, exercise settings, actions, review dates, notes and up to three priorities. The browser is the only store. Other devices do not synchronize. Changes to separate fields in other tabs are retained. For simultaneous edits to the same field, the last edit wins. A storage warning recommends downloading the plan when a write fails. Clearing browser data removes this work.
+
+Chapter records now carry version 2. Valid awards earned in the first edition stay visible. Preserve, Transfer and Give open their replacement checks unanswered. Existing actions, review notes, dates and eligible priorities remain. Completing the new version replaces the earlier award for that stage. Keep version handling in `stage-model.js` in sync with question changes.
 
 Earlier marks and notes stay under their original keys. A link to earlier workbooks appears when prior work is detected. These marks describe different tasks and remain separate from the seven chapter checks. Keep the `module-N.html#slide-N` and `#activities` URLs usable for existing bookmarks. Underlying module IDs 2–8 correspond to chapters 1–7. IDs 1 and 9 preserve the former game and personal story material as optional references.
 
 The 102 original readings and 55 activities use `assets/course-data.js`, `course.js`, `learning-data.js`, `learning-lab.js` and `learning-math.js`. Keep the original activity IDs when updating feedback or rendering choices. [Video lessons](index.html#videos) link to the corresponding reading. The YouTube player loads only on request. See [VIDEOS.md](VIDEOS.md).
+
+## Evaluating usefulness with learners
+
+Ask first-time readers to work individually without coaching. Use only the fictional examples. Record which question needed help, whether each person could explain the choice in their own words and whether they could apply it when a condition changed. For example, ask why the annual phone plan could be cheaper yet leave tomorrow’s bill unpaid. Then change the starting cash. Ask what happens to the washer decision if a second repair is needed. Ask how the niece can pass on the skill she practised.
+
+At the chosen review date, ask whether one action was tried, what the learner checked and what they would change. Do not collect identifying or financial details. Report learner ratings of usefulness and clarity separately from independent decisions and follow-through. Automated tests cannot measure those outcomes.
 
 ## Checks
 
