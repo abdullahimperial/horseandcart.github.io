@@ -4,7 +4,9 @@ from playwright.sync_api import expect, sync_playwright
 
 COURSE = os.environ.get("SITE_TEST_URL", "http://localhost:8010").rstrip("/") + "/course/index.html"
 ANSWERS = (0, 2, 1, 0, 1, 2, 0)  # Independent key for the seven fresh cases.
+AMOUNTS = ("10", "15", "250", "240", "900")
 DATE = "2030-03-21"
+PROOF = "Compare the next two statements for <fees> & recurring costs"
 ACTION = "Check the next fictional bill for a <discount> & compare the total"
 
 
@@ -25,6 +27,23 @@ def phone(page):
     expect(el(".pp-reveal")).to_be_empty()
     el('[data-plan="annual"]').click()
     expect(el(".pp-reveal")).to_contain_text("$132")
+    check_width(page)
+
+
+def extra_cases(page, n):
+    el = page.locator
+    if n == 4:
+        el('[data-nc="months"][data-value="12"]').press("Enter")
+        expect(el(".nc-result")).to_contain_text("$792")
+        expect(el(".nc-result")).to_contain_text("$732")
+        el('[data-nc="cash"][data-value="600"]').click()
+        expect(el(".nc-result")).to_contain_text("$420")
+    if n == 5:
+        el('[data-nc="confirmed"][data-value="true"]').press("Enter")
+        el('[data-nc="fall"][data-value="true"]').click()
+        expect(el(".nc-result")).to_contain_text("$54")
+        el('[data-nc="deposit"][data-value="60"]').click()
+        expect(el(".nc-result")).to_contain_text("$72")
     check_width(page)
 
 
@@ -52,9 +71,12 @@ def walkthrough(page):
             expect(el("#mc-exit")).to_contain_text("prediction")
             expect(el(".mc-progress progress")).to_have_attribute("value", "0")
             el('#mc-exit [data-phase="0"]').press("Enter")
+        expect(el(".mc-principle")).to_be_visible()
         expect(el("#mc-discover")).to_be_hidden()
         el('[data-question="guess"] button').first.press("Enter")
         expect(el(".mc-answer")).not_to_be_empty()
+        expect(el(".mc-work dd")).to_have_count(3)
+        check_width(page)
         el('#mc-discover [data-phase="1"]').click()
         if n == 1:
             el(".ef-reset").click()
@@ -76,24 +98,61 @@ def walkthrough(page):
             el('#mc-lab input[type="range"]').press("ArrowRight")
         else:
             el('#mc-lab [data-later][aria-pressed="false"]').first.click()
+        if n >= 4:
+            ratios = el(".sl-track > div").evaluate_all(
+                "els=>els.map(e=>parseFloat(e.style.width))")
+            assert len(ratios) == 2 and all(x is not None and 0 <= x <= 100 for x in ratios)
+            if n == 6:
+                assert abs(ratios[1] - 100 * 20 / 30) < 0.01
+        if n in (4, 5):
+            extra_cases(page, n)
+            page.reload()
+            expect(el(".nc-result")).to_contain_text("$420" if n == 4 else "$72")
+        if n == 6:
+            el('[data-later="fare"][data-n="1"]').click()
+            el('[data-later="reply"][data-n="3"]').click()
+            expect(el(".sl-live")).to_contain_text("still $5")
+        if n == 7:
+            el('[data-later="need"][data-n="2"]').click()
+            expect(el(".sl-live")).to_contain_text("request has changed")
         check_width(page)
         el('.mc-steps [data-phase="2"]').click()
+        if n <= 5:
+            expect(el(".mc-answers")).to_be_hidden()
+            el("#mc-amount").fill("99")
+            el("#mc-amount").press("Enter")
+            expect(el(".mc-answer")).to_be_visible()
+            expect(el("#mc-takeaway")).to_be_hidden()
+            el("#mc-amount").fill(AMOUNTS[n-1])
+            el("#mc-amount").press("Enter")
+            expect(el(".mc-answer.mc-right")).to_be_visible()
+            expect(el("#mc-takeaway")).to_be_visible()
+            el(".mc-choice-help").click()
         el(f'[data-question="check"] [data-choice="{(answer+1)%3}"]').click()
         previous = el(".mc-answer").inner_text()
         expect(el(".mc-answer.mc-right")).to_have_count(0)
         el("#mc-action").fill(f"{ACTION} {n}")
-        el("#mc-date").fill(DATE)
+        el("#mc-date").fill("2020-01-01" if n == 3 else DATE)
         el("#mc-finish").click()
         expect(el("#mc-exit")).to_contain_text("feedback")
         el(f'[data-question="check"] [data-choice="{answer}"]').click()
         expect(el(".mc-answer.mc-right")).to_be_visible()
         expect(el(".mc-answer.mc-right")).not_to_have_text(previous)
         if n == 1:
+            el("#mc-action").fill("Save more")
+            el("#mc-finish").click()
+            expect(el("#mc-exit")).to_contain_text("specific")
+            el("#mc-action").fill(f"{ACTION} {n}")
+            el("#mc-finish").click()
+            expect(el("#mc-proof")).to_be_focused()
+        el("#mc-proof").fill(f"{PROOF} {n}")
+        if n == 1:
             for lang in ("ur", "en"):
                 el(f'[data-language="{lang}"]').press("Enter")
                 expect(el("#stages")).to_have_attribute("lang", lang)
                 expect(el("#mc-action")).to_have_value(f"{ACTION} 1")
                 expect(el("#mc-date")).to_have_value(DATE)
+                expect(el("#mc-proof")).to_have_value(f"{PROOF} 1")
                 expect(el(".mc-answer.mc-right")).to_be_visible()
         el("#mc-finish").click()
         expect(el(".mc-progress progress")).to_have_attribute("value", str(n))
@@ -101,10 +160,17 @@ def walkthrough(page):
     page.wait_for_url("**#plan")
     expect(el(".mc-note")).to_have_count(7)
     expect(el(".mc-note discount")).to_have_count(0)
+    expect(el(".mc-proof")).to_have_count(7)
+    expect(el(".mc-proof fees")).to_have_count(0)
+    check_width(page)
     for n in (3, 1, 7):
         el(f'[data-star="{n}"]').check()
     expect(el('[data-star="2"]')).to_be_disabled()
+    expect(el('[data-due="3"]')).to_be_visible()
+    el('[data-jump="3"]').press("Enter")
+    expect(el("#review-3")).to_be_focused()
     el("#review-3").fill("Payment arrived on Tuesday.")
+    expect(el('[data-due="3"]')).to_be_hidden()
     page.reload()
     expect(el("#mc-top li")).to_have_count(3)
     expect(el("#mc-top li").first).to_contain_text(f"{ACTION} 3")
@@ -121,6 +187,7 @@ def walkthrough(page):
     with page.expect_download() as event:
         el("#mc-download").click()
     text = event.value.path().read_text(encoding="utf-8-sig")
+    assert f"{PROOF} 3" in text
     assert f"{ACTION} 7" in text and DATE in text and "Payment arrived on Tuesday." in text
 
 
@@ -138,6 +205,19 @@ with sync_playwright() as pw:
             expect(page.locator("#stages")).to_have_attribute("dir", "rtl")
             page.locator('.mc-steps [data-phase="1"]').press("Enter")
             phone(page)
+            for n in (4, 5):
+                page.goto(COURSE + f"?lang=ur#chapter-{n}")
+                expect(page.locator("#stages")).to_have_attribute("dir", "rtl")
+                page.locator('[data-question="guess"] button').first.press("Enter")
+                expect(page.locator(".mc-work dd")).to_have_count(3)
+                check_width(page)
+                page.locator('.mc-steps [data-phase="1"]').press("Enter")
+                extra_cases(page, n)
+                page.locator('.mc-steps [data-phase="2"]').press("Enter")
+                page.locator("#mc-amount").fill("۲۴۰" if n == 4 else "۹۰۰")
+                page.locator("#mc-amount").press("Enter")
+                expect(page.locator("#mc-takeaway")).to_be_visible()
+                check_width(page)
         assert not errors, errors
         context.close()
         print(f"PASS seven-stage course at {width}px")

@@ -6,7 +6,8 @@
     Math.abs(n).toLocaleString('en-CA', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2}) + '</bdi>';
   const result = (heading, text, warn = false) =>
     `<div class="sl-answer${warn ? ' sl-watch' : ''}"><strong>${heading}</strong><p>${text}</p></div>`;
-  const bar = (label, value, amount, limit, shade = '') =>
+  // Derive the displayed amount and the bar from the same number.
+  const bar = (label, amount, limit, shade = '', value = money(amount)) =>
     `<div class="sl-row"><span>${label}</span><strong>${value}</strong></div>
      <div class="sl-track" aria-hidden="true"><div class="${shade}" style="width:${Math.min(100, 100 * amount / limit)}%"></div></div>`;
 
@@ -49,8 +50,8 @@
     groups: [['sales',t('Monthly sales','ماہانہ فروخت'),[100,30,140].map(money)]],
     show({sales}) {
       const revenue = [100,30,140][sales], net = revenue - 40;
-      return bar(t('Tap · sales','آمدنی'),money(revenue),140) +
-        bar(t('Leak · running costs','جاری اخراجات'),money(40),140,'sl-clay') +
+      return bar(t('Tap · sales','آمدنی'),revenue,140) +
+        bar(t('Leak · running costs','جاری اخراجات'),40,140,'sl-clay') +
         result(t(`Monthly balance · ${money(net)}`,`ماہانہ بچت یا خسارہ · ${money(net)}`),
           net > 0 ? t(`At this pace, it takes ${number(1200 / net)} months just to recover the kit price. Check whether you can spare the initial cash and whether the work pays for your time.`,
             `اس رفتار سے صرف اوزاروں کی قیمت پوری ہونے میں ${number(1200 / net)} ماہ لگیں گے۔ کیا اتنی نقد رقم ابھی خرچ کر سکتے ہیں؟ کیا آپ کے وقت کا مناسب معاوضہ بھی ملے گا؟`) :
@@ -74,8 +75,8 @@
       const room = [25,15,0][budget], annual = [1040,780,0][goal], weekly = annual / 52;
       const support = extra * 200, net = room - weekly;
       const market = (annual + support) * [0,-1,1][change] / 10;
-      const plan = bar(t('Weekly room','ہفتہ وار گنجائش'),money(room),25) +
-        bar(t('Weekly deposit','ہفتہ وار قسط'),money(weekly),25,net < 0 ? 'sl-clay' : 'sl-gold');
+      const plan = bar(t('Weekly room','ہفتہ وار گنجائش'),room,25) +
+        bar(t('Weekly deposit','ہفتہ وار قسط'),weekly,25,net < 0 ? 'sl-clay' : 'sl-gold');
       if (net < 0) return plan + result(t(`Short by ${money(-net)} each week`,`ہر ہفتے ${money(-net)} کم ہیں`),
         t('Lower the goal or pause. Outside support and possible market gains cannot fund your own weekly deposit.',
           'ہدف کم کریں یا فی الحال رک جائیں۔ بیرونی مدد یا متوقع منافع سے آپ کی اپنی ہفتہ وار قسط ادا نہیں ہوتی۔'),true);
@@ -85,26 +86,31 @@
       const figures = [[t('Your deposits','آپ کی رقم'),annual],[t('Added support','اضافی مدد'),support],[t('Market gain or loss','بازار میں نفع یا نقصان'),market]];
       return plan + `<dl class="sl-ledger">${figures.map(([k,v])=>`<div><dt>${k}</dt><dd>${money(v)}</dd></div>`).join('')}</dl>` +
         result(t(`Illustrative value · ${money(annual + support + market)}`,`اس مثال میں کل مالیت · ${money(annual + support + market)}`),
-          t(`The plan leaves ${money(net)} each week. Switch the market to a loss. Support adds money once in this example. It cannot prevent a loss.`,
-            `ہفتے کے آخر میں ${money(net)} بچتے ہیں۔ بازار میں نقصان کی صورت بھی دیکھیں۔ یہ اضافی مدد ایک مرتبہ ملتی ہے، نقصان سے نہیں بچاتی۔`)) +
+          t(`You have ${money(net)} left each week. `, `ہر ہفتے ${money(net)} بچتے ہیں۔ `) +
+          (change===1
+            ? t(`The entire ${money(annual+support)} was invested. A 10% drop took ${money(Math.abs(market))} off its value. What if you needed the money that day?`,
+                `پوری رقم ${money(annual+support)} لگائی گئی تھی۔ دس فیصد کمی سے مالیت ${money(Math.abs(market))} کم ہو گئی۔ اگر اسی دن پیسوں کی ضرورت پڑتی تو کیا کرتے؟`)
+            : t('Try a loss. Which amount could you still put in if the extra support never came?',
+                'نقصان کی صورت بھی آزمائیں۔ اگر اضافی مدد کبھی نہ آئے تو آپ تب بھی کتنی رقم جمع کر سکتے ہیں؟'))) +
         `<small>${t('CAD example. One change after all deposits. No fees, taxes or timing effects. Verify any support and its terms before counting it.',
           'کینیڈین ڈالر کی مثال۔ پوری رقم جمع ہونے کے بعد ایک تبدیلی فرض کی ہے۔ فیس، ٹیکس اور وقت کا اثر شامل نہیں۔ اضافی مدد کو شمار کرنے سے پہلے اس کی شرائط کی تصدیق کریں۔')}</small>`;
     }
   }));
 
   const transfer = exercise(t => ({
-    intro:t(`A younger relative has ${money(20)} for two job interviews. Each round trip costs ${money(12)}. You can offer up to ${money(5)} once, or spend 20 minutes helping. How would you open the conversation?`,
-      `ایک نوجوان رشتے دار کے پاس دو انٹرویوز کے سفر کے لیے ${money(20)} ہیں۔ ہر بار آنے جانے کا کرایہ ${money(12)} ہے۔ آپ ایک مرتبہ ${money(5)} تک یا بیس منٹ دے سکتے ہیں۔ آپ بات کیسے شروع کریں گے؟`),
+    intro:t(`Your niece has ${money(20)} for two job interviews. Each round trip costs ${money(12)}. You can offer up to ${money(5)} once and spend 20 minutes helping. How would you open the conversation?`,
+      `آپ کی بھانجی کے پاس دو انٹرویوز کے سفر کے لیے ${money(20)} ہیں۔ ہر بار آنے جانے کا کرایہ ${money(12)} ہے۔ آپ ایک مرتبہ ${money(5)} تک اور بیس منٹ دے سکتے ہیں۔ آپ بات کیسے شروع کریں گے؟`),
     groups: [
       ['reply',t('Try saying','یہ کہہ کر دیکھیں'),[
         t('“I’ll cover both trips.”','”دونوں سفروں کا خرچ میرا۔“'),
         t('“Can we check the fares together?”','”مل کر کرایہ دیکھیں؟“'),
-        t('“I can help with the gap once.”','”اس بار کمی میں پوری کر دوں گا۔“')]],
+        t('“I can help with the gap once.”','”اس بار کمی میں پوری کر دوں گا۔“'),
+        t(`“Let’s check your route. I can offer up to ${money(5)} once.”`,`”مل کر راستہ دیکھتے ہیں۔ اس بار میں ${money(5)} تک دے سکتا ہوں۔“`)]],
       ['fare',t('Test a change in fares','کرایہ بدل کر دیکھیں'),[money(12),money(15)]]
     ],
     show({reply,fare}) {
       const cost = fare ? 30 : 24, gap = cost - 20;
-      const offer = [cost,0,gap][reply], tooMuch = offer > 5;
+      const offer = [cost,0,gap,Math.min(5,gap)][reply], tooMuch = offer > 5;
       const outcome = [
         t(`You promised ${money(offer)} when your limit is ${money(5)}. Ask how much help is needed before committing.`,
           `آپ نے ${money(offer)} کا وعدہ کیا جبکہ آپ کی حد ${money(5)} ہے۔ پہلے پوچھیں کہ کتنی مدد کی ضرورت ہے۔`),
@@ -113,9 +119,13 @@
         tooMuch ? t(`This promise exceeds your limit by ${money(gap-5)}. Say what you can offer and explore another way to cover the rest together.`,
           `یہ وعدہ آپ کی حد سے ${money(gap-5)} زیادہ ہے۔ اپنی گنجائش بتائیں اور مل کر باقی کا حل تلاش کریں۔`) :
           t('The one-time offer fits. Ask if it would help and let them explain how they would budget for a third interview.',
-            'اس بار کی مدد آپ کی گنجائش میں ہے۔ پوچھیں کہ کیا یہ مدد کارآمد ہے اور اگلے انٹرویو کے لیے وہ بجٹ کیسے بنائیں گے۔')
+            'اس بار کی مدد آپ کی گنجائش میں ہے۔ پوچھیں کہ کیا یہ مدد کارآمد ہے اور اگلے انٹرویو کے لیے وہ بجٹ کیسے بنائیں گے۔'),
+        gap > 5 ? t(`There is still ${money(gap-5)} to find. Ask your niece to price a different route or check whether one interview can be online.`,
+                    `ابھی ${money(gap-5)} کم ہیں۔ بھانجی سے کہیں کہ کسی اور راستے کا کرایہ معلوم کرے یا پوچھے کہ کیا ایک انٹرویو آن لائن ہو سکتا ہے۔`)
+          : t(`Your ${money(gap)} covers both trips with her money. Let her show you how she would price one more journey.`,
+              `آپ کے ${money(gap)} اور اس کی اپنی رقم سے دونوں سفر ہو جائیں گے۔ اس سے کہیں کہ ایک اور سفر کا خرچ خود نکال کر دکھائے۔`)
       ][reply];
-      return bar(t('Two trips','دو سفر'),money(cost),30) + bar(t('Their cash','ان کی رقم'),money(20),30,'sl-gold') +
+      return bar(t('Two trips','دو سفر'),cost,30) + bar(t('Their cash','ان کی رقم'),20,30,'sl-gold') +
         result(t(`Travel gap · ${money(gap)}`,`سفر کے لیے درکار مزید رقم · ${money(gap)}`),outcome,tooMuch);
     }
   }));
@@ -128,12 +138,16 @@
         t(`${money(30)} and 60 min`,`${money(30)} اور ساٹھ منٹ`),
         t('No cash, 60 min','صرف ساٹھ منٹ'),
         t('No cash, 15 min','صرف پندرہ منٹ')]],
+      ['need',t('What does the job club still need?', 'گروپ کو اب کس چیز کی ضرورت ہے؟'),[
+        t('All three kinds of help','تینوں طرح کی مدد'),
+        t('Fares are covered','کرائے کا انتظام ہو گیا'),
+        t('Only introductions','صرف تعارف')]],
       ['offer',t('Your offer','آپ کی پیشکش'),[
         t(`${money(1)} daily for fares`,`کرائے کے لیے روزانہ ${money(1)}`),
         t('Review one résumé','ایک سی وی دیکھیں'),
         t('Make one introduction','ایک تعارف کروائیں')]]
     ],
-    show({room,offer}) {
+    show({room,offer,need}) {
       const cash = room ? 0 : 30, time = room === 2 ? 15 : 60, spend = offer ? 0 : 30, mins = [0,60,15][offer];
       const fits = cash >= spend && time >= mins;
       const check = [
@@ -144,9 +158,14 @@
         t('Ask both people first. After 30 days, check whether the introduction led to a useful conversation.',
           'پہلے دونوں افراد کی اجازت لیں۔ تیس دن بعد دیکھیں کہ تعارف سے کوئی کارآمد بات چیت ہوئی یا نہیں۔')
       ][offer];
-      return bar(t('Money needed','درکار رقم'),money(spend),30,cash < spend ? 'sl-clay' : '') +
-        bar(t('Time needed','درکار وقت'),t(`${number(mins)} min`,`${number(mins)} منٹ`),60,time < mins ? 'sl-clay' : 'sl-gold') +
-        (fits ? result(t('Day 30 · Check the impact','تیسواں دن · اثر کا جائزہ'),check) :
+      return bar(t('Money needed','درکار رقم'),spend,30,cash < spend ? 'sl-clay' : '') +
+        bar(t('Time needed','درکار وقت'),mins,60,time < mins ? 'sl-clay' : 'sl-gold',t(`${number(mins)} min`,`${number(mins)} منٹ`)) +
+        (offer<need ? result(t('The request has changed','ضرورت بدل گئی ہے'),
+          need===1 ? t('Fares are covered. Ask whether a résumé review or an introduction would help, then check your time.',
+                       'کرائے کا انتظام ہو چکا ہے۔ پوچھیں کہ سی وی دیکھنے یا تعارف کرانے سے مدد ہو گی یا نہیں، پھر اپنا وقت دیکھیں۔')
+            : t('The club only needs introductions now. Can you spare 15 minutes and get both people’s permission?',
+                'اب صرف تعارف کی ضرورت ہے۔ کیا آپ پندرہ منٹ نکال سکتے ہیں اور دونوں کی رضامندی لے سکتے ہیں؟'),true)
+        : fits ? result(t('Day 30 · Check the impact','تیسواں دن · اثر کا جائزہ'),check) :
           result(cash < spend ? t(`Short by ${money(spend-cash)}`,`${money(spend-cash)} کم ہیں`) :
             t(`Short by ${number(mins-time)} minutes`,`${number(mins-time)} منٹ کم ہیں`),
           t('Try a smaller commitment or wait. Keep the time and money you need for essentials.',

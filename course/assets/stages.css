@@ -6,10 +6,10 @@ a{color:var(--teal);text-underline-offset:.22em}
 button,input,textarea{font:inherit;max-width:100%;color:inherit}
 button,summary{cursor:pointer}
 [hidden]{display:none!important}
-.skip{position:absolute;inset-inline-start:-9999px}
-.skip:focus{inset-inline-start:12px;z-index:100;background:white;padding:10px}
+.skip{position:absolute;top:-9999px;inset-inline-start:12px}
+.skip:focus{top:12px;z-index:100;background:white;padding:10px}
 :focus-visible{outline:3px solid #b65228;outline-offset:4px}
-.wrap,#stages,#chapter-storage{width:min(1050px,calc(100% - 52px));margin-inline:auto}
+.wrap,#stages,#chapter-storage{width:min(1050px,calc(100% - 52px));margin-left:auto;margin-right:auto}
 #chapter-storage{background:#ffedc9;padding:14px}
 #stages{margin-block:32px 42px;scroll-margin-top:16px;overflow-wrap:anywhere}
 #stages h1,#stages h2,#stages h3,#stages p{margin:0}
@@ -76,9 +76,9 @@ button,summary{cursor:pointer}
 #stages .mc-panel p{margin-block:.6rem}
 #stages .mc-panel .mc-case{margin:0 0 1.3rem;font:1.25rem/1.55 Georgia,serif}
 #stages .mc-panel .mc-task{font-size:1.42rem;line-height:1.35;margin-bottom:1rem}
-.mc-quiz button{display:flex;align-items:center;gap:.9em;width:100%;border:1px solid #b6ccc0;border-radius:10px;padding:.7rem .9rem;background:white;text-align:start;line-height:1.5}
-.mc-quiz button>span:first-child{display:grid;place-items:center;border-radius:50%;background:#eaf3ec;font-weight:700;color:var(--forest);font-size:.86rem;flex:0 0 29px;height:29px}
-.mc-quiz button[aria-pressed=true]{color:white;background:#125944}
+.mc-answers button{display:flex;align-items:center;gap:.9em;width:100%;border:1px solid #b6ccc0;border-radius:10px;padding:.7rem .9rem;background:white;text-align:start;line-height:1.5}
+.mc-answers button>span:first-child{display:grid;place-items:center;border-radius:50%;background:#eaf3ec;font-weight:700;color:var(--forest);font-size:.86rem;flex:0 0 29px;height:29px}
+.mc-answers button[aria-pressed=true]{color:white;background:#125944}
 .mc-answers{display:grid;gap:.6em;margin:1em 0}
 .mc-answer,.mc-story,.mc-summary{border-radius:10px;padding:1rem 1.15rem;background:#ffefd5;color:#733619}
 .mc-answer.mc-right,.mc-summary{color:var(--forest);background:var(--mist)}
@@ -96,7 +96,7 @@ summary{color:var(--teal);font-weight:650;min-height:40px;padding-block:7px}
 .mc-panel textarea,.mc-entry textarea{display:block;width:100%;resize:vertical;line-height:1.5;margin:.45rem 0}
 #mc-exit:not(:empty){color:#71381c;background:#ffefd9;border-radius:9px;padding:.9rem;margin-top:1rem}
 #mc-exit:has(a){background:var(--mist);color:var(--forest)}
-.mc-plan{max-width:805px;margin-inline:auto}
+.mc-plan{max-width:805px;margin-left:auto;margin-right:auto}
 #stages .mc-plan h1,#stages .mc-plan h2{margin-bottom:.7rem}
 .mc-summary,.mc-entry{margin-top:1.15rem}
 #stages .mc-entry h2{font-size:1.5rem}
@@ -106,12 +106,14 @@ summary{color:var(--teal);font-weight:650;min-height:40px;padding-block:7px}
 .mc-disabled{opacity:.65}
 #stages[dir=rtl] .mc-arrow{transform:scaleX(-1)}
 #stages[dir=rtl] :is(.mc-eyebrow,h1,h2,h3,.mc-case,.mc-ledger-title,.mc-steps button){font-family:LFMUrdu,serif;letter-spacing:normal;line-height:1.65}
-#stages[dir=rtl] .mc-quiz button{line-height:1.75}
-#stages[dir=rtl] .mc-quiz button>span:first-child{font-size:1.1rem}
+#stages[dir=rtl] .mc-answers button{line-height:1.75}
+#stages[dir=rtl] .mc-answers button>span:first-child{font-size:1.1rem}
 @media(max-width:810px){
  .mc-cover{grid-template-columns:1fr;gap:25px}
- .mc-side{display:none}
- .mc-grid{display:block}
+ .mc-side .mc-list,.mc-planlink{display:none}
+ .mc-side{order:2;margin-top:12px}
+ .mc-grid{flex-direction:column;gap:0}
+ .mc-grid{display:flex}
  .mc-contents a{padding-inline:0;gap:10px}
  #stages .mc-cover h1{max-width:18ch}
  .mc-state{font-size:.75rem}
@@ -130,7 +132,7 @@ summary{color:var(--teal);font-weight:650;min-height:40px;padding-block:7px}
  .mc-actions>.mc-outline-btn{order:2}
  .mc-panel,.mc-entry{padding:17px 13px}
  .mc-steps button{font-size:.85rem}
- .mc-quiz button{gap:.55em;padding:.7rem .6rem}
+ .mc-answers button{gap:.55em;padding:.7rem .6rem}
  .mc-answers button>span:first-child{flex-basis:25px;height:25px}
  #stages .mc-panel .mc-case{font-size:1.12rem}
  .mc-crumb{font-size:.88rem}
@@ -142,4 +144,53 @@ summary{color:var(--teal);font-weight:650;min-height:40px;padding-block:7px}
  .mc-entry{break-inside:avoid;padding:.7em}
  .mc-plan textarea{display:none}
  .mc-print-review{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+}
+
+/* Show the reason for a choice, then lay out the calculation in reading order. */
+#stages .mc-panel .mc-principle {
+  padding:.15em 0 .15em 1em;padding-inline:1em 0;margin:1em 0 1.35em;
+  border-inline-start:4px solid #ce9434;color:var(--forest);
+}
+.mc-work {margin:1.35rem 0}
+.mc-work dl {margin:.65rem 0 0;border-top:1px solid var(--line)}
+.mc-work dl div {
+  display:flex;align-items:baseline;justify-content:space-between;gap:.15em 1em;
+  padding:.55em 0;flex-wrap:wrap;border-bottom:1px solid var(--line)
+}
+.mc-work dd {margin:0;font-weight:650;font-variant-numeric:tabular-nums;color:var(--forest)}
+.mc-work dl div:last-child {border-color:var(--teal);color:var(--teal);font-weight:650}
+.mc-calc {margin:.95em 0}
+.mc-calc label {font-weight:650}
+.mc-calc>div {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.45rem 0}
+#mc-amount {width:9rem;min-width:0;min-height:46px;border:1px solid #809d92;background:white;padding:.55em .75em;border-radius:7px;font-size:1.1em}
+.mc-choice-help {padding:.45em 0;min-height:44px;background:transparent;border:0;text-decoration:underline;text-underline-offset:.2em;color:var(--teal)}
+#mc-takeaway {background:var(--forest);color:#fff9eb;border-radius:10px;font:1.26rem/1.5 Georgia,serif;padding:1.1rem 1.25rem;margin-top:.85em}
+#stages[dir=rtl] #mc-takeaway,#stages[dir=rtl] .mc-case {font-family:LFMUrdu,serif;line-height:1.8}
+.mc-sample[open] {background:#f5f1e5;padding:.45em 1em;border-radius:.65em}
+.mc-proof,.mc-recap {padding-block:.45rem;color:var(--teal);overflow-wrap:anywhere}
+.mc-recap {font-weight:600}
+.mc-steps button[aria-current] {border-radius:8px 8px 0 0}
+@media (max-width:540px){
+  #mc-amount {width:100%}
+  .mc-work dl div {display:block}
+  .mc-work dt {font-size:.92em}
+  .mc-work dd {margin-top:.1em}
+  .mc-calc .mc-btn {margin-top:.25em}
+  #stages .mc-panel .mc-case {font-size:1.1rem}
+  .mc-quiz h3 {font-size:1.06rem}
+  .mc-panel textarea {min-height:5em}
+}
+/* Keep long brand text in the header on small Urdu phones. */
+html[dir=rtl] .site-header .site-brand {max-width:100%}
+.mc-reminder {display:block;padding:.85rem 1rem;margin:1rem auto;background:#ffefd5;border-radius:8px;color:#643c1e;font-weight:650}
+.mc-due {padding:.2em .6em;background:#ffefd5;color:#643c1e;border-radius:5px;display:inline-block}
+#mc-top ol {padding-inline-start:1.5em}
+#mc-top li {margin:.65em 0}
+#mc-top button {display:block;border:none;padding:.25em 0;background:transparent;color:var(--teal);text-decoration:underline;text-align:start;font-weight:650}
+@media print {#mc-top button,.mc-reminder{display:none}}
+@supports not (inset:0) {
+  .mc-answers button>span:first-child,.mc-list .mc-number,.mc-contents .mc-number {margin-inline-end:.65em}
+  .mc-calc button[type=submit] {margin-inline-start:.5em}
+  #mc-extra button {margin:.15em}
+  .mc-actions .mc-btn {margin:.2em}
 }

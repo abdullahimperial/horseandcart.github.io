@@ -28,12 +28,17 @@ test('each prediction and new situation has three distinct explanations in each 
     assert.deepEqual(rows.map(c=>c.answer),[0,2,1,0,1,2,0]);
     assert.equal(new Set(rows.map(c=>c.task)).size,7);
     for (const c of rows) {
-      for (const k of ['goal','case','predict','story','lesson','task','check','action','example','evidence']) assert.ok(c[k].trim(),k);
+      for (const k of ['principle','proofPrompt','proof','takeaway','goal','case','predict','story','lesson','task','check','action','example','evidence']) assert.ok(c[k].trim(),k);
       for (const group of [c.picks,c.options,c.feedback,c.why]) {
         assert.equal(group.length,3);
         assert.equal(new Set(group.map(s=>s.trim())).size,3);
       }
       assert.notEqual(c.predict,c.check);
+      assert.equal(c.worked.length,3);
+      for(const pair of c.worked) {
+        assert.equal(pair.length,2);
+        assert.ok(pair.every(s=>s.trim()));
+      }
     }
   }
   const money = v => (JSON.stringify(v).match(/\$\d+(?:,\d{3})*/g)||[]).sort();
@@ -66,7 +71,13 @@ test('completion needs an attempt, practice, a correct new decision and a dated 
     item.check=c.answer;
     item.action='  ';
     assert.equal(missing(),'action');
+    item.action='Save more!';
+    assert.equal(missing(),'action');
     item.action='Check a sample bill';
+    assert.equal(missing(),'proof');
+    item.proof=item.action;
+    assert.equal(missing(),'proof');
+    item.proof='Compare the next two statements';
     item.date='2027-02-29';
     assert.equal(missing(),'date');
     item.date='2028-02-29';
@@ -89,6 +100,7 @@ test('restore handles damaged fields, limits priorities and resumes the current 
   assert.equal(model.summary(data,en).next,6);
   assert.equal(model.summary(data,en).count,0);
   assert.equal(model.prioritize(data,1),false);
+  assert.deepEqual(model.restore({priority:[1,2]}).priority,[]);
   data.chapters.forEach((r,i)=>{r.action='Sample '+i});
   for (const n of [3,1,7]) assert.ok(model.prioritize(data,n));
   assert.equal(model.prioritize(data,2),false);
@@ -96,7 +108,7 @@ test('restore handles damaged fields, limits priorities and resumes the current 
   assert.ok(model.prioritize(data,1));
   assert.ok(model.prioritize(data,2));
   assert.deepEqual(data.priority,[3,7,2]);
-  assert.deepEqual(model.restore({priority:[1,1,-1,null,8,3,2,6]}).priority,[1,3,2]);
+  assert.deepEqual(model.restore({chapters:data.chapters,priority:[1,1,-1,null,8,3,2,6]}).priority,[1,3,2]);
 });
 
 test('an open lesson and an open plan retain edits to independent fields', () => {
@@ -114,4 +126,75 @@ test('an open lesson and an open plan retain edits to independent fields', () =>
   assert.equal(here.last,1);
   model.reconcile(here,model.restore(here),model.restore());
   assert.deepEqual(here,model.restore());
+});
+
+test('new amounts are answerable before seeing choices in either script', () => {
+  for(const rows of [en,ur]) {
+    for(const [i,n] of [10,15,250,240,900].entries()) {
+      const c=rows[i];
+      assert.equal(model.answerFor(String(n),c),c.answer);
+      assert.equal(model.answerFor('$'+n+'.00',c),c.answer);
+      assert.equal(model.answerFor('99',c),-1);
+      for(const [j,v] of c.options.entries()) assert.equal(model.answerFor(v,c),j);
+    }
+    assert.equal(model.answerFor('۲۵۰',rows[2]),1);
+    assert.equal(model.answerFor('٩٠٠',rows[4]),1);
+    assert.equal(model.answerFor('۱٬۰۰۰',rows[4]),2);
+    for(const invalid of ['  ','99abc','-15','0.95','1,0','9e2','<b>10</b>']) {
+      assert.equal(model.answerFor(invalid,rows[0]),null);
+    }
+  }
+});
+
+test('prior awards and plans survive the new cases, which start unanswered', () => {
+  const old={chapters:en.map(c=>({
+    guess:c.key,practised:true,check:c.answer,action:'Save more',review:'Older notes',
+    date:'2026-12-02',finished:true
+  })),priority:[5,7]};
+  const restored=model.restore(model.restore(old));
+  assert.equal(model.summary(restored,ur).count,7);
+  assert.deepEqual(restored.priority,[5,7]);
+  assert.deepEqual(restored.chapters.map(c=>c.check),[0,2,1,null,1,null,null]);
+  assert.ok(restored.chapters.every(r=>r.earlier && r.review==='Older notes' && r.action==='Save more'));
+  assert.equal(model.restore({chapters:[{finished:true}]}).chapters[0].earlier,false);
+  const inProgress=model.restore({chapters:[{guess:2,check:0}]});
+  assert.equal(inProgress.chapters[0].choices,true);
+  assert.equal(model.summary(inProgress,en).count,0);
+});
+
+test('each bilingual sample satisfies the two prompts and keeps optional practice and notes',()=>{
+  for(const rows of [en,ur]) {
+    const state=model.restore();
+    rows.forEach((c,i)=>{
+      const row=state.chapters[i];
+      Object.assign(row,{guess:0,practised:true,check:c.answer,action:c.example,proof:c.proof,
+        date:'2027-03-31',extra:{cash:600},amount:'۲۵۰',finished:true});
+      assert.equal(model.missing(row,c),'');
+    });
+    assert.deepEqual(model.restore(state),state);
+    assert.equal(model.summary(state,en).count,7);
+  }
+});
+
+test('later chapters draw scaled comparisons including zero time or money in both languages',()=>{
+  const context={window:{}};
+  vm.runInNewContext(read('assets/stage-later.js'),context);
+  const examples=[
+    [4,{sales:1},30/140,40/140],
+    [5,{budget:1,goal:0},15/25,20/25],
+    [5,{budget:2,goal:2},0,0],
+    [6,{fare:1,reply:3},1,20/30],
+    [7,{offer:2,room:2},0,15/60],
+    [7,{offer:0},1,0]
+  ];
+  for(const urdu of [true,false]) for(const [n,state,a,b] of examples) {
+    const output={};
+    const lab={querySelectorAll:()=>[],querySelector:()=>output};
+    output.addEventListener=()=>{};
+    context.window.StageLabs[n](lab,urdu,state,()=>{throw Error('unexpected save')});
+    const values=[...output.innerHTML.matchAll(/style="width:([^%]+)%"/g)].map(m=>Number(m[1]));
+    assert.equal(values.length,2);
+    for(const [i,fraction] of [a,b].entries()) assert.ok(Math.abs(values[i]-100*fraction)<1e-6);
+    assert.doesNotMatch(output.innerHTML,/NaN|undefined|Infinity/);
+  }
 });
