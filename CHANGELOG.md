@@ -1,5 +1,9 @@
 # Changelog
 
+## 22 December 2026 — Browser test timing
+
+- Wait for the deferred language loader before checking Punjabi navigation and the course language fallback. Keep the existing translation and layout checks.
+
 ## 22 December 2026 — Concepts before examples
 
 - Open each of the seven English and Urdu chapters with the main idea and its terms. Show a complete example and what the result means before asking a question.
