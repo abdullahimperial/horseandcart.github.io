@@ -319,6 +319,10 @@ function modulePlayer(id) {
    if(notes.fields[`a${idx}-calculated`])run();
   });
  }
+ function lead(index) {
+  const text = learning[id]?.lead?.[index];
+  return text ? `<p class="lesson-goal">${esc(text)}</p>` : '';
+ }
  function workshop() {
   stage.innerHTML=`<div class="workshop-header">
    <h1 tabindex="-1" id="current-heading">${label('workbook')}</h1>
@@ -334,7 +338,7 @@ function modulePlayer(id) {
   $('#download-all').addEventListener('click',()=>download(courses));
   $('#download-module').addEventListener('click',()=>download([m]));
   $('#print-module').addEventListener('click',()=>{
-   $('#print-content').innerHTML=`<h1>${esc(m.title)}</h1><p>Let’s Fix Money · Abdullah Mohiuddin</p>${m.slides.map(s=>`<section><p class="slide-source">${esc(s.bookReference)}</p><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p><ul>${s.points.map(p=>`<li>${topicText(p)}</li>`).join('')}</ul>${visual(s.visual)}${s.note?`<p>${esc(s.note)}</p>`:''}</section>`).join('')}<section><h2>My activity workbook</h2><div class="print-answer">${esc(workbook([m]))}</div></section>`;
+   $('#print-content').innerHTML=`<h1>${esc(m.title)}</h1><p>Let’s Fix Money · Abdullah Mohiuddin</p>${m.slides.map((s,i)=>`<section><p class="slide-source">${esc(s.bookReference)}</p><h2>${esc(s.title)}</h2>${lead(i)}<p>${esc(s.body)}</p><ul>${s.points.map(p=>`<li>${topicText(p)}</li>`).join('')}</ul>${visual(s.visual)}${s.note?`<p>${esc(s.note)}</p>`:''}</section>`).join('')}<section><h2>My activity workbook</h2><div class="print-answer">${esc(workbook([m]))}</div></section>`;
    window.print();
   });
  }
@@ -352,21 +356,22 @@ function modulePlayer(id) {
    stage.innerHTML=`<article class="slide learning-slide">
      <div class="lesson-intro">
        <h1 tabindex="-1" id="current-heading">${esc(s.title)}</h1>
+       ${lead(pos)}
        <p class="slide-body">${esc(s.body)}</p>
      </div>
-     <div id="lesson-video-slot" hidden></div>
-     <div class="lesson-experiment" id="lesson-lab"></div>
      <details class="lesson-details" open>
        <summary>Why it works · Key points and limits</summary>
        <ul class="slide-points">${s.points.map(p=>`<li>${topicText(p)}</li>`).join('')}</ul>
        ${s.note?`<p class="slide-note">${esc(s.note)}</p>`:''}
        <details class="source-details"><summary>Optional book connection</summary><p>${esc(s.bookReference)}</p></details>
      </details>
+     <div id="lesson-video-slot" hidden></div>
+     <div class="lesson-experiment" id="lesson-lab"></div>
      ${linked.length?`<details class="lesson-practice" open>
        <summary><span>Apply this lesson<small>${linked.length} ${linked.length===1?'activity':'activities'} · Answers save into your workbook</small></span></summary>
        ${linked.map(i=>activityHTML(m.activities[i],i)).join('')}
      </details>`:''}
-     ${l.case?`<details class="case-thread"><summary>The Noor household · Fictional continuing example</summary><p>${esc(l.case)}</p></details>`:''}
+     ${l.case?`<details class="case-thread"><summary>A practical example</summary><p>${esc(l.case)}</p></details>`:''}
      <div class="slide-bottom">${backLink()} <a href="index.html">${label('course')}</a></div>
    </article>`;
    // Present static concepts once with the original diagram. A point-by-point

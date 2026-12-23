@@ -1,5 +1,12 @@
 # Changelog
 
+## 22 December 2026 — Concepts before examples
+
+- Open each of the seven English and Urdu chapters with the main idea and its terms. Show a complete example and what the result means before asking a question.
+- Remove the recurring fictional family throughout the course. Use independent practice cases and explain the principle first in 44 optional readings and their print views.
+- Include the definitions, worked examples and question context in the plan download. Retain existing progress and links.
+- Check that the teaching sequence is visible before any answer and that both languages retain matching amounts and answer keys.
+
 ## 20 December 2026 — Seven stages in practice
 
 - Follow one fictional household from the monthly shortfall to passing on a skill. Add a principle, a worked example, a new decision and a takeaway in English and Urdu in each chapter.

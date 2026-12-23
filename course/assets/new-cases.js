@@ -49,8 +49,8 @@
   function washerCase(t) {
     return {
       title: t('Repair or replace the washer?', 'واشنگ مشین کی مرمت کرائیں یا نئی خریدیں؟'),
-      intro: t(`A repair costs ${money(repairPrice)}. The old washer uses ${money(oldMonthly)} a month in water and power. A new one costs ${money(newPrice)} and uses ${money(newMonthly)} a month. Compare two years. What if the Noors need the same repair again next year?`,
-        `مرمت پر ${money(repairPrice)} لگیں گے۔ پرانی مشین کا پانی اور بجلی کا خرچ ماہانہ ${money(oldMonthly)} ہے۔ نئی مشین ${money(newPrice)} کی ہے اور اس کا ماہانہ خرچ ${money(newMonthly)} ہے۔ دو سال کا خرچ دیکھیں۔ اگر نور خاندان کو اگلے سال پھر یہی مرمت کرانی پڑے تو کیا فرق پڑے گا؟`),
+      intro: t(`A repair costs ${money(repairPrice)}. The old washer uses ${money(oldMonthly)} a month in water and power. A new one costs ${money(newPrice)} and uses ${money(newMonthly)} a month. Compare two years. What if the washer needs the same repair next year?`,
+        `مرمت پر ${money(repairPrice)} لگیں گے۔ پرانی مشین کا پانی اور بجلی کا خرچ ماہانہ ${money(oldMonthly)} ہے۔ نئی مشین ${money(newPrice)} کی ہے اور اس کا ماہانہ خرچ ${money(newMonthly)} ہے۔ دو سال کا خرچ دیکھیں۔ اگر اگلے سال پھر یہی مرمت کرانی پڑے تو کیا فرق پڑے گا؟`),
       controls: group('months', t('How long will the repair last?', 'مرمت کے بعد مشین کتنا عرصہ چلے گی؟'),
         [[24, t('Two years', 'دو سال')], [12, t('One year', 'ایک سال')]]) +
         group('cash', t('Cash left after setting aside bill money', 'بلوں کے پیسے الگ رکھنے کے بعد بچی ہوئی رقم'),
@@ -81,8 +81,8 @@
   function payrollCase(t) {
     return {
       title: t('How much will the employer add?', 'آجر کتنی رقم ملائے گا؟'),
-      intro: t(`The Noors can spare ${money(40)} this payday. In this example the employer adds half their deposit, up to ${money(20)}. That’s the match. Try a ${money(60)} deposit. Does the match grow too?`,
-        `اس بار نور خاندان کی تنخواہ میں سے ${money(40)} بچ سکتے ہیں۔ اس مثال میں آجر ان کی جمع کرائی ہوئی رقم کا آدھا حصہ اپنی طرف سے ملاتا ہے، زیادہ سے زیادہ ${money(20)}۔ اگر وہ ${money(60)} جمع کرائیں تو کیا آجر کا حصہ بھی بڑھے گا؟`),
+      intro: t(`You can spare ${money(40)} this payday. In this example the employer adds half your deposit, up to ${money(20)}. That’s the match. Try a ${money(60)} deposit. Does the match grow too?`,
+        `اس بار آپ کی تنخواہ میں سے ${money(40)} بچ سکتے ہیں۔ اس مثال میں آجر آپ کی جمع کرائی ہوئی رقم کا آدھا حصہ اپنی طرف سے ملاتا ہے، زیادہ سے زیادہ ${money(20)}۔ اگر آپ ${money(60)} جمع کرائیں تو کیا آجر کا حصہ بھی بڑھے گا؟`),
       controls: group('deposit', t('Your deposit', 'آپ کی جمع کرائی ہوئی رقم'), [20, 40, 60].map(v => [v, money(v)])) +
         group('confirmed', t('Employer’s share', 'آجر کا حصہ'),
           [[false, t('Pending', 'ابھی نہیں ملا')], [true, t('Paid in', 'مل گیا')]]) +

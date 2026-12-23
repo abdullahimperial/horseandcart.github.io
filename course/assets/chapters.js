@@ -1,28 +1,33 @@
-// One fictional family across seven chapters. Each case also works on its own.
-// The first question invites a prediction. The second asks for a decision with new facts.
+// Teach each concept before showing its example. Choice positions preserve saved answers.
 window.MoneyChapters = [
   {
-    name: 'Understand', title: 'Where did the month go?',
-    goal: 'Find the monthly gap and decide what can wait.',
-    principle: 'Start with one month. Take what you bring home after deductions and subtract what you pay out. If the answer is below zero, that’s the gap to work on first.',
-    case: 'The Noors’ old car still gets them to work. Can they start saving for the next one? They have $600 in the bank, take home $3,600 a month and pay out $3,800.',
-    predict: 'They cut a bill by $100 a month. What happens next month if everything else stays the same?',
-    picks: ['$100 left over', 'They break even', '$100 still missing'], key: 2,
+    name: 'Understand', title: 'Cash flow and net worth',
+    goal: 'Understand what you have today and what changes each month.',
+    principle: 'Cash flow tells you whether the money coming in covers the money going out. Net worth tells you what you own after subtracting what you owe.',
+    concepts: [
+      ['Monthly cash flow', 'Start with take-home pay. Subtract bills, purchases and debt payments. Count each payment once. A positive balance is a surplus. A negative balance is a shortfall.'],
+      ['Net worth', 'Count your cash and the value of what you own, then subtract your debts. If you use cash to repay part of a loan, cash and debt both fall by the same amount. Your net worth stays the same.'],
+      ['The horse and the cart', 'The horse pulls the cart. In the same way, earn and save before you spend when a purchase can wait. Buying on credit commits part of your future pay.']
+    ],
+    exampleTitle: 'Saving for a car',
+    exampleIntro: 'The book describes a driver who kept his old car and made “payments” to himself. Here’s how that could work with a monthly surplus.',
+    worked: [
+      ['Take-home pay', '$3,000'],
+      ['Bills, purchases and debt payments', '$2,850'],
+      ['Available to save each month', '$3,000 − $2,850 = $150']
+    ],
+    explanation: 'After ten months, the car fund holds $1,500. If other assets and debts stay the same, net worth is up $1,500 too.',
+    case: 'A household takes home $3,600 a month and pays out $3,800. There is $600 in the bank.',
+    predict: 'If one monthly bill falls by $100, what happens to the monthly balance?',
+    picks: ['$100 left over', 'Income covers payments exactly', '$100 still missing'], key: 2,
     feedback: [
       'The cut helps, but they started $200 short. Half the gap remains.',
       'They would need to free up $200 to break even. This change frees up half.',
       'Exactly. Payments fall to $3,700, leaving a $100 gap. The $600 in the bank buys time, but the gap comes back.'
     ],
-    story: 'The horse and the cart',
-    lesson: 'In the book, putting the horse in front of the cart changes the journey. A driver keeps his inexpensive car and saves what he would have paid each month for a newer one. He puts saving ahead of buying. What would make that possible for the Noors?',
-    worked: [
-      ['Gap before the cut', '$3,800 − $3,600 = $200'],
-      ['New monthly payments', '$3,800 − $100 = $3,700'],
-      ['Still missing each month', '$3,700 − $3,600 = $100']
-    ],
     takeaway: 'Savings buy time. If the gap comes back every month, what will close it?',
     task: 'Try a $100 cut. Then find one change that leaves $50 at the end of the month.',
-    check: 'A different household takes home $3,100 and pays out $3,020. They want to set aside $90 for a replacement. How much more room do they need each month?',
+    check: 'A household takes home $3,100 and pays out $3,020. They want to set aside $90 for a replacement. How much more room do they need each month?',
     options: ['$10', '$80', '$170'], answer: 0,
     why: [
       'Yes. They have $80 available. Another $10 makes the $90 goal possible.',
@@ -30,29 +35,36 @@ window.MoneyChapters = [
       'Adding the two amounts overstates the gap. The existing $80 already covers part of the goal.'
     ],
     action: 'What is the balance for one month, and which purchase could you prepare for in advance?',
-    example: 'The Noors are $200 short. I’ll list a month of payments before committing to a replacement car.',
+    example: 'I’m $200 short this month. I’ll list a month of payments before committing to a replacement car.',
     proofPrompt: 'Which two totals will tell you if there’s room?',
     proof: 'I’ll compare take-home pay with all payments due that month, counting each purchase once.',
     evidence: 'Check the gap again after the next payday.'
   },
   {
-    name: 'Save', title: 'Which savings will stick?',
-    goal: 'Turn one month of spending into a before-and-after plan.',
-    principle: 'Look for a leak, a lower price, a habit you can change or support you qualify for. Ask which changes you can count on again next month.',
-    case: 'The Noors keep the car and tackle the original $200 monthly gap. They can cancel $80 of unused services, lower bills by $120 and save $50 by packing lunches. They’ve applied for $100 a month in support and are waiting for an answer.',
-    predict: 'If the three cuts hold, how much can they count on having left each month?',
+    name: 'Save', title: 'Four ways to save',
+    goal: 'Find expenses you can change and savings you can repeat.',
+    principle: 'Saving means keeping some of what comes in for later. A one-time credit helps once. A permanent reduction in a monthly bill frees up money again next month.',
+    concepts: [
+      ['Stop leaks', 'Compare what you were charged with what you agreed to pay. Look for repeated charges and services you no longer use.'],
+      ['Lower the cost of living', 'Look separately at how much you use and the price you pay for each unit.'],
+      ['Check benefits', 'Find out what support you qualify for through work or public programs. Count it in your plan once it is confirmed.'],
+      ['Change a habit', 'Choose a regular expense you can reduce without giving up something essential. Compare the next bill with the old one.']
+    ],
+    exampleTitle: 'A leak on the water bill',
+    exampleIntro: 'In the book, a water bill fell from about $180 to $130 after a toilet repair. Here’s how to estimate what that change could be worth.',
+    worked: [
+      ['Monthly difference', '$180 − $130 = $50'],
+      ['If the difference lasts a year', '$50 × 12 = $600'],
+      ['First-year saving if the repair costs $80', '$600 − $80 = $520']
+    ],
+    explanation: 'The repair is paid for once. Each lower water bill adds to the saving.',
+    case: 'A household is $200 short each month. It can cancel $80 of unused services, cut bills by $120 and save $50 by packing lunches. An application for $100 of monthly support is still pending.',
+    predict: 'After the three cuts, how much can the household count on having left each month?',
     picks: ['$50', '$150', '$250'], key: 0,
     feedback: [
-      'Yes. They cut $250, which closes the $200 gap and leaves $50. Count support only when confirmed.',
+      'Yes. The cuts total $250, which closes the $200 gap and leaves $50. Count support only when confirmed.',
       'That includes the $100 they applied for. Leave it out until it is confirmed.',
       'That is the total cut. The first $200 is needed to cover the existing shortfall.'
-    ],
-    story: 'The leaking toilet',
-    lesson: 'After a leaking toilet was fixed, Abdullah’s water bill fell from about $180 to $130. If that $50 difference lasts, it adds up to $600 over a year, before the repair cost. A good reason to put two bills side by side.',
-    worked: [
-      ['Three monthly cuts', '$80 + $120 + $50 = $250'],
-      ['Left after closing the gap', '$250 − $200 = $50'],
-      ['Only if support comes through', '$50 + $100 = $150']
     ],
     takeaway: 'A one-time credit helps today. A lower rate can help every month.',
     task: 'Turn on the three cuts. Now confirm the support. Which change raises income instead of reducing an expense?',
@@ -70,27 +82,35 @@ window.MoneyChapters = [
     evidence: 'Compare the next bill with the old rate. Count the change once.'
   },
   {
-    name: 'Build Resilience', title: 'What is due before help arrives?',
-    goal: 'Find the first uncovered bill and make a backup plan.',
-    principle: 'Put bills and income on the same calendar. At each due date, ask how much cash you can actually use that day.',
-    case: 'Support came through. The Noors saved $150 a month for three months, taking their $600 to $1,050. Now work stops. Of this month’s $2,200 in essentials, $1,300 is due by day 8. Their only expected payment is $1,200 on day 20.',
-    predict: 'How much will they be short on day 8 if there is no earlier income?',
+    name: 'Build Resilience', title: 'An emergency system',
+    goal: 'Learn what can cover a bill on the day it is due.',
+    principle: 'An emergency fund is money you can reach quickly. An emergency system also reduces the bills you have to cover and gives you other ways to manage a disruption.',
+    concepts: [
+      ['Reduce obligations', 'Lower regular bills where you can. A prepaid service covers that bill until renewal, but you cannot spend it on something else.'],
+      ['Check other income', 'List any replacement income you expect, how certain it is and when it could arrive.'],
+      ['Keep cash accessible', 'Compare cash you can use today with the bills due before your next payment arrives.'],
+      ['Discuss support', 'Find out what help family or community could offer. Confirm it before you rely on it.'],
+      ['Understand payment terms', 'If you can move a due date, check fees and the new deadline. Extra time still leaves a bill to pay.']
+    ],
+    exampleTitle: 'When payday comes too late',
+    exampleIntro: 'You have $400 today. A $500 bill is due Tuesday and $300 arrives Friday. The week ends with money left, but Tuesday needs a plan.',
+    worked: [
+      ['Available today', '$400'],
+      ['Tuesday’s shortfall', '$500 − $400 = $100'],
+      ['Left after Friday’s pay and the bill', '$400 + $300 − $500 = $200']
+    ],
+    explanation: 'The week works on paper. To pay on time, you still need $100 by Tuesday or an agreed change of due date.',
+    case: 'You have $1,050 in accessible savings. This month’s essential bills total $2,200, with $1,300 due by day 8. Your next payment of $1,200 is expected on day 20.',
+    predict: 'How much is missing on day 8?',
     picks: ['$0', '$250', '$1,150'], key: 1,
     feedback: [
       'The later payment could cover the month overall. It cannot pay a bill twelve days earlier.',
       'Yes. $1,300 due less $1,050 accessible leaves $250 to cover by day 8.',
       'That is the full month’s gap without any income. Only $1,300 is due by day 8.'
     ],
-    story: 'Five parts of an emergency system',
-    lesson: 'Prepaying the phone bill can help, but you can’t buy groceries with phone service. What else can you do? Lower bills, check when other income arrives, keep cash within reach, ask who could help and check whether a due date can move.',
-    worked: [
-      ['Cash at the start', '$600 + (3 × $150) = $1,050'],
-      ['Missing on day 8', '$1,300 − $1,050 = $250'],
-      ['Month-end if paid on day 20', '$1,050 + $1,200 − $2,200 = $50']
-    ],
-    takeaway: 'The month can end with money left over even when a bill goes unpaid on day 8.',
+    takeaway: 'Check the balance on each due date. A month-end total can hide a shortfall.',
     task: 'Compare a payment on day 5 with day 20. Find the first date a bill goes uncovered, then change the starting cash.',
-    check: 'A $900 rent payment is due Friday. You have $650 cash, $300 arriving Monday and prepaid phone service worth $80. What is Friday’s gap?',
+    check: 'A $900 rent payment is due Friday. You have $650 cash, $300 arriving the following Monday and prepaid phone service worth $80. What is Friday’s gap?',
     options: ['$170', '$250', '$0'], answer: 1,
     why: [
       'The phone service is already paid for. The landlord cannot use that service as cash.',
@@ -104,23 +124,29 @@ window.MoneyChapters = [
     evidence: 'Verify the actual due date and whether the backup is confirmed.'
   },
   {
-    name: 'Preserve', title: 'When will the tools pay for themselves?',
-    goal: 'Compare what a purchase brings in with what it takes out.',
-    principle: 'A purchase might bring in money or cut a bill. First subtract what it costs to keep using it. What’s left each month can go towards recovering the price you paid.',
-    case: 'When work resumes, the Noors want a second way to earn. A repair kit costs $1,200. They expect $100 a month from repairs and $40 a month in running costs, before paying themselves for their time.',
+    name: 'Preserve', title: 'Protecting what you save',
+    goal: 'See how prices, lost value and ongoing costs affect your savings.',
+    principle: 'Preserving wealth means protecting what your savings can buy and what your assets are worth. Start by asking what could reduce either one.',
+    concepts: [
+      ['Inflation and depreciation', 'Inflation means money buys less as prices rise. Depreciation means something you own loses value over time.'],
+      ['Everyday risks', 'A raise can disappear into new monthly commitments. Check what will keep costing you money, and verify unfamiliar offers before paying.'],
+      ['Tap and leak', 'A tap brings money in. A leak takes it out. A purchase can do both. Compare the price and running costs with the income or savings you expect. Consider what else the purchase is worth to you.']
+    ],
+    exampleTitle: 'When does a purchase pay for itself?',
+    exampleIntro: 'A $300 sewing machine brings in $50 a month in alterations. Supplies cost $20 a month. Assume steady work and leave out the value of your time for now.',
+    worked: [
+      ['Left each month', '$50 − $20 = $30'],
+      ['Time to recover the price', '$300 ÷ $30 = 10 months'],
+      ['If monthly sales fall to $20', '$20 − $20 = $0']
+    ],
+    explanation: 'At the lower sales level, all the income goes to supplies. Nothing is left to recover the purchase price or pay for your time.',
+    case: 'A set of repair tools costs $1,200. Sales are $100 a month and running costs are $40 a month, before paying yourself for your time.',
     predict: 'If sales and costs hold steady, how long until the tools have paid for themselves?',
     picks: ['12 months', '20 months', '30 months'], key: 1,
     feedback: [
       'That uses all $100 of sales. The $40 running cost comes out first.',
       'Yes. The remaining $60 per month recovers $1,200 in 20 months, before other costs.',
       'The $40 is a cost. Use the $60 left after costs to recover the purchase price.'
-    ],
-    story: 'Tap vs. Leak',
-    lesson: 'The repair jobs turn on a tap. Supplies and upkeep open a leak. How much stays in the bucket? Ask that question when you expect a purchase to save or earn money. A family picnic can be worth every dollar simply for the time together.',
-    worked: [
-      ['Left from repairs each month', '$100 − $40 = $60'],
-      ['Months to recover the price', '$1,200 ÷ $60 = 20'],
-      ['If sales fall to $30', '$30 − $40 = −$10']
     ],
     takeaway: 'Try the slow month before spending the money.',
     task: 'Try the slow month. Would you buy now, borrow the tools first or wait for a confirmed order?',
@@ -138,23 +164,30 @@ window.MoneyChapters = [
     evidence: 'Compare one slow month with the forecast before committing.'
   },
   {
-    name: 'Grow', title: 'Can the plan survive a tight week?',
-    goal: 'Test a contribution you can repeat and name a rule to verify.',
-    principle: 'A contribution is money you put in. Pick a goal, decide when you’ll need the money and divide the goal by the weeks you have. Try that amount in a tight week.',
-    case: 'The Noors borrow the repair tools first. Once their bills are covered and their emergency savings rebuilt, they aim to put away $1,040 over 52 weeks. Some weeks they have just $15 to spare.',
-    predict: 'If every week allowed just $15, what could they fund in a year without dipping into the reserve?',
+    name: 'Grow', title: 'How savings grow',
+    goal: 'Separate contributions, matching money and investment returns.',
+    principle: 'A contribution is money you put in. An investment return is the gain or loss on money already invested. When earnings stay invested, they can earn more over time. This is called compounding.',
+    concepts: [
+      ['Choose a goal', 'Decide what the money is for and when you will need it. A short deadline gives you less time to recover from a loss.'],
+      ['Check available support', 'A grant or employer match adds money if you meet its conditions. Check eligibility, limits and timing. A tax benefit is separate from investment performance.'],
+      ['Make a plan', 'Divide an annual target by the number of deposits you plan to make. Test it against a tight week before automating it.'],
+      ['Understand risk', 'The account sets the rules. The investment inside it can rise or fall. Check fees and when you can take the money out.']
+    ],
+    exampleTitle: 'A deposit, a match and a loss',
+    exampleIntro: 'Suppose you deposit $100 and your employer adds $50. The entire amount is invested. Its value then falls by 10%. Ignore fees and taxes for this example.',
+    worked: [
+      ['Total invested', '$100 + $50 = $150'],
+      ['Loss on the full amount', '$150 × 10% = $15'],
+      ['Value after the loss', '$150 − $15 = $135']
+    ],
+    explanation: 'The balance is $35 above your own deposit because of the employer’s contribution. The investment itself lost $15.',
+    case: 'Your goal is to put away $1,040 in 52 weeks. After essentials, you can spare $15 a week.',
+    predict: 'How much can you contribute in a year without using emergency savings?',
     picks: ['$1,040', '$260', '$780'], key: 2,
     feedback: [
       'The original plan needs $20 a week. It is $5 above the new weekly limit.',
-      '$260 is the shortfall against the original target. Multiply $15 by 52 for the amount they can fund.',
-      'Yes. $15 times 52 gives $780. They can review the plan when circumstances change.'
-    ],
-    story: 'Who put in what?',
-    lesson: 'Abdullah chose to focus on his mortgage first. The Noors are exploring an employer match, extra money an employer adds if the plan’s rules are met. Suppose it adds $200. If they invest the whole pot, a 10% loss takes $1 off every $10, including the match.',
-    worked: [
-      ['Their deposits over 52 weeks', '$15 × 52 = $780'],
-      ['With the example match', '$780 + $200 = $980'],
-      ['After a 10% drop', '$980 − $98 = $882']
+      '$260 is the shortfall against the original target. Multiply $15 by 52 for the amount you can fund.',
+      'Yes. $15 times 52 gives $780. You can review the plan when circumstances change.'
     ],
     takeaway: 'Separate what you put in, what someone adds and what the investment gains or loses.',
     task: 'Reduce weekly room to $15 and adjust the goal. Add hypothetical support, then try a market loss. Which part is yours to fund?',
@@ -172,23 +205,30 @@ window.MoneyChapters = [
     evidence: 'Test the amount against a tight week and check current limits with the provider.'
   },
   {
-    name: 'Transfer', title: 'How can a small head start last?',
-    goal: 'Pass on a skill while setting a limit on help.',
-    principle: 'Think of the next time someone faces the same problem. What could they do on their own after you help today?',
-    case: 'The Noors’ niece has two job interviews. Imagine she asks you for help. She has $20, and each round trip costs $12. You have time to plan with her and can offer up to $5 once.',
+    name: 'Transfer', title: 'Passing on wealth and skills',
+    goal: 'Learn how money, skills and opportunities can pass between generations.',
+    principle: 'Generational wealth transfer begins long before inheritance. You can pass on financial habits, help someone pursue an opportunity and leave them better able to make their next decision.',
+    concepts: [
+      ['Plan ahead', 'Consider future family needs alongside your own security. Decide how much time or money you can offer.'],
+      ['Teach a skill', 'Explain how you make a decision. Let the other person try it and tell you how they reached their answer.'],
+      ['Help at the right time', 'Support during education or the start of a career can open an opportunity that would otherwise be out of reach.'],
+      ['Think about inheritance', 'Assets can pass to the next generation later. The skills needed to manage them can be taught today.']
+    ],
+    exampleTitle: 'Learning to compare prices',
+    exampleIntro: 'A student is choosing between two grocery packages. Help them find the price per kilogram, then let them decide how much they can use.',
+    worked: [
+      ['A 2 kg bag costs $8', '$8 ÷ 2 = $4 per kg'],
+      ['A 3 kg bag costs $9', '$9 ÷ 3 = $3 per kg'],
+      ['If you can use only 2 kg', 'The $8 bag saves $1 and avoids waste.']
+    ],
+    explanation: 'The student can now compare the cost per kilogram and the cost of what they will actually use.',
+    case: 'A relative has $20 for two job interviews. Each round trip costs $12. You can give up to $5 once and have time to plan together.',
     predict: 'What would cover both trips within your limit and let them practise the decision?',
     picks: ['Work out both fares together and offer the $4 gap', 'Pay the first $12 fare yourself', 'Give the $5 without discussing the fares'], key: 0,
     feedback: [
       'Yes. Two trips cost $24. The $4 fills the gap, and they can practise comparing routes.',
       'That exceeds your $5 limit. Try working out the gap with them first.',
       'That covers the fares, but misses the chance for them to plan the next trip independently.'
-    ],
-    story: 'What can you pass on today?',
-    lesson: 'The book asks what a parent can pass on when a child can’t inherit a job title. A skill or a timely introduction can give someone a head start. The Noors ask their niece to choose a route and show them how she priced it.',
-    worked: [
-      ['Two return trips', '2 × $12 = $24'],
-      ['Help needed today', '$24 − $20 = $4'],
-      ['Her turn', 'Price a third trip on her own']
     ],
     takeaway: 'Agree on where your help ends and what the other person will try next.',
     task: 'Change the fare and practise two replies. Leave the traveller in charge of the next step.',
@@ -210,23 +250,29 @@ window.MoneyChapters = [
     evidence: 'Ask them to explain or repeat the decision without a prompt.'
   },
   {
-    name: 'Give', title: 'What would actually help?',
-    goal: 'Offer time, a skill, money or a connection and check its impact.',
-    principle: 'Ask what would help, decide what you can spare and make time to find out whether your offer worked.',
-    case: 'The Noors’ niece introduces them to a job club that helps with bus fares and résumés. A job seeker asks you to look over a résumé. You have an hour but no spare money this month.',
+    name: 'Give', title: 'Giving with a purpose',
+    goal: 'Choose a useful contribution and find out what it changed.',
+    principle: 'Giving means using some of what you have to meet a need. Money is one way to help. Time, a skill or an introduction can also make a lasting difference.',
+    concepts: [
+      ['Ask first', 'Find out what the person or community needs and when it would help.'],
+      ['Choose a sustainable offer', 'Set a limit you can keep while meeting your own obligations. The way you spend, invest and create work can also reflect your values.'],
+      ['Check the result', 'Ask what changed for the recipient. Use the answer to continue, adjust or stop.']
+    ],
+    exampleTitle: 'A small regular donation',
+    exampleIntro: 'The book describes an automatic donation of $1 a day. Before making a similar commitment, work out the monthly cost and decide what you want to check.',
+    worked: [
+      ['Daily donation', '$1'],
+      ['Cost over 30 days', '$1 × 30 = $30'],
+      ['At the end of the month', 'Ask what the donation supported and review your budget']
+    ],
+    explanation: 'If $30 would leave you short, a smaller gift or an hour of your time may be easier to sustain.',
+    case: 'A job club needs bus fares and résumé reviews. A job seeker has asked for feedback on a résumé. You have an hour and no spare money this month.',
     predict: 'Which offer matches both the request and what you can spare?',
     picks: ['Promise a regular $30 payment', 'Send their résumé to employers without asking', 'Offer a one-hour review at a time they choose'], key: 2,
     feedback: [
       'The club needs fares, but this commitment exceeds your current cash limit.',
       'An introduction might help later. Ask permission before sharing anyone’s information.',
       'Yes. They asked for feedback and you have an hour. Ask what part they want to work on.'
-    ],
-    story: 'An act you can repeat',
-    lesson: 'Abdullah set up a small automatic daily donation. The Noors’ niece has something different to offer. She can sit beside the next applicant and help price a bus trip, just as her family once did for her.',
-    worked: [
-      ['Daily gift over 30 days', '$1 × 30 = $30'],
-      ['What fits this month', 'One 60-minute résumé review'],
-      ['A month later', 'Ask which edit they used']
     ],
     takeaway: 'Before you repeat an act of giving, ask what changed for the person who received it.',
     task: 'Try the same offer with less money and less time. Choose an alternative that fits both limits.',

@@ -14,19 +14,21 @@
 
 ## Learning and assessment
 
-Each stage follows a continuous fictional family story. The three controls keep the seven learning elements on one route.
+Start each stage with the book’s basic concepts. Keep examples independent so someone opening any chapter can follow it without knowing an earlier story. Use the same sequence in both languages.
 
-1. **Predict.** Read the situation and principle in everyday language. Any first guess reveals specific feedback, the author’s example or story and a three-part worked solution.
+The seven worked examples cover saving for a car, fixing a water leak, paying a bill before payday, recovering the cost of a sewing machine, separating an employer match from an investment loss, teaching unit prices and planning a regular donation.
+
+1. **Learn.** Read the principle and short definitions. Follow a worked example and the explanation of its result. Both are visible before the first question. Each answer has its own feedback.
 2. **Try it.** Change a value and follow the comparison. Resetting an untouched exercise earns no credit. A second example is available in Save, Preserve and Grow. The phone prices and 32 GB annual allowance come from the book (pp. 31, 43–45). The household cash balances, bill due tomorrow, washer and employer match are illustrative.
 3. **Apply.** Tackle a fresh case. The first five chapters accept a dollar answer in Western, Persian or Arabic-Indic numerals. Three choices are available on request. The last two ask for a decision under competing constraints. A correct answer reveals a takeaway. Write a specific action, a distinct way to check it and a review date. Short writing checks catch empty, repeated or common vague responses. Only the learner can assess the quality and real outcome.
 
-Choose up to three priorities on the plan, print or download a copy, and record what happened on the review dates. A due action without notes is highlighted on return. Each priority links to the corresponding review field. No email or system notification is sent. Use fictional details throughout. All amounts in the seven examples are CAD. They illustrate decisions and do not quote current offers. Future income, prepayments and available cash are separate. A negative balance represents an unfunded gap. Contributions, conditional support and market changes are shown separately.
+Choose up to three priorities on the plan, print or download a copy, and record what happened on the review dates. A due action without notes is highlighted on return. Each priority links to the corresponding review field. No email or system notification is sent. Use fictional details throughout. The text download includes the explanations and worked examples before the learner’s answers for each stage. All amounts in the seven examples are CAD. They illustrate decisions and do not quote current offers. Future income, prepayments and available cash are separate. A negative balance represents an unfunded gap. Contributions, conditional support and market changes are shown separately.
 
 ## Maintenance
 
 The site runs without a build step. Serve the repository root with `python3 -m http.server 8010` and open `/course/index.html`.
 
-- `assets/chapters.js` and the on-demand `assets/chapters-ur.js` hold the cases. Keep the seven positions, question keys and answer order stable across languages. The site handles the surrounding language controls.
+- `assets/chapters.js` and the on-demand `assets/chapters-ur.js` hold the principles, definitions, examples and checks. Keep the seven positions, question keys and answer order stable across languages. The site handles the surrounding language controls.
 - `assets/stages.js` handles routes, feedback, keyboard focus, chapter navigation and plan export. `assets/stage-model.js` handles restoring, completion, priorities and edits across tabs.
 - `assets/stage-early.js`, `assets/stage-later.js` `assets/phone-plan.js` and `assets/new-cases.js` render the interactive examples with their companion styles. When changing starting values, update the practice check and tests as needed.
 - The shared stage pages link straight to `index.html#chapter-1` through `#chapter-7`. Preserve `#chapters`, `#plan`, `#videos` and the seven reading links in the no-script fallback.
@@ -39,7 +41,7 @@ Chapter records now carry version 2. Valid awards earned in the first edition st
 
 Earlier marks and notes stay under their original keys. A link to earlier workbooks appears when prior work is detected. These marks describe different tasks and remain separate from the seven chapter checks. Keep the `module-N.html#slide-N` and `#activities` URLs usable for existing bookmarks. Underlying module IDs 2–8 correspond to chapters 1–7. IDs 1 and 9 preserve the former game and personal story material as optional references.
 
-The 102 original readings and 55 activities use `assets/course-data.js`, `course.js`, `learning-data.js`, `learning-lab.js` and `learning-math.js`. Keep the original activity IDs when updating feedback or rendering choices. [Video lessons](index.html#videos) link to the corresponding reading. The YouTube player loads only on request. See [VIDEOS.md](VIDEOS.md).
+The 102 original readings and 55 activities use `assets/course-data.js`, `course.js`, `learning-data.js`, `learning-lab.js` and `learning-math.js`. Readings that used to open with an example now use a short introduction from `learning-data.js` on screen and in print. The key points precede the optional video and exercise. Keep the original activity IDs when updating feedback or rendering choices. [Video lessons](index.html#videos) link to the corresponding reading. The YouTube player loads only on request. See [VIDEOS.md](VIDEOS.md).
 
 ## Evaluating usefulness with learners
 

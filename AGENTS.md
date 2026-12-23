@@ -26,6 +26,7 @@ This applies to human contributors and coding assistants throughout this reposit
 ## Product rules to preserve
 
 - Framework: Understand → Save → Build Resilience → Preserve → Grow → Transfer → Give. Lessons must work without the book, with complete explanations, visual consequences, practice and useful takeaways.
+- Teach the basic concepts from the book first. Show the full worked example before the first question. Use standalone examples and keep the games optional. Avoid a recurring fictional family.
 - Preserve the author’s practical, conversational voice and restrained professional style. Motion should teach; support phones, keyboard use and reduced motion. The homepage begins with “Personal finance framework” before its spiral and retains replay/skip behavior.
 - Purchases count once. Credit-card settlements remain visible as transfers, excluded from spending/income. Interest and fees remain spending; purchase refunds reduce it. Do not deduplicate by amount alone or discard unclear entries. Preserve coverage and review requirements.
 - Distinguish cash flow from net worth, prepaid bills from accessible cash, recurring savings from one-time offers, principal cash obligations from financing costs, and grants/contributions from investment returns. Preserve unknowns and visible assumptions.
