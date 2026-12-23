@@ -47,6 +47,18 @@ def extra_cases(page, n):
     check_width(page)
 
 
+def check_lesson_order(page):
+    # A learner must be able to read the complete solution without guessing.
+    selectors = ['.mc-principle', '.mc-terms', '.mc-example h2', '.mc-work dd', '.mc-explanation', '.mc-case', '[data-question="guess"]']
+    expect(page.locator(".mc-work dd")).to_have_count(3)
+    expect(page.locator("#mc-discover")).to_be_hidden()
+    for selector in selectors:
+        expect(page.locator(selector).last).to_be_visible()
+    tops = [page.locator(selector).last.bounding_box()["y"] for selector in selectors]
+    assert all(a < b for a, b in zip(tops, tops[1:])), tops
+    check_width(page)
+
+
 def walkthrough(page):
     el = page.locator
     page.goto(COURSE)
@@ -68,11 +80,10 @@ def walkthrough(page):
         if n == 1:
             el('.mc-steps [data-phase="2"]').click()
             el("#mc-finish").click()
-            expect(el("#mc-exit")).to_contain_text("prediction")
+            expect(el("#mc-exit")).to_contain_text("worked example")
             expect(el(".mc-progress progress")).to_have_attribute("value", "0")
             el('#mc-exit [data-phase="0"]').press("Enter")
-        expect(el(".mc-principle")).to_be_visible()
-        expect(el("#mc-discover")).to_be_hidden()
+        check_lesson_order(page)
         el('[data-question="guess"] button').first.press("Enter")
         expect(el(".mc-answer")).not_to_be_empty()
         expect(el(".mc-work dd")).to_have_count(3)
@@ -187,6 +198,7 @@ def walkthrough(page):
     with page.expect_download() as event:
         el("#mc-download").click()
     text = event.value.path().read_text(encoding="utf-8-sig")
+    assert text.index("Monthly cash flow") < text.index("Saving for a car") < text.index("If one monthly bill")
     assert f"{PROOF} 3" in text
     assert f"{ACTION} 7" in text and DATE in text and "Payment arrived on Tuesday." in text
 
@@ -203,11 +215,13 @@ with sync_playwright() as pw:
         else:
             page.goto(COURSE + "?lang=ur#chapter-2")
             expect(page.locator("#stages")).to_have_attribute("dir", "rtl")
+            check_lesson_order(page)
             page.locator('.mc-steps [data-phase="1"]').press("Enter")
             phone(page)
             for n in (4, 5):
                 page.goto(COURSE + f"?lang=ur#chapter-{n}")
                 expect(page.locator("#stages")).to_have_attribute("dir", "rtl")
+                check_lesson_order(page)
                 page.locator('[data-question="guess"] button').first.press("Enter")
                 expect(page.locator(".mc-work dd")).to_have_count(3)
                 check_width(page)

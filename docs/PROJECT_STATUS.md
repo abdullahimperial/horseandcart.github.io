@@ -1,14 +1,14 @@
 # Current project checkpoint
 
-Updated 20 December 2026 (Edmonton).
+Updated 22 December 2026 (Edmonton).
 
-## Seven stages in practice
+## Teach the concepts before the examples
 
-The course branch `course/learn-and-apply-seven-stages` starts from main `04b8dd6`. The [course guide](../course/README.md) covers the seven-stage route, bilingual cases, numeric checks, feedback, version 2 of saved chapter records and action reviews. The course index, chapter and exercise assets, course tests and documentation changed together. Earlier workbooks and games remain optional. There is no new service or account.
+Branch `course/concepts-before-examples` starts from `e7fe761`. Each of the seven chapters explains the book’s concepts, works through a standalone example and explains the result before the first check. The [course guide](../course/README.md) covers lesson and exercise assets, optional readings, language loading and saved answers. The course pages, shared Urdu dictionary and loader, tests and documentation changed together. Answer positions, storage, workbook links and chapter URLs are unchanged.
 
-Verification before publishing included 36 local Node tests covering course and entry links. All 42 local chapter walkthroughs passed at 320, 390 and 1280 pixels in English and Urdu, including 48 chart measurements. The local Qt WebEngine walkthrough uses test-only compatibility helpers for its older JavaScript engine. The full repository, browser and publishing checks are tracked in [GitHub Actions](https://github.com/abdullahimperial/horseandcart.github.io/actions) for the exact commit. Check the Pages deployment separately from the Chrome tests.
+Local verification passed 48 course, navigation and language tests. The 42 Qt WebEngine walkthroughs covered seven chapters in English and Urdu at 320, 390 and 1280 pixels, including question order, progress, practice and review links. The harness uses compatibility helpers for its older engine. Use [GitHub Actions](https://github.com/abdullahimperial/horseandcart.github.io/actions) on the exact commit for the repository checks, Chromium tests and Pages deployment.
 
-Next, run the small learner pilot in the course guide. No learner score has been measured. Keep the review notes on the learner’s device.
+Next, follow the small learner pilot in the course guide. Ask learners to explain each idea and work a fresh example without coaching. No learner score has been measured.
 
 ## December 26 community workshop
 

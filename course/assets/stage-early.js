@@ -30,8 +30,8 @@
       ['cut', t('Cost to remove', 'خرچ میں کمی'), 0]
     ];
     const show = mount(root, ur,
-      '<p>' + t('Try the Noors’ monthly budget. If they can cut ' + money(100) + ' from their payments, will their pay cover the month?',
-        'نور خاندان کا ماہانہ بجٹ دیکھیں۔ اگر وہ خرچ میں ' + money(100) + ' کی کمی کر لیں تو کیا تنخواہ پورے مہینے کے لیے کافی ہو گی؟') + '</p>' +
+      '<p>' + t('If you cut ' + money(100) + ' from monthly payments, will your pay cover the month?',
+        'اگر آپ ماہانہ خرچ میں ' + money(100) + ' کی کمی کر لیں تو کیا تنخواہ پورے مہینے کے لیے کافی ہو گی؟') + '</p>' +
       '<div class="ef-fields">' + spec.map(([key, label, fallback]) =>
         '<label><span>' + label + '</span><input type="number" dir="ltr" inputmode="numeric" min="0" max="999999" step="1" data-amount="' + key + '" value="' + amount(state?.[key], fallback) + '"></label>'
       ).join('') + '</div>' +
@@ -82,8 +82,8 @@
       ['habits', 50, t('Change a habit', 'عادت بدلیں'), t('Pack lunch one more day each week.', 'ہر ہفتے ایک دن اور گھر سے کھانا لے جائیں۔')]
     ];
     const show = mount(root, ur,
-      '<p>' + t('Start again with the Noors’ ' + money(200) + ' gap. Which two changes could close it? Try the cost cuts first, then test the effect of confirmed support.',
-        'نور خاندان کے بجٹ میں پھر سے ' + money(200) + ' کی کمی ہے۔ کون سی دو تبدیلیاں یہ کمی پوری کر سکتی ہیں؟ پہلے خرچے کم کریں، پھر دیکھیں کہ تصدیق شدہ امداد سے کیا فرق پڑتا ہے۔') + '</p>' +
+      '<p>' + t('Start with a monthly ' + money(200) + ' gap. Which two changes could close it? Try the cost cuts first, then test the effect of confirmed support.',
+        'ہر ماہ بجٹ میں ' + money(200) + ' کی کمی ہے۔ کون سی دو تبدیلیاں یہ کمی پوری کر سکتی ہیں؟ پہلے خرچے کم کریں، پھر دیکھیں کہ تصدیق شدہ امداد سے کیا فرق پڑتا ہے۔') + '</p>' +
       '<div class="ef-pillars">' + items.map(([key, n, label, desc]) =>
         '<label><input type="checkbox" data-pillar="' + key + '"' + (state?.[key] === true ? ' checked' : '') + '>' +
         '<span><strong>' + label + ' · ' + money(n) + '</strong><small>' + desc + '</small></span></label>'
@@ -136,8 +136,8 @@
     const arrival = [5, 20].includes(state?.arrival) ? state.arrival : 0;
     const reserve = amount(state?.cash, 1050, 3500);
     const show = mount(root, ur,
-      '<p>' + t('The Noors started with ' + money(600) + ' and saved ' + money(150) + ' a month for three months. Their pay stops. Can they cover ' + money(2200) + ' of essentials? Try the same one-time payment on two dates.',
-        'نور خاندان کے پاس ' + money(600) + ' تھے۔ انہوں نے تین ماہ تک ہر ماہ ' + money(150) + ' بچائے۔ اب تنخواہ رک گئی ہے۔ کیا وہ ' + money(2200) + ' کے ضروری اخراجات پورے کر سکتے ہیں؟ ایک ہی رقم دو مختلف تاریخوں پر وصول کر کے دیکھیں۔') + '</p>' +
+      '<p>' + t('You started with ' + money(600) + ' and saved ' + money(150) + ' a month for three months. Your pay stops. Can you cover ' + money(2200) + ' of essentials? Try the same one-time payment on two dates.',
+        'آپ کے پاس ' + money(600) + ' تھے۔ آپ نے تین ماہ تک ہر ماہ ' + money(150) + ' بچائے۔ اب تنخواہ رک گئی ہے۔ کیا آپ ' + money(2200) + ' کے ضروری اخراجات پورے کر سکتے ہیں؟ ایک ہی رقم دو مختلف تاریخوں پر وصول کر کے دیکھیں۔') + '</p>' +
       '<label class="ef-cash"><span>' + t('Cash available at the start', 'شروع میں دستیاب نقد رقم') + ' <strong>' + money(reserve) + '</strong></span>' +
       '<input type="range" dir="ltr" min="0" max="3500" step="50" value="' + (Math.round(reserve / 50) * 50) + '"></label>' +
       '<fieldset class="ef-arrival"><legend>' + t('When does the ' + money(1200) + ' arrive?', money(1200) + ' کب ملیں گے؟') + '</legend>' +

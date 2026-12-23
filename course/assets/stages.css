@@ -35,14 +35,9 @@ button,summary{cursor:pointer}
 .mc-cover .mc-quiet{color:white;text-decoration:underline;padding-inline:.35em}
 .mc-cover :focus-visible{outline-color:white}
 .mc-cover .mc-ledger{border-radius:13px;background:#fffaf0;color:var(--ink);padding:clamp(20px,2.6vw,34px);box-shadow:0 7px 0 #b3d4c7}
-.mc-ledger-title,.mc-ledger p{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-.mc-ledger-title{font:bold 1.3rem/1.4 Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:1rem}
-.mc-ledger-title small{font:700 .75rem Arial;color:var(--teal)}
-#stages .mc-ledger p{font-size:.95rem;color:var(--forest);margin:.95rem 0 .32rem}
-.mc-ledger strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
-.mc-meter{height:12px;background:#e5e5df;border-radius:3px}
-.mc-meter i{display:block;height:100%;background:#168466;border-radius:inherit}
-.mc-meter + p + .mc-meter i{background:#c35b37}
+.mc-ledger-title{font:bold 1.45rem/1.4 Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:.8rem}
+#stages .mc-ledger p{font-size:1rem;color:var(--forest);margin:.9rem 0 .32rem}
+.mc-ledger strong{display:block;color:var(--teal)}
 .mc-ledger a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:bold;margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1rem}
 .mc-ledger a:focus-visible{outline-color:var(--teal)}
 .mc-outline{max-width:850px;margin:2.5rem auto 0}
@@ -80,10 +75,8 @@ button,summary{cursor:pointer}
 .mc-answers button>span:first-child{display:grid;place-items:center;border-radius:50%;background:#eaf3ec;font-weight:700;color:var(--forest);font-size:.86rem;flex:0 0 29px;height:29px}
 .mc-answers button[aria-pressed=true]{color:white;background:#125944}
 .mc-answers{display:grid;gap:.6em;margin:1em 0}
-.mc-answer,.mc-story,.mc-summary{border-radius:10px;padding:1rem 1.15rem;background:#ffefd5;color:#733619}
+.mc-answer,.mc-summary{border-radius:10px;padding:1rem 1.15rem;background:#ffefd5;color:#733619}
 .mc-answer.mc-right,.mc-summary{color:var(--forest);background:var(--mist)}
-.mc-story{margin:1.1rem 0;background:#f4f3ec;color:var(--ink)}
-#stages .mc-story p{margin-bottom:0}
 .mc-bottom{margin:1rem 0;align-items:baseline}
 .mc-more,.mc-old{width:100%;border-bottom:1px solid var(--line);padding:12px 0}
 summary{color:var(--teal);font-weight:650;min-height:40px;padding-block:7px}
@@ -146,12 +139,19 @@ summary{color:var(--teal);font-weight:650;min-height:40px;padding-block:7px}
  .mc-print-review{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
 }
 
-/* Show the reason for a choice, then lay out the calculation in reading order. */
+/* Keep the explanation and full example readable before the first question. */
 #stages .mc-panel .mc-principle {
-  padding:.15em 0 .15em 1em;padding-inline:1em 0;margin:1em 0 1.35em;
+  padding:.15em 0;padding-inline-start:1em;margin:1em 0 1.35em;
   border-inline-start:4px solid #ce9434;color:var(--forest);
 }
-.mc-work {margin:1.35rem 0}
+.mc-terms {margin:0}
+.mc-terms div+div {margin-block-start:1em}
+.mc-terms dt {font-weight:700;color:var(--teal)}
+.mc-terms dd {margin:.1em 0 0}
+.mc-example {background:var(--mist);border-radius:12px;padding:clamp(14px,3vw,25px);margin:1.6rem 0 2rem}
+#stages .mc-example h2 {font-size:clamp(1.4rem,2.75vw,1.85rem);margin-bottom:.55rem}
+.mc-work {margin-top:1.05rem}
+#stages .mc-panel .mc-explanation {margin:1rem 0 0;color:var(--forest)}
 .mc-work dl {margin:.65rem 0 0;border-top:1px solid var(--line)}
 .mc-work dl div {
   display:flex;align-items:baseline;justify-content:space-between;gap:.15em 1em;

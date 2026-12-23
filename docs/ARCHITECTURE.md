@@ -8,7 +8,7 @@ GitHub Pages serves static HTML/CSS/JavaScript and local images/fonts. There is 
 | Seven chapters | `course/index.html`, `course/assets/chapters*.js`, `stages.js`, `stage-model.js` | Scenarios, progress, priorities, reviews and export |
 | Chapter exercises | `stage-early.js`, `stage-later.js`, `phone-plan.js`, `new-cases.js` under course assets | Editable examples and visual consequences |
 | Optional readings | `course/assets/course-data.js`, `course.js` | Existing links, quizzes, activities, workbooks and exports |
-| Visual teaching | `learning-data.js`, `learning-lab.js`, `learning-math.js` under course assets | Activity mappings, fictional Noor household, scenes and pure arithmetic |
+| Visual teaching | `learning-data.js`, `learning-lab.js`, `learning-math.js` under course assets | Activity mappings, standalone examples, scenes and pure arithmetic |
 | Snapshot import/totals | `apps/financial-reset/engine.js`, `bank-files.js` | Imports, classification, coverage, income/spending/transfers |
 | Snapshot reports/plans | `guidance.js`, `resilience.js`, `intelligence.js`, `planner.js`, `plan-ui.js`, `dashboard.js` in that app | Assumptions, readiness, saved schema, action planning and reports |
 | Snapshot interaction | `app.js`, `journey.js`, `explore-engine.js`, `explore-ui.js`, `review-chart.js` | Five steps, editable review, charts and optional scenarios |
@@ -30,9 +30,9 @@ GitHub Pages serves static HTML/CSS/JavaScript and local images/fonts. There is 
 
 **Learning state differs from financial records.** Course answers/progress and site preferences may use browser storage. Snapshot records/context stay in memory; users explicitly export reports/plans. Validate plan imports, retain compatibility, and mark reports stale after data changes.
 
-**The course stands alone.** One chapter per stage, in book order. Each has a prediction, practice and a new application with a dated action. Keep games and personal stories optional. The [course guide](../course/README.md) maps the seven URL fragments to decisions. Keep fictional cases separate from the author’s experiences.
+**The course stands alone.** One chapter per stage, in book order. Each begins with the basic concepts from the book, followed by a worked example, practice and a new application with a dated action. Keep games and personal stories optional. The [course guide](../course/README.md) maps the seven URL fragments to decisions. Keep fictional cases separate from the author’s experiences.
 
-**Teach before checking.** Chapter data owns each explanation, three worked rows and the applied question. The numeric entry and optional choices share a single answer key in both languages. The later charts derive labels and bar lengths from the same amounts. The two supplementary cases recompute results from saved choices. Dates are compared to the local calendar when rendering the plan. No reminder service or external storage is involved.
+**Teach before checking.** Chapter data owns each principle, definitions, three worked rows, interpretation and questions. Render the full example before asking for input. The existing `guess` field records the first check and never controls access to the example. The numeric entry and optional choices share a single answer key in both languages. The later charts derive labels and bar lengths from the same amounts. The two supplementary cases recompute results from saved choices. Dates are compared to the local calendar when rendering the plan. No reminder service or external storage is involved.
 
 **Retain earlier work.** New progress lives in `pf-course-stages-v1`. Old module IDs and browser keys still serve the original reading, video and workbook links. Prior completion marks cannot certify the new exercises. English and Urdu share answer indices, user text and dates. The new Urdu content loads on demand.
 

@@ -41,7 +41,7 @@
   }
   async function loadLanguage(locale) {
     if (locale === 'ur') {
-      await asset('ur.js?v=20261220-workshop', () => root.LFM_UR?.Income);
+      await asset('ur.js?v=20261222-concepts', () => root.LFM_UR?.Income);
       // Video labels extend the Urdu object, so load them after its definition.
       if (entry.hasAttribute('data-video-copy')) {
         await asset('../../course/assets/video-copy.js?v=20261120-gallery', () => root.LFM_UR['Load video']);

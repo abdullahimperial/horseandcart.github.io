@@ -81,16 +81,15 @@
     root.innerHTML=`<div class="mc-cover">
       <div><span class="mc-eyebrow">${t('A course by Abdullah Mohiuddin','عبداللہ محی الدین کا کورس')}</span>
         <h1 tabindex="-1">${t('Make a plan for your money.','اپنے پیسوں کا منصوبہ بنائیں۔')}</h1>
-        <p>${t('Work through seven everyday decisions with the Noor family. Try a change, see what happens and leave with three actions of your own.','نور خاندان کے ساتھ روزمرہ کے سات فیصلوں پر غور کریں۔ کوئی تبدیلی آزما کر نتیجہ دیکھیں اور اپنے لیے تین عملی قدم چنیں۔')}</p>
+        <p>${t('Learn the seven stages from Let’s Fix Money. Each chapter explains the basics, shows a worked example and gives you a chance to practise.','کتاب کے سات مرحلے سیکھیں۔ ہر باب میں پہلے بنیادی بات سمجھیں، پھر حل شدہ مثال دیکھیں اور آخر میں خود مشق کریں۔')}</p>
         <div class="mc-actions">${link(next(n),cta+' '+arrow,'mc-btn mc-start')}${n ? link(planUrl,heading(),'mc-quiet') : ''}</div>
       </div>
       <div class="mc-ledger">
-        <div class="mc-ledger-title">${t('The Noors’ first month','نور خاندان کا پہلا مہینہ')}<small>CAD</small></div>
-        <p>${t('Take-home pay','خالص آمدنی')}<strong><bdi>$3,600</bdi></strong></p>
-        <div class="mc-meter"><i style="width:94.74%"></i></div>
-        <p>${t('Payments due','واجب الادا رقم')}<strong><bdi>$3,800</bdi></strong></p>
-        <div class="mc-meter"><i></i></div>
-        ${link('#chapter-1','<span>'+copy(t('If they cut $100, will they break even?','اگر وہ $100 بچا لیں تو کیا خرچے پورے ہوں گے؟'))+'</span> '+arrow)}
+        <div class="mc-ledger-title">${t('What is cash flow?','رقم کا بہاؤ کیا ہے؟')}</div>
+        <p>${t('Compare the money coming in with the money going out over the same period.','ایک ہی مدت میں آنے اور جانے والی رقم کا موازنہ کریں۔')}</p>
+        <p><strong>${t('Surplus','بچت')}</strong> ${t('More comes in than goes out.','آمدنی خرچ سے زیادہ ہے۔')}</p>
+        <p><strong>${t('Shortfall','کمی')}</strong> ${t('More goes out than comes in.','خرچ آمدنی سے زیادہ ہے۔')}</p>
+        ${link('#chapter-1',t('Learn about cash flow and net worth','رقم کا بہاؤ اور خالص مالیت سمجھیں')+' '+arrow)}
       </div></div>
       ${data.chapters.some(due)?link(planUrl,t('An action is ready to review. What changed?','ایک قدم کے جائزے کا وقت آ گیا۔ کیا بدلا؟')+' '+arrow,'mc-reminder'):''}
       <section class="mc-outline" id="chapters">
@@ -104,7 +103,7 @@
   function references(n) {
     const ref = (m,l,en,u) => ['module-'+m+'.html#slide-'+l,en,u];
     const links = [
-      [ref(2,1,'The horse and cart','گھوڑا اور گاڑی'),ref(2,6,'The true cost of a purchase','خریداری کی اصل لاگت'),ref(2,8,'Cash flow and net worth','نقدی کا بہاؤ اور خالص مالیت'),['../games/financial-life.html','Play Financial Life (optional)','اختیاری کھیل — مالی زندگی'],['../games/snakes-and-ladders.html','Play Snakes & Ladders (optional)','اختیاری کھیل — سانپ سیڑھی']],
+      [ref(2,1,'The horse and cart','گھوڑا اور گاڑی'),ref(2,6,'The true cost of a purchase','خریداری کی اصل لاگت'),ref(2,8,'Cash flow and net worth','رقم کا بہاؤ اور خالص مالیت'),['../games/financial-life.html','Play Financial Life (optional)','اختیاری کھیل — مالی زندگی'],['../games/snakes-and-ladders.html','Play Snakes & Ladders (optional)','اختیاری کھیل — سانپ سیڑھی']],
       [ref(3,3,'Audit a statement','اسٹیٹمنٹ کا جائزہ'),ref(3,5,'Credit card rewards','کریڈٹ کارڈ کے انعامات'),ref(3,6,'Repair or replace?','مرمت یا تبدیلی؟'),['../apps/savings-planner/','Four-pillar savings planner','بچت کے چار ستونوں کا منصوبہ']],
       [ref(4,2,'Build an emergency system','ہنگامی حالات کی تیاری'),ref(4,8,'Check payment terms','ادائیگی کی شرائط'),['../activities/statement-calendar.html','Statement calendar','اسٹیٹمنٹ کا کیلنڈر']],
       [['../activities/tap-vs-leak.html','Try Tap vs. Leak','نل یا رِساؤ آزمائیں'],ref(5,3,'Spot a scam','دھوکا پہچانیں'),ref(5,4,'Keep part of a raise','اضافی تنخواہ میں سے بچت'),ref(9,6,'A mortgage payment explained','گھر کے قرض کی قسط')],
@@ -123,12 +122,13 @@
   // Keep equations in reading order, including in an Urdu page.
   function worked(c) {
     const rows=c.worked.map(([label,value])=>{
-      const result=/^[0-9$,.% ×+÷=−()]+$/.test(value)
-        ? `<bdi dir="ltr">${esc(value)}</bdi>` : copy(value);
+      const amount=value.match(/^[0-9$,.% ×+÷=−()]*[0-9%](?=\s|$)/);
+      const result=amount
+        ? `<bdi dir="ltr">${esc(amount[0])}</bdi>${copy(value.slice(amount[0].length))}`
+        : copy(value);
       return `<div><dt>${copy(label)}</dt><dd>${result}</dd></div>`;
     });
-    return `<section class="mc-work"><h3>${t('How it works','حساب کیسے ہوا؟')}</h3>
-      <dl>${rows.join('')}</dl></section>`;
+    return `<div class="mc-work"><dl>${rows.join('')}</dl></div>`;
   }
   function question(c,item,first) {
     const field=first?'guess':'check', items=first?c.picks:c.options;
@@ -154,28 +154,38 @@
   }
   function renderChapter(n) {
     const c=chapters[n-1], item=data.chapters[n-1], p=item.phase;
-    const steps=[t('Predict','اندازہ لگائیں'),t('Try it','آزمائیں'),t('Apply','عمل کریں')];
+    const steps=[t('Learn','سمجھیں'),t('Try it','آزمائیں'),t('Apply','عمل کریں')];
     const stages=steps.map((label,i)=>`<button type="button" data-phase="${i}" ${p===i?'aria-current="step"':''}>${i+1} · ${label}</button>`).join('');
     const nextText = n===7 ? heading() : t('Next chapter','اگلا باب')+' · '+chapters[n].name;
     const nextLink = link(n===7?planUrl:urlFor(n+1),nextText+' '+arrow,'mc-next');
     const nav=`${chapterMenu(n)}${progress()}${link(planUrl,heading(),'mc-planlink')}`;
     let panel='';
     if(p===0) panel=`
-      <p class="mc-case">${copy(c.case)}</p>
-      <p class="mc-principle">${copy(c.principle)}</p>
-      ${question(c,item,true)}
-      <div id="mc-discover" ${item.guess===null?'hidden':''}>
-        ${n===5?'':worked(c)}
-        <aside class="mc-story"><h3>${c.story}</h3><p>${copy(c.lesson)}</p></aside>
-        ${n===5?worked(c):''}
-        ${phaseButton(1,steps[1]+' '+arrow)}
-      </div>`;
+      <section class="mc-concept">
+        <p class="mc-principle">${copy(c.principle)}</p>
+        <dl class="mc-terms">${c.concepts.map(([term,definition])=>
+          `<div><dt>${copy(term)}</dt><dd>${copy(definition)}</dd></div>`).join('')}</dl>
+      </section>
+      <section class="mc-example">
+        <span class="mc-eyebrow">${t('Worked example','حل شدہ مثال')}</span>
+        <h2>${copy(c.exampleTitle)}</h2><p>${copy(c.exampleIntro)}</p>
+        ${worked(c)}
+        <p class="mc-explanation">${copy(c.explanation)}</p>
+      </section>
+      <section class="mc-question">
+        <span class="mc-eyebrow">${t('Check your understanding','اپنی سمجھ پرکھیں')}</span>
+        <p class="mc-case">${copy(c.case)}</p>
+        ${question(c,item,true)}
+        <div id="mc-discover" ${item.guess===null?'hidden':''}>
+          ${phaseButton(1,steps[1]+' '+arrow)}
+        </div>
+      </section>`;
     if(p===1) panel=`
       <h2 class="mc-task">${copy(c.task)}</h2>
       <div id="mc-lab"></div>
       ${n===2?'<div id="mc-phone"></div>':''}
       ${[4,5].includes(n)?'<div id="mc-extra"></div>':''}
-      <div class="mc-actions">${phaseButton(0,t('Back to the story','کہانی پر واپس'),true)}
+      <div class="mc-actions">${phaseButton(0,t('Back to the lesson','سبق پر واپس'),true)}
       ${phaseButton(2,t('Try a new case','نئی مثال آزمائیں')+' '+arrow)}</div>`;
     if(p===2) panel=`
       <span class="mc-eyebrow">${t('A new situation','ایک نئی صورت حال')}</span>
@@ -274,7 +284,7 @@
         const missing = model.missing(item,c);
         if(missing) {
           const message = {
-            guess:t('Make a prediction first. Your first guess can be wrong.','پہلے اندازہ لگائیں۔ پہلا جواب غلط بھی ہو سکتا ہے۔'),
+            guess:t('Answer the question after the worked example. Your first answer can be wrong.','حل شدہ مثال کے بعد سوال کا جواب دیں۔ پہلا جواب غلط بھی ہو سکتا ہے۔'),
             practice:t('Try changing a value or a choice in the exercise.','مشق میں کوئی رقم یا انتخاب بدل کر دیکھیں۔'),
             check:t('Try the new case and use the feedback to solve it.','نئی مثال حل کریں اور وضاحت کی مدد سے جواب درست کریں۔'),
             action:t('Name one specific step and what it involves. See the sample plan for an idea.','ایک واضح قدم لکھیں اور بتائیں کیا کریں گے۔ نمونہ بھی دیکھ سکتے ہیں۔'),
@@ -344,7 +354,9 @@
     data.chapters.forEach((record,i)=>{
       const c=chapters[i];
       lines.push((i+1)+'. '+c.name+' · '+(done(i)?t('Complete','مکمل'):t('In progress','جاری ہے')),c.title);
-      if(record.guess!==null) lines.push(c.predict,c.picks[record.guess],c.feedback[record.guess]);
+      lines.push(c.principle,...c.concepts.map(([term,definition])=>term+' — '+definition),
+        '',c.exampleTitle,c.exampleIntro,...c.worked.map(([label,result])=>label+' — '+result),c.explanation,'');
+      if(record.guess!==null) lines.push(c.case,c.predict,c.picks[record.guess],c.feedback[record.guess]);
       if(record.check!==null) lines.push(c.check,c.options[record.check],c.why[record.check]);
       lines.push(c.takeaway,c.action,record.action||'—',c.proofPrompt,record.proof||'—',c.evidence,t('Review date','جائزے کی تاریخ')+'  '+(record.date||'—'),record.review,'');
     });
@@ -429,7 +441,7 @@
       if(loading)return;
       loading=true;
       const script=document.createElement('script');
-      script.src='assets/chapters-ur.js?v=20261220-apply';
+      script.src='assets/chapters-ur.js?v=20261222-concepts';
       script.onload=script.onerror=()=>{
         loading=false;failed=!window.UrduChapters;
         if(failed)script.remove();
