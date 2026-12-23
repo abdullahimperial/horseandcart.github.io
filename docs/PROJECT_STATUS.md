@@ -8,6 +8,8 @@ Branch `course/concepts-before-examples` starts from `e7fe761`. Each of the seve
 
 Local verification passed 48 course, navigation and language tests. The 42 Qt WebEngine walkthroughs covered seven chapters in English and Urdu at 320, 390 and 1280 pixels, including question order, progress, practice and review links. The harness uses compatibility helpers for its older engine. Use [GitHub Actions](https://github.com/abdullahimperial/horseandcart.github.io/actions) on the exact commit for the repository checks, Chromium tests and Pages deployment.
 
+GitHub Pages deployed `f6e7672`. Both English and Urdu course walkthroughs passed. Two runs of the separate Punjabi navigation check read `window.LFM.ready` before the deferred loader ran on the book page. The test-only branch `course/wait-for-language-loader` starts at `f6e7672` and waits for the promise to exist before checking the result. The language guide and test changed. Confirm the browser workflow for both scripts at all three widths. This follow-up leaves the course and production scripts unchanged.
+
 Next, follow the small learner pilot in the course guide. Ask learners to explain each idea and work a fresh example without coaching. No learner score has been measured.
 
 ## December 26 community workshop

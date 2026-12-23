@@ -10,8 +10,15 @@ STAGES = ("understand", "save", "resilience", "preserve", "grow", "transfer", "g
 LATIN = re.compile(r"[A-Za-z]{2,}")
 
 
-def check_translated_page(page, locale):
+def wait_for_language(page):
+    # A link click can commit navigation before the deferred loader has run.
+    # Wait for the promise to exist, then still require it to resolve successfully.
+    page.wait_for_function("() => window.LFM?.ready != null")
     assert page.evaluate("window.LFM.ready")
+
+
+def check_translated_page(page, locale):
+    wait_for_language(page)
     assert page.locator("html").get_attribute("lang") == locale
     assert page.locator("html").get_attribute("dir") == ("rtl" if locale == "pa-Arab" else "ltr")
     assert page.locator(f'[data-language="{locale}"]').get_attribute("aria-current") == "true"
@@ -56,15 +63,17 @@ def check_journey(browser, width, locale, other):
     check_translated_page(page, other)
     page.locator('#explore a[href*="stage=save"]').click()
     page.locator('main a[href$="#chapter-2"]').click()
+    wait_for_language(page)
     assert page.locator("html").get_attribute("lang") == "en"
     assert page.locator(".site-language-note").is_visible()
     assert page.locator(".site-language-note").get_attribute("lang") == other
     page.go_back()
     check_translated_page(page, other)
     page.locator('[data-language="ur"]').press("Enter")
-    assert page.evaluate("window.LFM.ready")
+    wait_for_language(page)
     assert page.locator("html").get_attribute("dir") == "rtl"
     page.locator('[data-language="en"]').press("Enter")
+    wait_for_language(page)
     assert page.locator("h1").inner_text() == "Save"
     assert not errors, errors
     page.close()

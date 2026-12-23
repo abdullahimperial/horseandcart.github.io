@@ -33,3 +33,5 @@ When adding coverage, translate visible text, metadata, accessibility attributes
 - Urdu uses locally hosted Noto Naskh Arabic, with the font copyright and SIL Open Font License in `FONT-LICENSE.txt`. Numeric inputs, charts and equations keep their appropriate direction.
 
 Run `node --test assets/i18n/tests/i18n.test.cjs`, the existing engine tests, and check the changed screens in both languages. Keep catalog URLs in the loader. Bump the version of any changed catalog there and update the shared script version on public pages.
+
+In browser navigation tests, wait for the deferred loader to create `window.LFM.ready` before awaiting its result. An early read can fail just after a link opens the book or a stage. Keep the success, translation, layout and course destination assertions in `tests/punjabi-browser.py`.
