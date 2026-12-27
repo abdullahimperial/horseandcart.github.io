@@ -1,6 +1,12 @@
 # Current project checkpoint
 
-Updated 26 December 2026 (Edmonton).
+Updated 27 December 2026 (Edmonton).
+
+## 27 December 2026 — Workshop exercises in all seven chapters
+
+Adapted the Markaz ul Islam slides for English and Urdu. The car comparison and coffee example lead into seven short interactive exercises. Learners can see how a confirmed $37 monthly saving becomes $444 and why a $450 repair still needs $6. See [course implementation notes](../course/README.md#workshop-exercises). Existing routes, scored work and saved records remain unchanged.
+
+Verification on the course subset passed 13 Node tests and syntax checks. Local Qt WebEngine exercised all seven sliders and discussion panels in both languages at 320, 390 and 1280 pixels without page overflow. Only the preview supplied Object.hasOwn for the older engine. The full check stopped at Android discovery because the partial checkout lacks android/tests. Chromium was missing, so the Playwright walkthrough remains to run on a full checkout. Next, confirm the Pages release serves the versioned workshop script and run the full repository and browser suites.
 
 ## First community workshop at Markaz ul Islam
 

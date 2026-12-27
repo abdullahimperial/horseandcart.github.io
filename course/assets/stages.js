@@ -81,7 +81,7 @@
     root.innerHTML=`<div class="mc-cover">
       <div><span class="mc-eyebrow">${t('A course by Abdullah Mohiuddin','عبداللہ محی الدین کا کورس')}</span>
         <h1 tabindex="-1">${t('Make a plan for your money.','اپنے پیسوں کا منصوبہ بنائیں۔')}</h1>
-        <p>${t('Learn the seven stages from Let’s Fix Money. Each chapter explains the basics, shows a worked example and gives you a chance to practise.','کتاب کے سات مرحلے سیکھیں۔ ہر باب میں پہلے بنیادی بات سمجھیں، پھر حل شدہ مثال دیکھیں اور آخر میں خود مشق کریں۔')}</p>
+        <p>${copy(t('Follow the seven stages of Let’s Fix Money. Try an example from the workshop in each chapter. See how saving $37 a month could help when a $450 repair comes up.','کتاب کے سات مرحلے سیکھیں۔ ہر باب میں ورکشاپ کی ایک مثال خود آزمائیں۔ دیکھیں کہ ہر ماہ $37 بچانے سے $450 کی مرمت کے وقت کتنی مدد ملتی ہے۔'))}</p>
         <div class="mc-actions">${link(next(n),cta+' '+arrow,'mc-btn mc-start')}${n ? link(planUrl,heading(),'mc-quiet') : ''}</div>
       </div>
       <div class="mc-ledger">
@@ -172,6 +172,7 @@
         ${worked(c)}
         <p class="mc-explanation">${copy(c.explanation)}</p>
       </section>
+      <section class="mc-workshop"></section>
       <section class="mc-question">
         <span class="mc-eyebrow">${t('Check your understanding','اپنی سمجھ پرکھیں')}</span>
         <p class="mc-case">${copy(c.case)}</p>
@@ -218,6 +219,7 @@
           <div class="mc-bottom">${references(n)}${nextLink}</div>
         </article>
       </div>`;
+    if(p===0) window.CourseWorkshop?.($('.mc-workshop'),n,ur,c.workshop);
     if(p===1) {
       window.StageLabs[n]($('#mc-lab'), ur, item.lab, state=>{
         item.lab=state; item.practised=item.practised || model.changed(n,state); save();
@@ -441,7 +443,7 @@
       if(loading)return;
       loading=true;
       const script=document.createElement('script');
-      script.src='assets/chapters-ur.js?v=20261222-concepts';
+      script.src='assets/chapters-ur.js?v=20261227-workshop';
       script.onload=script.onerror=()=>{
         loading=false;failed=!window.UrduChapters;
         if(failed)script.remove();

@@ -194,3 +194,17 @@ html[dir=rtl] .site-header .site-brand {max-width:100%}
   #mc-extra button {margin:.15em}
   .mc-actions .mc-btn {margin:.2em}
 }
+
+
+/* Independent workshop activities follow the complete worked solution. */
+.mc-workshop:empty {display:none}
+.mc-workshop {margin-block:2rem;padding-inline-start:clamp(.8rem,3vw,1.4rem);border-inline-start:4px solid var(--gold)}
+#stages .mc-workshop h2 {font-size:clamp(1.3rem,2.6vw,1.8rem);margin:.25rem 0}
+.mc-workshop label,.mc-workshop output {display:block;font-weight:600}
+.mc-workshop strong {color:var(--teal);display:inline-block;margin-inline:.4rem}
+.mc-workshop input {display:block;width:100%;margin:0;height:44px;accent-color:var(--teal)}
+.mc-workshop output {color:var(--forest);font-size:1.12em;margin-block:.6rem}
+.mc-workshop summary {padding-block:.7rem;color:var(--teal);font-weight:600}
+.mc-workshop :focus-visible {outline:3px solid var(--teal);outline-offset:3px}
+.ws-level {height:115px;max-width:155px;margin:.75rem auto;display:flex;align-items:flex-end;background:#e2f0ee;border:3px solid var(--forest);border-top:0;border-radius:0 0 22px 22px;overflow:hidden}
+.ws-level div {background:#16847d;width:100%}

@@ -9,14 +9,21 @@ window.MoneyChapters = [
       ['Net worth', 'Count your cash and the value of what you own, then subtract your debts. If you use cash to repay part of a loan, cash and debt both fall by the same amount. Your net worth stays the same.'],
       ['The horse and the cart', 'The horse pulls the cart. In the same way, earn and save before you spend when a purchase can wait. Buying on credit commits part of your future pay.']
     ],
-    exampleTitle: 'Saving for a car',
-    exampleIntro: 'The book describes a driver who kept his old car and made “payments” to himself. Here’s how that could work with a monthly surplus.',
-    worked: [
-      ['Take-home pay', '$3,000'],
-      ['Bills, purchases and debt payments', '$2,850'],
-      ['Available to save each month', '$3,000 − $2,850 = $150']
+    workshop: [
+      "What do $120 headphones cost in working hours?",
+      "You earn $25 an hour and take home $20. Divide the price including tax by $20 to find the hours you work. Multiply those hours by $25 to see your pay before deductions.",
+      ["Price including tax"],
+      "Why use take-home pay?",
+      "At $25 an hour, five hours looks like enough. But you only take home $100 in five hours. You need six hours to bring home $120."
     ],
-    explanation: 'After ten months, the car fund holds $1,500. If other assets and debts stay the same, net worth is up $1,500 too.',
+    exampleTitle: 'Who gets the car payment?',
+    exampleIntro: 'You want an $18,000 car. You could borrow the price today or keep driving your current car for five years. Assume the price stays the same, with no fees or savings interest.',
+    worked: [
+      ['Buy now, then repay the loan', '$350 × 60 months = $21,000'],
+      ['Interest over five years', '$21,000 − $18,000 = $3,000'],
+      ['Save first, then buy', '$300 × 60 months = $18,000']
+    ],
+    explanation: 'Waiting frees up $50 each month and avoids $3,000 in interest. Buying now gets you the car sooner. Compare repair costs and reliability before deciding whether your current car can last five years.',
     case: 'A household takes home $3,600 a month and pays out $3,800. There is $600 in the bank.',
     predict: 'If one monthly bill falls by $100, what happens to the monthly balance?',
     picks: ['$100 left over', 'Income covers payments exactly', '$100 still missing'], key: 2,
@@ -48,7 +55,14 @@ window.MoneyChapters = [
       ['Stop leaks', 'Compare what you were charged with what you agreed to pay. Look for repeated charges and services you no longer use.'],
       ['Lower the cost of living', 'Look separately at how much you use and the price you pay for each unit.'],
       ['Check benefits', 'Find out what support you qualify for through work or public programs. Count it in your plan once it is confirmed.'],
-      ['Change a habit', 'Choose a regular expense you can reduce without giving up something essential. Compare the next bill with the old one.']
+      ['Change a habit', 'Count the days you actually buy coffee. Over 200 days, $3 a cup costs $600. At $0.30 a cup at home, you spend $60 and save $540.']
+    ],
+    workshop: [
+      "Where could $37 a month go?",
+      "A $25 gym charge keeps appearing after cancellation. You get it stopped. A phone plan costs $168 upfront instead of $26 each month. That saves another $144 a year, or $12 a month on average.",
+      ["Months of saving $37"],
+      "Can you set aside the whole $37 immediately?",
+      "Check when the charges stop and whether you can cover the upfront bill. The yearly plan costs $168 today. If cash is tight, start with the $25 and review the phone plan later."
     ],
     exampleTitle: 'A leak on the water bill',
     exampleIntro: 'In the book, a water bill fell from about $180 to $130 after a toilet repair. Here’s how to estimate what that change could be worth.',
@@ -92,6 +106,13 @@ window.MoneyChapters = [
       ['Discuss support', 'Find out what help family or community could offer. Confirm it before you rely on it.'],
       ['Understand payment terms', 'If you can move a due date, check fees and the new deadline. Extra time still leaves a bill to pay.']
     ],
+    workshop: [
+      "The washer breaks a week before payday",
+      "Suppose you managed to put away $37 each month for a year. That gives you $444 in accessible cash. Compare the repair quote with the money you can use today.",
+      ["Repair quote"],
+      "What if the repair costs $450?",
+      "You’re $6 short. Check what can wait without cutting into essentials. Ask whether the repair shop can move the payment date and what that would cost. Once you pay, start rebuilding the fund."
+    ],
     exampleTitle: 'When payday comes too late',
     exampleIntro: 'You have $400 today. A $500 bill is due Tuesday and $300 arrives Friday. The week ends with money left, but Tuesday needs a plan.',
     worked: [
@@ -131,6 +152,13 @@ window.MoneyChapters = [
       ['Inflation and depreciation', 'Inflation means money buys less as prices rise. Depreciation means something you own loses value over time.'],
       ['Everyday risks', 'A raise can disappear into new monthly commitments. Check what will keep costing you money, and verify unfamiliar offers before paying.'],
       ['Tap and leak', 'A tap brings money in. A leak takes it out. A purchase can do both. Compare the price and running costs with the income or savings you expect. Consider what else the purchase is worth to you.']
+    ],
+    workshop: [
+      "The Money Bucket",
+      "Start with an empty bucket. A $500 paycheque fills it each month. Bills drain $400. Add a tap with tutoring income, or reduce leaks such as a $20 unused subscription and a $10 bank fee.",
+      ["Extra monthly income after costs","Monthly leaks"],
+      "What happens if you close both leaks?",
+      "With no tutoring, cutting the leaks from $30 to zero raises monthly savings from $70 to $100. That protects $360 a year. The bucket shows one year of savings on a $3,600 scale."
     ],
     exampleTitle: 'When does a purchase pay for itself?',
     exampleIntro: 'A $300 sewing machine brings in $50 a month in alterations. Supplies cost $20 a month. Assume steady work and leave out the value of your time for now.',
@@ -173,6 +201,13 @@ window.MoneyChapters = [
       ['Make a plan', 'Divide an annual target by the number of deposits you plan to make. Test it against a tight week before automating it.'],
       ['Understand risk', 'The account sets the rules. The investment inside it can rise or fall. Check fees and when you can take the money out.']
     ],
+    workshop: [
+      "What are you growing your savings for?",
+      "Once your emergency cash is secure, consider when you’ll need the money. For education, suppose a child qualifies for the 20% basic Canada Education Savings Grant and has enough grant room. Try a contribution to a Registered Education Savings Plan (RESP).",
+      ["One RESP contribution"],
+      "How do the Canadian accounts differ?",
+      "In an RESP, the student generally reports grants and earnings paid as educational assistance as income. TFSA growth and withdrawals are generally tax-free in Canada. RRSP withdrawals are usually taxable. A qualified professional can help you check limits and choose an account for your goal."
+    ],
     exampleTitle: 'A deposit, a match and a loss',
     exampleIntro: 'Suppose you deposit $100 and your employer adds $50. The entire amount is invested. Its value then falls by 10%. Ignore fees and taxes for this example.',
     worked: [
@@ -213,6 +248,13 @@ window.MoneyChapters = [
       ['Teach a skill', 'Explain how you make a decision. Let the other person try it and tell you how they reached their answer.'],
       ['Help at the right time', 'Support during education or the start of a career can open an opportunity that would otherwise be out of reach.'],
       ['Think about inheritance', 'Assets can pass to the next generation later. The skills needed to manage them can be taught today.']
+    ],
+    workshop: [
+      "Give a child $10 to buy rice",
+      "A 2 kg bag costs $8, or $4 per kg. A 5 kg bag costs $17, or $3.40 per kg. Let the child compare unit prices and then count the change.",
+      ["Grocery budget"],
+      "When would you choose the smaller bag?",
+      "With $10, only the smaller bag fits. Even with $17, the larger bag makes sense only if you can store and use the rice and still afford the rest of your shopping."
     ],
     exampleTitle: 'Learning to compare prices',
     exampleIntro: 'A student is choosing between two grocery packages. Help them find the price per kilogram, then let them decide how much they can use.',
@@ -257,6 +299,13 @@ window.MoneyChapters = [
       ['Ask first', 'Find out what the person or community needs and when it would help.'],
       ['Choose a sustainable offer', 'Set a limit you can keep while meeting your own obligations. The way you spend, invest and create work can also reflect your values.'],
       ['Check the result', 'Ask what changed for the recipient. Use the answer to continue, adjust or stop.']
+    ],
+    workshop: [
+      "What does your local food bank need?",
+      "Ask the food bank what would help this month. Try a regular amount that fits after essentials, or move the slider to zero to explore giving time.",
+      ["Monthly donation"],
+      "How would you check that your offer helps?",
+      "Ask which shift needs volunteers or which items are running low. Agree on one date to help. Before making a recurring commitment, check whether you can keep it up in a tight month."
     ],
     exampleTitle: 'A small regular donation',
     exampleIntro: 'The book describes an automatic donation of $1 a day. Before making a similar commitment, work out the monthly cost and decide what you want to check.',

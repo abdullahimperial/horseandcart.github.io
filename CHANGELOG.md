@@ -1,5 +1,9 @@
 # Changelog
 
+## 27 December 2026 — Seven workshop exercises
+
+Adapted the December 26 workshop for English and Urdu. Added a car financing comparison, coffee costs and a hands-on exercise after the worked example in every Learn step. Learners explore working time, recurring savings, repair costs, the Money Bucket, an RESP grant, unit prices and giving. Added calculation and translation structure tests. Existing saved progress and practice checks are unchanged.
+
 ## 26 December 2026 — First community workshop
 
 - Replace the invitation for Markaz ul Islam Mosque in Edmonton with Abdullah’s account of the free workshop and the discussion after Maghrib, in English and Urdu.

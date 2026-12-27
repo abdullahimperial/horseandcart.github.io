@@ -1,5 +1,11 @@
 # Let’s Fix Money course
 
+## Workshop exercises
+
+The December 26 Markaz ul Islam workshop supplies a short experiment after each complete solution in Learn. Compare car payment timing, price headphones in hours, confirm $37 monthly savings, cover a $450 repair, change the Money Bucket, model an education grant, shop with a child and plan a donation. Each chapter restates its own assumptions. The annual phone payment must be affordable upfront before counting its average monthly saving.
+
+Keep the five fields in each chapter’s `workshop` array aligned in both languages (title, setup, control labels, discussion question and answer). The Urdu chapter file still loads on demand. `assets/workshop.js` owns the ranges and calculations. Its controls survive navigation and language changes within the page, reset on reload and never award progress. The bucket shows a year of net deposits from zero on a fixed $3,600 scale. The RESP assumes eligibility and sufficient basic grant room. See [Canada Education Savings Grant amounts](https://www.canada.ca/en/services/benefits/education/education-savings/estimating-amounts.html). Run `node --test course/tests/workshop.test.cjs course/tests/stages.test.cjs`.
+
 [Start the course](index.html) or [open the action plan](index.html#plan). Learners can start anywhere. The book, games and videos are optional. The seven chapters follow the framework on page 72 of the English print edition. The plan follows the prompt on page 74 to pick three next actions.
 
 | Chapter | Decision to practise | Evidence to look for |
