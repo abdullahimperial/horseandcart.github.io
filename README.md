@@ -39,11 +39,11 @@ English is the first-visit default. English pages defer the language controls an
 
 Each [course chapter](course/index.html) explains a basic concept from the book, then shows a complete worked example. Check your understanding, change one condition and apply the idea in a new situation. [My action plan](course/index.html#plan) collects a step, a way to check the outcome and a review date. It stays in the current browser. The [course guide](course/README.md) covers English and Urdu, saved work and checks.
 
-## Scheduled workshops
+## Community workshops
 
-[Workshops](https://www.letsfixmoney.com/workshops.html#december-26-2026) lists the free community session at Markaz ul Islam Mosque, Edmonton, on Saturday, December 26, 2026 after Maghrib. The supplied poster is displayed uncropped and available as a full-size PNG download. Its date, venue, host and admission are repeated as accessible text in English and Urdu.
+[Workshop history](https://www.letsfixmoney.com/workshops.html#december-26-2026) opens the first Let’s Fix Money workshop at Markaz ul Islam Mosque in Edmonton. The [Urdu recap](https://www.letsfixmoney.com/workshops.html?lang=ur#december-26-2026) uses the same event link. The photo opens at full size. The poster has a lightweight WebP preview and retains the original PNG for viewing and download. Future inquiries go to the existing [workshop contact form](contact.html?topic=workshop).
 
-The listing lives in `workshops.html`, its responsive styling in `assets/workshops.css`, and its original poster in `images/workshops/`. When event details change, update the poster, visible details, metadata and language copy together. The start time remains “After Maghrib” as supplied by the host. Future workshop inquiries remain available below the scheduled event.
+Keep the dated fragment and original media links in `workshops.html` when adding events. Use a unique heading ID for each new entry. Keep any new recap, description and image labels in sync with `assets/i18n/ur.js`. The two portrait widths in `assets/workshops.css` preserve their proportions at equal heights. Assets live in `images/workshops/`. Run `node --test tests/workshops.test.cjs` and check both languages on phones and desktop.
 
 ## Repository map
 

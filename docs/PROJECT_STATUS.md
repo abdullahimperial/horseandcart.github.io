@@ -1,6 +1,14 @@
 # Current project checkpoint
 
-Updated 22 December 2026 (Edmonton).
+Updated 26 December 2026 (Edmonton).
+
+## First community workshop at Markaz ul Islam
+
+The free session took place after Maghrib on December 26. The author supplied the photograph and described the discussion. [Workshop history](../workshops.html#december-26-2026) now presents the event in the past tense and keeps the original poster and future inquiries available. The photo and WebP poster preview live alongside the PNG in `images/workshops/`. The recap, responsive styles, Urdu catalog, loader version and regression tests changed together from main `f71affc`. See the [workshop notes](../README.md#community-workshops).
+
+Local checks passed before and after the edit. The final run of `python3 scripts/check.py` passed 192 JavaScript tests, six Android bundle tests and four narration tests. Verified image dimensions, source photo and poster bytes, local links, fragment targets and both languages at widths of 320, 390, 970 and 1280 pixels. Local Qt WebEngine needed an `Object.hasOwn` compatibility helper in the preview only. No physical device was used.
+
+Check the exact publication commit in [Actions](https://github.com/abdullahimperial/horseandcart.github.io/actions) and verify the [published recap](https://www.letsfixmoney.com/workshops.html#december-26-2026) in both languages after Pages deploys. For the next workshop, add a distinct dated entry without replacing this one.
 
 ## Teach the concepts before the examples
 
@@ -11,14 +19,6 @@ Local verification passed 48 course, navigation and language tests. The 42 Qt We
 GitHub Pages deployed `f6e7672`. Both English and Urdu course walkthroughs passed. Two runs of the separate Punjabi navigation check read `window.LFM.ready` before the deferred loader ran on the book page. The test-only branch `course/wait-for-language-loader` starts at `f6e7672` and waits for the promise to exist before checking the result. The language guide and test changed. Confirm the browser workflow for both scripts at all three widths. This follow-up leaves the course and production scripts unchanged.
 
 Next, follow the small learner pilot in the course guide. Ask learners to explain each idea and work a fresh example without coaching. No learner score has been measured.
-
-## December 26 community workshop
-
-The Workshops page now lists the free session at Markaz ul Islam Mosque, Edmonton, on Saturday, December 26, 2026 after Maghrib, with Abdullah Mohiuddin. It uses the owner-supplied corrected poster, repeated accessible event details, an original PNG download, and the permanent `workshops.html#december-26-2026` link. Future workshop inquiries remain below the confirmed event. No exact clock time has been inferred.
-
-This focused change starts from main `d3e0e17fce17013072b884f1aef4d02517e5e35e`. Files: `workshops.html`, `assets/workshops.css`, the poster under `images/workshops/`, Urdu catalog and loader version, and the root README/changelog/checkpoint. The repository baseline was checked before editing; final verification is recorded below.
-
-Verification: `python3 scripts/check.py` passed before and after editing (181 JavaScript tests, six Android bundle tests and four narration tests). New workshop text/metadata/accessibility values have Urdu coverage; the 11 language tests passed. Asset and link targets resolve locally, the poster bytes match the supplied original, intrinsic dimensions match, and `git diff --check` passed. Local Chromium and QtWebEngine are unavailable, so layout verification is deferred to the published page. Check **Repository checks** and **pages build and deployment** for this commit, then inspect the live page in English and Urdu. Archive or relabel this dated event after December 26 while retaining its anchor and poster.
 
 ## Seven practical course chapters
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 26 December 2026 — First community workshop
+
+- Replace the invitation for Markaz ul Islam Mosque in Edmonton with Abdullah’s account of the free workshop and the discussion after Maghrib, in English and Urdu.
+- Pair the workshop photograph with an uncropped preview of the original poster. Keep the event link, PNG download and future workshop inquiries.
+- Check the dated link, workshop media and Urdu text in the repository test suite.
+
 ## 22 December 2026 — Browser test timing
 
 - Wait for the deferred language loader before checking Punjabi navigation and the course language fallback. Keep the existing translation and layout checks.
